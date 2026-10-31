@@ -1,0 +1,6 @@
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles/E6Plus.dir
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles/edit_cache.dir
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles/rebuild_cache.dir
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
+/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir
