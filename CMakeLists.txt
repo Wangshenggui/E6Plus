@@ -45,16 +45,47 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/dacai.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/features.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/FengpianMsg.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Interface.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/RanseMsg.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/delay.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/sys.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/usart.c
+    
+    # BSP层
+    ${CMAKE_CURRENT_SOURCE_DIR}/BSP/DigitalInput.cpp
+    
+    # MID层
+    ${CMAKE_CURRENT_SOURCE_DIR}/MID/DI_fsm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/MID/MotorReset_fsm.cpp
+    
+    # APP层
+    ${CMAKE_CURRENT_SOURCE_DIR}/APP/DI_control.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/APP/MotorReset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/APP/InOutVat.cpp
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys
+    ${CMAKE_CURRENT_SOURCE_DIR}/BSP
+    ${CMAKE_CURRENT_SOURCE_DIR}/MID
+    ${CMAKE_CURRENT_SOURCE_DIR}/APP
 )
 
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined symbols
+)
+
+# 添加字符编码转换选项
+target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
+    -fexec-charset=GBK
+    -finput-charset=UTF-8
 )
 
 # Remove wrong libob.a library dependency when using cpp files

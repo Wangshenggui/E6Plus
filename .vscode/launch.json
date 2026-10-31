@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "Debug (OpenOCD)",
+            "servertype": "openocd",
+            "serverpath": "/home/ubuntu/openocd/src/openocd",
+            "searchDir": ["/home/ubuntu/openocd/tcl"],
+            "cwd": "${workspaceFolder}",
+            "executable": "/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/E6Plus.elf",
+            "configFiles": [
+                // "interface/cmsis-dap.cfg",
+                "/home/ubuntu/openocd/tcl/interface/stlink.cfg",
+                "/home/ubuntu/openocd/tcl/target/stm32h7x.cfg"
+            ],
+            "openOCDLaunchCommands": [
+                "adapter speed 24000"
+            ],
+            "rtos": "FreeRTOS",                    // 指定RTOS类型
+            "rtosVerbose": true,                    // 启用详细输出
+            "liveWatch": {                          
+                "enabled": true,
+                "samplesPerSecond": 10
+            },
+            "postLaunchCommands": [                  // 只保留这一个
+                "monitor reset halt",                // reset和halt合并
+                "load",
+                // "break main",
+                "continue"
+            ]
+        }
+    ]
+}

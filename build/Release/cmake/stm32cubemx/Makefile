@@ -178,6 +178,54 @@ __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.s:
 	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.s
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.s
 
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.s
+
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.obj
 
@@ -201,6 +249,54 @@ __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.s: __/__/Drivers/STM
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.s:
 	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.s
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.s
 
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.obj
@@ -273,6 +369,30 @@ __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.s: __/__/Drivers/STM32
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.s:
 	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.s
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.s
 
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.obj
@@ -538,6 +658,54 @@ __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.s:
 	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.s
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.s
 
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.s
+
 __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.obj
 
@@ -586,6 +754,54 @@ __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.s:
 	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.s
 .PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.s
 
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.s
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.obj: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.obj
+
+# target to build an object file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.i: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.i
+
+# target to preprocess a source file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.i:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.i
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.i
+
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.s: __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.s
+
+# target to generate assembly for a file
+__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.s:
+	cd /home/ubuntu/桌面/CubeMX/E6Plus/build/Release && $(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.s
+.PHONY : __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -601,9 +817,21 @@ help:
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.s"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.s"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.s"
@@ -613,6 +841,9 @@ help:
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.s"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.s"
@@ -646,12 +877,24 @@ help:
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.s"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.s"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.obj"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.i"
 	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.s"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.obj"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.i"
+	@echo "... __/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.s"
 .PHONY : help
 
 

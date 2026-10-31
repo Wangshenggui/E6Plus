@@ -107,12 +107,12 @@ cmake/stm32cubemx/clean: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/clean
 CMakeFiles/E6Plus.dir/all: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/E6Plus.dir/build.make CMakeFiles/E6Plus.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/E6Plus.dir/build.make CMakeFiles/E6Plus.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target E6Plus"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22 "Built target E6Plus"
 .PHONY : CMakeFiles/E6Plus.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/E6Plus.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 27
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 50
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/E6Plus.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 0
 .PHONY : CMakeFiles/E6Plus.dir/rule
@@ -124,7 +124,7 @@ E6Plus: CMakeFiles/E6Plus.dir/rule
 # codegen rule for target.
 CMakeFiles/E6Plus.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/E6Plus.dir/build.make CMakeFiles/E6Plus.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target E6Plus"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22 "Finished codegen for target E6Plus"
 .PHONY : CMakeFiles/E6Plus.dir/codegen
 
 # clean rule for target.
@@ -139,12 +139,12 @@ CMakeFiles/E6Plus.dir/clean:
 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/all:
 	$(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/depend
 	$(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27 "Built target STM32_Drivers"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Built target STM32_Drivers"
 .PHONY : cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/all
 
 # Build rule for subdir invocation for target.
 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 19
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 28
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles 0
 .PHONY : cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule
@@ -156,7 +156,7 @@ STM32_Drivers: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/rule
 # codegen rule for target.
 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/build.make cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27 "Finished codegen for target STM32_Drivers"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50 "Finished codegen for target STM32_Drivers"
 .PHONY : cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/codegen
 
 # clean rule for target.

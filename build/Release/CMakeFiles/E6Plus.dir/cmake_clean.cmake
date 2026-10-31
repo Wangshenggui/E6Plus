@@ -1,9 +1,27 @@
 file(REMOVE_RECURSE
   "E6Plus.map"
+  "CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj"
+  "CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj"
+  "CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj"
+  "CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj"
+  "CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj"
+  "CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj"
+  "CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj"
+  "CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj"
+  "CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/CPP/features.cpp.obj"
+  "CMakeFiles/E6Plus.dir/CPP/features.cpp.obj.d"
   "CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj"
   "CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj.d"
-  "CMakeFiles/E6Plus.dir/Core/Src/main.c.obj"
-  "CMakeFiles/E6Plus.dir/Core/Src/main.c.obj.d"
+  "CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj"
+  "CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj.d"
   "CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_hal_msp.c.obj"
   "CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_hal_msp.c.obj.d"
   "CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_it.c.obj"
@@ -12,12 +30,22 @@ file(REMOVE_RECURSE
   "CMakeFiles/E6Plus.dir/Core/Src/syscalls.c.obj.d"
   "CMakeFiles/E6Plus.dir/Core/Src/sysmem.c.obj"
   "CMakeFiles/E6Plus.dir/Core/Src/sysmem.c.obj.d"
+  "CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj"
+  "CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj.d"
+  "CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj"
+  "CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj.d"
   "CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.obj"
+  "CMakeFiles/E6Plus.dir/sys/delay.c.obj"
+  "CMakeFiles/E6Plus.dir/sys/delay.c.obj.d"
+  "CMakeFiles/E6Plus.dir/sys/sys.c.obj"
+  "CMakeFiles/E6Plus.dir/sys/sys.c.obj.d"
+  "CMakeFiles/E6Plus.dir/sys/usart.c.obj"
+  "CMakeFiles/E6Plus.dir/sys/usart.c.obj.d"
   "E6Plus.elf"
   "E6Plus.pdb"
 )
 
 # Per-language clean rules from dependency scanning.
-foreach(lang ASM C)
+foreach(lang ASM C CXX)
   include(CMakeFiles/E6Plus.dir/cmake_clean_${lang}.cmake OPTIONAL)
 endforeach()

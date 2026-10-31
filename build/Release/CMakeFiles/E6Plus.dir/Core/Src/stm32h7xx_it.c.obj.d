@@ -33,6 +33,12 @@ CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_it.c.obj: \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_adc.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc_ex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dac.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dac_ex.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h \
@@ -40,4 +46,12 @@ CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_it.c.obj: \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c_ex.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi_ex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/CPP/Auxiliary.h \
+ /home/ubuntu/桌面/CubeMX/E6Plus/sys/sys.h \
  /home/ubuntu/桌面/CubeMX/E6Plus/cmake/stm32cubemx/../../Core/Inc/stm32h7xx_it.h

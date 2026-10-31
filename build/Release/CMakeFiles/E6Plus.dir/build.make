@@ -72,19 +72,19 @@ include CMakeFiles/E6Plus.dir/flags.make
 CMakeFiles/E6Plus.dir/codegen:
 .PHONY : CMakeFiles/E6Plus.dir/codegen
 
-CMakeFiles/E6Plus.dir/Core/Src/main.c.obj: CMakeFiles/E6Plus.dir/flags.make
-CMakeFiles/E6Plus.dir/Core/Src/main.c.obj: /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.c
-CMakeFiles/E6Plus.dir/Core/Src/main.c.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/E6Plus.dir/Core/Src/main.c.obj"
-	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/Core/Src/main.c.obj -MF CMakeFiles/E6Plus.dir/Core/Src/main.c.obj.d -o CMakeFiles/E6Plus.dir/Core/Src/main.c.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.c
+CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.cpp
+CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj -MF CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj.d -o CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.cpp
 
-CMakeFiles/E6Plus.dir/Core/Src/main.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/E6Plus.dir/Core/Src/main.c.i"
-	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.c > CMakeFiles/E6Plus.dir/Core/Src/main.c.i
+CMakeFiles/E6Plus.dir/Core/Src/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/Core/Src/main.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.cpp > CMakeFiles/E6Plus.dir/Core/Src/main.cpp.i
 
-CMakeFiles/E6Plus.dir/Core/Src/main.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/E6Plus.dir/Core/Src/main.c.s"
-	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.c -o CMakeFiles/E6Plus.dir/Core/Src/main.c.s
+CMakeFiles/E6Plus.dir/Core/Src/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/Core/Src/main.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/main.cpp -o CMakeFiles/E6Plus.dir/Core/Src/main.cpp.s
 
 CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj: CMakeFiles/E6Plus.dir/flags.make
 CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj: /home/ubuntu/桌面/CubeMX/E6Plus/Core/Src/gpio.c
@@ -169,15 +169,225 @@ CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling ASM source to assembly CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.s"
 	/usr/bin/arm-none-eabi-gcc $(ASM_DEFINES) $(ASM_INCLUDES) $(ASM_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/startup_stm32h743xx.s -o CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.s
 
+CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/CPP/dacai.cpp
+CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj -MF CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj.d -o CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/CPP/dacai.cpp
+
+CMakeFiles/E6Plus.dir/CPP/dacai.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/CPP/dacai.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/CPP/dacai.cpp > CMakeFiles/E6Plus.dir/CPP/dacai.cpp.i
+
+CMakeFiles/E6Plus.dir/CPP/dacai.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/CPP/dacai.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/CPP/dacai.cpp -o CMakeFiles/E6Plus.dir/CPP/dacai.cpp.s
+
+CMakeFiles/E6Plus.dir/CPP/features.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/CPP/features.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/CPP/features.cpp
+CMakeFiles/E6Plus.dir/CPP/features.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/E6Plus.dir/CPP/features.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/CPP/features.cpp.obj -MF CMakeFiles/E6Plus.dir/CPP/features.cpp.obj.d -o CMakeFiles/E6Plus.dir/CPP/features.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/CPP/features.cpp
+
+CMakeFiles/E6Plus.dir/CPP/features.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/CPP/features.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/CPP/features.cpp > CMakeFiles/E6Plus.dir/CPP/features.cpp.i
+
+CMakeFiles/E6Plus.dir/CPP/features.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/CPP/features.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/CPP/features.cpp -o CMakeFiles/E6Plus.dir/CPP/features.cpp.s
+
+CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/CPP/FengpianMsg.cpp
+CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj -MF CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj.d -o CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/CPP/FengpianMsg.cpp
+
+CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/CPP/FengpianMsg.cpp > CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.i
+
+CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/CPP/FengpianMsg.cpp -o CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.s
+
+CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/CPP/Interface.cpp
+CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj -MF CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj.d -o CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/CPP/Interface.cpp
+
+CMakeFiles/E6Plus.dir/CPP/Interface.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/CPP/Interface.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/CPP/Interface.cpp > CMakeFiles/E6Plus.dir/CPP/Interface.cpp.i
+
+CMakeFiles/E6Plus.dir/CPP/Interface.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/CPP/Interface.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/CPP/Interface.cpp -o CMakeFiles/E6Plus.dir/CPP/Interface.cpp.s
+
+CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/CPP/RanseMsg.cpp
+CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj -MF CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj.d -o CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/CPP/RanseMsg.cpp
+
+CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/CPP/RanseMsg.cpp > CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.i
+
+CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/CPP/RanseMsg.cpp -o CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.s
+
+CMakeFiles/E6Plus.dir/sys/delay.c.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/sys/delay.c.obj: /home/ubuntu/桌面/CubeMX/E6Plus/sys/delay.c
+CMakeFiles/E6Plus.dir/sys/delay.c.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/E6Plus.dir/sys/delay.c.obj"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/sys/delay.c.obj -MF CMakeFiles/E6Plus.dir/sys/delay.c.obj.d -o CMakeFiles/E6Plus.dir/sys/delay.c.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/sys/delay.c
+
+CMakeFiles/E6Plus.dir/sys/delay.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/E6Plus.dir/sys/delay.c.i"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/sys/delay.c > CMakeFiles/E6Plus.dir/sys/delay.c.i
+
+CMakeFiles/E6Plus.dir/sys/delay.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/E6Plus.dir/sys/delay.c.s"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/sys/delay.c -o CMakeFiles/E6Plus.dir/sys/delay.c.s
+
+CMakeFiles/E6Plus.dir/sys/sys.c.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/sys/sys.c.obj: /home/ubuntu/桌面/CubeMX/E6Plus/sys/sys.c
+CMakeFiles/E6Plus.dir/sys/sys.c.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/E6Plus.dir/sys/sys.c.obj"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/sys/sys.c.obj -MF CMakeFiles/E6Plus.dir/sys/sys.c.obj.d -o CMakeFiles/E6Plus.dir/sys/sys.c.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/sys/sys.c
+
+CMakeFiles/E6Plus.dir/sys/sys.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/E6Plus.dir/sys/sys.c.i"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/sys/sys.c > CMakeFiles/E6Plus.dir/sys/sys.c.i
+
+CMakeFiles/E6Plus.dir/sys/sys.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/E6Plus.dir/sys/sys.c.s"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/sys/sys.c -o CMakeFiles/E6Plus.dir/sys/sys.c.s
+
+CMakeFiles/E6Plus.dir/sys/usart.c.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/sys/usart.c.obj: /home/ubuntu/桌面/CubeMX/E6Plus/sys/usart.c
+CMakeFiles/E6Plus.dir/sys/usart.c.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/E6Plus.dir/sys/usart.c.obj"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/sys/usart.c.obj -MF CMakeFiles/E6Plus.dir/sys/usart.c.obj.d -o CMakeFiles/E6Plus.dir/sys/usart.c.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/sys/usart.c
+
+CMakeFiles/E6Plus.dir/sys/usart.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/E6Plus.dir/sys/usart.c.i"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/sys/usart.c > CMakeFiles/E6Plus.dir/sys/usart.c.i
+
+CMakeFiles/E6Plus.dir/sys/usart.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/E6Plus.dir/sys/usart.c.s"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/sys/usart.c -o CMakeFiles/E6Plus.dir/sys/usart.c.s
+
+CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/BSP/DigitalInput.cpp
+CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj -MF CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj.d -o CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/BSP/DigitalInput.cpp
+
+CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/BSP/DigitalInput.cpp > CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.i
+
+CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/BSP/DigitalInput.cpp -o CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.s
+
+CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/MID/DI_fsm.cpp
+CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj -MF CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj.d -o CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/MID/DI_fsm.cpp
+
+CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/MID/DI_fsm.cpp > CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.i
+
+CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/MID/DI_fsm.cpp -o CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.s
+
+CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/MID/MotorReset_fsm.cpp
+CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj -MF CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj.d -o CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/MID/MotorReset_fsm.cpp
+
+CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/MID/MotorReset_fsm.cpp > CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.i
+
+CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/MID/MotorReset_fsm.cpp -o CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.s
+
+CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/APP/DI_control.cpp
+CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj -MF CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj.d -o CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/APP/DI_control.cpp
+
+CMakeFiles/E6Plus.dir/APP/DI_control.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/APP/DI_control.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/APP/DI_control.cpp > CMakeFiles/E6Plus.dir/APP/DI_control.cpp.i
+
+CMakeFiles/E6Plus.dir/APP/DI_control.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/APP/DI_control.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/APP/DI_control.cpp -o CMakeFiles/E6Plus.dir/APP/DI_control.cpp.s
+
+CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/APP/MotorReset.cpp
+CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj -MF CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj.d -o CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/APP/MotorReset.cpp
+
+CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/APP/MotorReset.cpp > CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.i
+
+CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/APP/MotorReset.cpp -o CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.s
+
+CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj: CMakeFiles/E6Plus.dir/flags.make
+CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj: /home/ubuntu/桌面/CubeMX/E6Plus/APP/InOutVat.cpp
+CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj: CMakeFiles/E6Plus.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj -MF CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj.d -o CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj -c /home/ubuntu/桌面/CubeMX/E6Plus/APP/InOutVat.cpp
+
+CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.i"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ubuntu/桌面/CubeMX/E6Plus/APP/InOutVat.cpp > CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.i
+
+CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.s"
+	/usr/bin/arm-none-eabi-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ubuntu/桌面/CubeMX/E6Plus/APP/InOutVat.cpp -o CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.s
+
 # Object files for target E6Plus
 E6Plus_OBJECTS = \
-"CMakeFiles/E6Plus.dir/Core/Src/main.c.obj" \
+"CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj" \
 "CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj" \
 "CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_it.c.obj" \
 "CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_hal_msp.c.obj" \
 "CMakeFiles/E6Plus.dir/Core/Src/sysmem.c.obj" \
 "CMakeFiles/E6Plus.dir/Core/Src/syscalls.c.obj" \
-"CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.obj"
+"CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.obj" \
+"CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj" \
+"CMakeFiles/E6Plus.dir/CPP/features.cpp.obj" \
+"CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj" \
+"CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj" \
+"CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj" \
+"CMakeFiles/E6Plus.dir/sys/delay.c.obj" \
+"CMakeFiles/E6Plus.dir/sys/sys.c.obj" \
+"CMakeFiles/E6Plus.dir/sys/usart.c.obj" \
+"CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj" \
+"CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj" \
+"CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj" \
+"CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj" \
+"CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj" \
+"CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj"
 
 # External object files for target E6Plus
 E6Plus_EXTERNAL_OBJECTS = \
@@ -199,15 +409,38 @@ E6Plus_EXTERNAL_OBJECTS = \
 "/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj" \
 "/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj" \
 "/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj" \
-"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj"
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj" \
+"/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj"
 
-E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/main.c.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/main.cpp.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/gpio.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_it.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/stm32h7xx_hal_msp.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/sysmem.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/Core/Src/syscalls.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/startup_stm32h743xx.s.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/CPP/dacai.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/CPP/features.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/CPP/FengpianMsg.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/CPP/Interface.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/CPP/RanseMsg.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/sys/delay.c.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/sys/sys.c.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/sys/usart.c.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/BSP/DigitalInput.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/MID/DI_fsm.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/MID/MotorReset_fsm.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/APP/DI_control.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/APP/MotorReset.cpp.obj
+E6Plus.elf: CMakeFiles/E6Plus.dir/APP/InOutVat.cpp.obj
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
@@ -227,9 +460,18 @@ E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
 E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_fdcan.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi_ex.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_adc_ex.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac.c.obj
+E6Plus.elf: cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dac_ex.c.obj
 E6Plus.elf: CMakeFiles/E6Plus.dir/build.make
 E6Plus.elf: CMakeFiles/E6Plus.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking C executable E6Plus.elf"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ubuntu/桌面/CubeMX/E6Plus/build/Release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Linking CXX executable E6Plus.elf"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/E6Plus.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
