@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/ubuntu/\u684c\u9762/CubeMX/E6Plus/build/Debug/cmake_install.cmake",
-		"/home/ubuntu/\u684c\u9762/CubeMX/E6Plus/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
