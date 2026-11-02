@@ -266,6 +266,10 @@ uint8_t g_rx8_buffer[1];
      ChangUserEn = 0;
      My485_uart6.Light(0x03);                       //开机完成显示蓝灯待机
  
+     MyDacai.SetScreen(0);
+     MyDacai.SetScreen(0);
+     delay_ms(100);
+     MyDacai.SetScreen(0);
  //	My_Flash.W25QXX_Erase_Chip();
  //	My_Flash.W25QXX_Erase_Sector(0);
  //	My_Flash.W25QXX_Erase_Sector(1);
@@ -274,6 +278,7 @@ uint8_t g_rx8_buffer[1];
  //	My_Flash.W25QXX_Erase_Sector(3);
     //  MyRanseMsg.Gang_first_boot();
     //  MyRanseMsg.ReadGang_data();
+    // MyRanseMsg.First_boot();
      
  //	while(1)
  //	{

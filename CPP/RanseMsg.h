@@ -117,6 +117,9 @@ class RanseMsg
         void PaiXu(void);   //倒计时排序
 		uint8_t FindChack(uint8_t Gang,uint8_t Zhan); //寻找匹配的试剂
         void TianKong(uint8_t Num);
+		uint8_t FindGangByName(const char* reagentName); //根据试剂名称查找缸位号
+		void SetProgramStep(uint8_t progIdx, uint8_t stepIdx, const char* reagentName, 
+		                    uint8_t mode, uint16_t time, uint8_t jiao, uint8_t shuai, uint8_t liye); //设置程序步骤
 		void DelayWork(void);
 		void Creat_Ranse(void);
         void Creat_Ranse(uint8_t  Ran_num);

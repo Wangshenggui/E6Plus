@@ -18,17 +18,18 @@ void RanseMsg::ProgUniRead(uint8_t Prog)
 **************************************************/
 void RanseMsg::ProgUniWrite(uint8_t Prog)
 {
-	uint8_t List_Stop_Num;      //当筛选出小车和出缸关键词时自动程序优化
+	uint8_t List_Stop_Num = 0;      //当筛选出小车和出缸关键词时自动程序优化
 	if (Prog > 19)
 	{
 		return;//防止溢出
 	}
 	for (uint8_t i = 0; i < MyRanseMsg.MyProg[Prog].ProgData.StepCount; i++)
 	{
-		if (!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, (char*)"出缸"))
+		if(!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name,(char*)"转运车")\
+			  ||!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name,(char*)"出缸"))
 		{
 			//如果出现转运车 和出缸就结束
-			List_Stop_Num = i;
+			List_Stop_Num=i;
 			break;
 		}
 	}
@@ -87,15 +88,15 @@ void RanseMsg::Reagent_list()
     strcpy((char*)MyRanseMsg.MyGang.GangData[7].Name, Reag[5]);     //缸8    水洗
     strcpy((char*)MyRanseMsg.MyGang.GangData[8].Name, Reag[6]);     //缸9    苏木素
     strcpy((char*)MyRanseMsg.MyGang.GangData[9].Name, Reag[25]);      //缸10  95%乙醇1
-    strcpy((char*)MyRanseMsg.MyGang.GangData[10].Name, Reag[5]);    //缸11  水洗
-    strcpy((char*)MyRanseMsg.MyGang.GangData[11].Name, Reag[5]);    //缸12   水洗
+    strcpy((char*)MyRanseMsg.MyGang.GangData[10].Name, Reag[26]);    //缸11  95%乙醇2
+    strcpy((char*)MyRanseMsg.MyGang.GangData[11].Name, Reag[27]);    //缸12   95%乙醇3
     strcpy((char*)MyRanseMsg.MyGang.GangData[12].Name, Reag[9]);    //缸13   伊红
     strcpy((char*)MyRanseMsg.MyGang.GangData[13].Name, Reag[35]);     //缸14   二甲苯1
     strcpy((char*)MyRanseMsg.MyGang.GangData[14].Name, Reag[11]);    //缸15  分化
     strcpy((char*)MyRanseMsg.MyGang.GangData[15].Name, Reag[19]);     //缸16   100%乙醇1
     strcpy((char*)MyRanseMsg.MyGang.GangData[16].Name, Reag[13]);     //缸17   反蓝
-    strcpy((char*)MyRanseMsg.MyGang.GangData[17].Name, Reag[1]);     //缸18   95%乙醇2
-    strcpy((char*)MyRanseMsg.MyGang.GangData[18].Name, Reag[1]);     //缸19   95%乙醇3
+    strcpy((char*)MyRanseMsg.MyGang.GangData[17].Name, Reag[1]);     //缸18   出缸
+    strcpy((char*)MyRanseMsg.MyGang.GangData[18].Name, Reag[1]);     //缸19   出缸
 
 }
 /**************************************************
@@ -215,183 +216,110 @@ void RanseMsg::ReadGang_data()
         }
     }
 }
+
+/**************************************************
+**根据试剂名称查找对应的缸位号
+**参数: reagentName - 试剂名称
+**返回: 缸位号(1-19)，如果未找到返回0
+**************************************************/
+uint8_t RanseMsg::FindGangByName(const char* reagentName)
+{
+    for (uint8_t i = 0; i < 19; i++)  // 遍历所有19个缸位
+    {
+        if (strcmp((char*)MyGang.GangData[i].Name, reagentName) == 0)
+        {
+            return i + 1;  // 返回缸位号(1-19)
+        }
+    }
+    return 0;  // 未找到，返回0
+}
+
+/**************************************************
+**设置程序步骤（简化代码）
+**参数: 
+**  progIdx - 程序索引
+**  stepIdx - 步骤索引
+**  reagentName - 试剂名称
+**  mode - 模式 (0=普通 1=优先 2=精确)
+**  time - 时间(秒)
+**  jiao - 搅拌次数
+**  shuai - 甩片次数
+**  liye - 沥液速度
+**************************************************/
+void RanseMsg::SetProgramStep(uint8_t progIdx, uint8_t stepIdx, const char* reagentName, 
+                              uint8_t mode, uint16_t time, uint8_t jiao, uint8_t shuai, uint8_t liye)
+{
+    STEP_Str* step = &MyRanseMsg.MyProg[progIdx].ProgData.StepList[stepIdx];
+    
+    step->StepID = stepIdx + 1;
+    step->Gang = FindGangByName(reagentName);
+    
+    if (step->Gang > 0) {
+        strcpy((char*)step->Name, (char*)MyRanseMsg.MyGang.GangData[step->Gang - 1].Name);
+    } else {
+        strcpy((char*)step->Name, reagentName);  // 如果未找到，使用原名称
+    }
+    
+    step->Mode = mode;
+    step->Time = time;
+    step->Jiao = jiao;
+    step->SHuai = shuai;
+    step->LiYe = liye;
+}
+
 /**************************************************
 **第一次开机，在0页自动创建2个程序 1个标准HE 一个是冰冻
 **恢复出厂设置
 **************************************************/
 void RanseMsg::First_boot()
 {
-    char ProgName1[20] = "冰冻";
-    /***********************************************************
-	程序冰冻
+	char ProgName1[20]="冰冻";
+	/***********************************************************
+	程序冰冻 - 使用数据驱动方式配置
 	************************************************************/
-    MyRanseMsg.MyProg[0].ProgData.IDVlaue = 1;     //程序编号
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.Name, ProgName1);  //程序名称
-    MyRanseMsg.MyProg[0].ProgData.StepCount = 16;      //步骤数目
-    MyRanseMsg.MyProg[0].ProgData.TimeAll = 401;      //染色总时间
-
-    //步骤1 95%乙醇1---3S
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].StepID = 1;
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].Gang = 10;  //95%乙醇1
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[0].Name, (char*)MyRanseMsg.MyGang.GangData[9].Name);   //缸4 95%乙醇1
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].Time = 3;  //3s
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[0].LiYe = 3;  //沥液速度3
-
-    //步骤2 水洗---20S
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].StepID = 2;
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].Gang = 7;  //水洗
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[1].Name, (char*)MyRanseMsg.MyGang.GangData[6].Name);   //缸7  水洗
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].Time = 20;  //20s
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[1].LiYe = 3;  //沥液速度3
-
-    //步骤3 苏木素--60s
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].StepID = 3;
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].Gang = 9;  //苏木素
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[2].Name, (char*)MyRanseMsg.MyGang.GangData[8].Name);   //缸14  苏木素
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].Time = 60;  //60s
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[2].LiYe = 3;  //沥液速度3
-
-    //步骤4 水洗--30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].StepID = 5;
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].Gang = 7;  //水洗
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[3].Name, (char*)MyRanseMsg.MyGang.GangData[6].Name);   //缸7 水洗	
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].Time = 30;  //30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[3].LiYe = 3;  //沥液速度3
-
-    //步骤5 分化液--2s
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].StepID = 6;
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].Gang = 15;  //分化液
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[4].Name, (char*)MyRanseMsg.MyGang.GangData[14].Name);   //缸3 分化液
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].Time = 2;  //2s
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].Jiao = 0;   //搅拌0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[4].LiYe = 3;  //沥液速度3
-
-    //步骤6 水洗--30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].StepID = 7;
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].Gang = 7;  //水洗
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[5].Name, (char*)MyRanseMsg.MyGang.GangData[6].Name);   //缸7  水洗	
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].Time = 30;  //30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[5].LiYe = 3;  //沥液速度3
-
-    //步骤7 返蓝液--5s
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].StepID = 8;
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].Gang = 17;  // 返蓝液
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[6].Name, (char*)MyRanseMsg.MyGang.GangData[16].Name);  //缸6 返蓝液
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].Time = 5;  //5s
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].Jiao = 0;   //搅拌0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[6].LiYe = 3;  //沥液速度3
-
-    //步骤8 水洗--30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].StepID = 9;
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].Gang = 7;  //水洗
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[7].Name, (char*)MyRanseMsg.MyGang.GangData[6].Name);   //缸7 水洗	
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].Time = 30;  //30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[7].LiYe = 3;  //沥液速度3
-
-    //步骤9 95%乙醇 2--10s
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].StepID = 10;
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].Gang = 18;  //95%乙醇 2
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[8].Name, (char*)MyRanseMsg.MyGang.GangData[17].Name);   //缸9 95%乙醇2
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].Time = 10;  //10s
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[8].LiYe = 3;  //沥液速度3
-
-    //步骤10 伊红（醇） --20S
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].StepID = 11;
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].Gang = 13;  //伊红
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[9].Name, (char*)MyRanseMsg.MyGang.GangData[12].Name);  //缸13 伊红
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].Time = 20;  //20s
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[9].LiYe = 3;  //沥液速度3
-
-    //步骤11 95%乙醇3--10S
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].StepID = 12;
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].Gang = 19;  //95%乙醇3
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[10].Name, (char*)MyRanseMsg.MyGang.GangData[18].Name);   //缸16 95%乙醇3
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].Mode = 2;   //精确
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].Time = 10;  //10s
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[10].LiYe = 3;  //沥液速度3
-
-    //步骤12 100%乙醇1--30S
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].StepID = 13;
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].Gang = 16;  //100%乙醇1
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[11].Name, (char*)MyRanseMsg.MyGang.GangData[15].Name);  //缸19 100%乙醇1
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].Time = 30;  //30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[11].LiYe = 3;  //沥液速度3
-
-    //步骤13 100%乙醇2--30S
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].StepID = 14;
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].Gang = 3;  //100%乙醇2
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[12].Name, (char*)MyRanseMsg.MyGang.GangData[2].Name);  //缸18 100%乙醇2
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].Time = 30;  //30s
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[12].LiYe = 3;  //沥液速度3
-
-    //步骤14 二甲苯1---60S
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].StepID = 15;
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].Gang = 14;  //二甲苯1
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[13].Name, (char*)MyRanseMsg.MyGang.GangData[13].Name);  //缸17 二甲苯1
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].Time = 60;  //60s
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[13].LiYe = 3;  //沥液速度3
-
-    //步骤15 二甲苯2---60S
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].StepID = 16;
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].Gang = 4;  //二甲苯2
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[14].Name, (char*)MyRanseMsg.MyGang.GangData[3].Name);  //缸10  二甲苯2
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].Mode = 1;   //优先
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].Time = 60;  //60s
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].Jiao = 1;   //搅拌1次
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[14].LiYe = 3;  //沥液速度3
-
-    //步骤16 转运车---1S
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].StepID = 17;
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].Gang = 1;  //小车
-    strcpy((char*)MyRanseMsg.MyProg[0].ProgData.StepList[15].Name, (char*)MyRanseMsg.MyGang.GangData[0].Name);  //缸1  小车
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].Mode = 0;   //普通
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].Time = 1;  //1s
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].Jiao = 0;   //搅拌0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].SHuai = 0;  //甩片0次
-    MyRanseMsg.MyProg[0].ProgData.StepList[15].LiYe = 3;  //沥液速度3
-
+	MyRanseMsg.MyProg[0].ProgData.IDVlaue = 1;     //程序编号
+	strcpy((char*)MyRanseMsg.MyProg[0].ProgData.Name, ProgName1);  //程序名称
+	MyRanseMsg.MyProg[0].ProgData.StepCount = 16;      //步骤数目
+	MyRanseMsg.MyProg[0].ProgData.TimeAll = 401;      //染色总时间
+	
+	// 步骤配置表：试剂名称, 模式(0=普通 1=优先 2=精确), 时间, 搅拌, 甩片, 沥液速度
+	struct
+    {
+		const char* reagent;
+		uint8_t mode;
+		uint16_t time;
+		uint8_t jiao;
+		uint8_t shuai;
+		uint8_t liye;
+	} stepConfig[] = {
+		{"95%乙醇1",   1,   3, 1, 0, 3},  // 步骤1
+		{"水洗",       1,  20, 1, 0, 3},  // 步骤2
+		{"苏木素",     2,  60, 1, 0, 3},  // 步骤3
+		{"水洗",       1,  30, 1, 0, 3},  // 步骤4
+		{"分化液",     2,   2, 0, 0, 3},  // 步骤5
+		{"水洗",       1,  30, 1, 0, 3},  // 步骤6
+		{"返蓝液",     2,   5, 0, 0, 3},  // 步骤7
+		{"水洗",       1,  30, 1, 0, 3},  // 步骤8
+		{"95%乙醇2",   2,  10, 1, 0, 3},  // 步骤9
+		{"伊红",       2,  20, 1, 0, 3},  // 步骤10
+		{"95%乙醇3",   2,  10, 1, 0, 3},  // 步骤11
+		{"100%乙醇1",  1,  30, 1, 0, 3},  // 步骤12
+		{"100%乙醇2",  1,  30, 1, 0, 3},  // 步骤13
+		{"二甲苯1",    1,  60, 1, 0, 3},  // 步骤14
+		{"二甲苯2",    1,  60, 1, 0, 3},  // 步骤15
+		{"转运车",     0,   1, 0, 0, 3},  // 步骤16
+	};
+	
+	// 循环设置所有步骤
+	for (uint8_t i = 0; i < 16; i++)
+	{
+		SetProgramStep(
+            0, i, stepConfig[i].reagent, stepConfig[i].mode, stepConfig[i].time, 
+            stepConfig[i].jiao, stepConfig[i].shuai, stepConfig[i].liye);
+	}
+	
     //储存程序1到flash第一扇区
-    My_Flash.W25QXX_Write(0, 0 * 4096, 1500);
+	My_Flash.W25QXX_Write(MyRanseMsg.MyProg[0].U8Data,0*4096,1500);
 }
 /**************************************************
 **第一次启动，将所有的数据保存一边
