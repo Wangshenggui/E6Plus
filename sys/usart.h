@@ -4,6 +4,21 @@
 #include "sys.h" 
 #include "stdio.h"	
 
+extern UART_HandleTypeDef g_uart1_handle;
+extern UART_HandleTypeDef g_uart2_handle;
+extern UART_HandleTypeDef g_uart3_handle;
+extern UART_HandleTypeDef g_uart4_handle;
+extern UART_HandleTypeDef g_uart6_handle;
+extern UART_HandleTypeDef g_uart7_handle;
+extern UART_HandleTypeDef g_uart8_handle;
+extern uint8_t g_rx1_buffer[200];
+extern uint8_t g_rx2_buffer[200];
+extern uint8_t g_rx3_buffer[1];
+extern uint8_t g_rx4_buffer[1];
+extern uint8_t g_rx6_buffer[1];
+extern uint8_t g_rx7_buffer[1];
+extern uint8_t g_rx8_buffer[1];
+
 void Usart1_Init(u32 baud);     //串口1初始化  USB转TTL通讯CH340
 void Usart2_Init(u32 bound);    //串口2初始化  大彩屏串口232通讯
 void Usart3_Init(u32 bound);    //串口3初始化  485-1通讯
