@@ -155,7 +155,7 @@ class DACAI
 		uint8_t longth;//长度		
 		uint8_t tx_buff[CMD_MAX_SIZE];//发送的一组数据	
 		uint8_t rx_buff[CMD_MAX_SIZE];//接收的一组数据	
-		uint8_t TempData[CMD_MAX_SIZE];//临时数据
+		
 		int32_t RunTemp;//临时数字变量
 		uint32_t cmd_state; //队列帧尾检测状态	
 		void queue_pop(uint8_t* _data);//从队列中取一个数据
@@ -165,17 +165,25 @@ class DACAI
 		uint8_t MatchStrNum(uint8_t *pA,uint8_t *pB,uint8_t Num);//匹配字符串	
 		uint8_t	ExtractStr(uint8_t *pA,uint8_t *pB);//提取字符串
 		uint8_t	ExtractStr(uint8_t *pA,uint8_t *pB,uint8_t Num);//提取字符串
-	  uint8_t Tempi;//临时变量
+	  
 		uint8_t Tempj;//临时变量
-	  uint8_t ReagName[20];   //创建一个临时变量试剂名称
-	  uint8_t SelectStep;       //当前选中
-	  uint8_t StepPage;         //步骤页，最大两页共计32步，单页16步
-		STEP_Str TempStr;   //设置步骤临时变量
-		uint8_t DeleProg;   //删除计数
-		uint8_t SetProg,XZi; 
+	  
+	  
+	  
+		
+		
 		uint16_t SetGang,SetTemp ,Seti ,Setj ,Setk;
-		bool ClickRegListFlag; //点击试剂列表标志位
+		
 	public:	
+	uint8_t ReagName[20];   //创建一个临时变量试剂名称
+	bool ClickRegListFlag; //点击试剂列表标志位
+	uint8_t SelectStep;       //当前选中
+	STEP_Str TempStr;   //设置步骤临时变量
+	uint8_t SetProg,XZi; 
+	uint8_t TempData[CMD_MAX_SIZE];//临时数据
+	uint8_t Tempi;//临时变量
+		uint8_t StepPage;         //步骤页，最大两页共计32步，单页16步
+		uint8_t DeleProg;   //删除计数
 		uint16_t current_screen_id;//当前画面ID	
 	  uint8_t TMIER;//读取时间的标志
 		int32_t Str2Num(const uint8_t *pt);

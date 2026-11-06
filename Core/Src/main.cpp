@@ -305,36 +305,36 @@ uint8_t g_rx8_buffer[1];
      MotorRest_Init();
  
      // 先复位电机
-     while ((MyRst.FLG_RST_FALL != 0x80) || (MyRst.FLG_RST_RALL != 0xff))             //封片总复位   染色总复位
-     {
-         CanFProcessSlave();                           //封片部分CAN2通讯数据处理
-         CanRProcessSlave();                         //染色部分CAN1通讯数据处理
+    //  while ((MyRst.FLG_RST_FALL != 0x80) || (MyRst.FLG_RST_RALL != 0xff))             //封片总复位   染色总复位
+    //  {
+    //      CanFProcessSlave();                           //封片部分CAN2通讯数据处理
+    //      CanRProcessSlave();                         //染色部分CAN1通讯数据处理
  
-         uint32_t tick = HAL_GetTick();
-         // 运行电机复位状态机
-         Motor_Rest_FSM_Run(tick);
+    //      uint32_t tick = HAL_GetTick();
+    //      // 运行电机复位状态机
+    //      Motor_Rest_FSM_Run(tick);
          
-         // 脉塔点胶复位，移动到浸针位
-         MyFengWok.FengPianAllRest();
+    //      // 脉塔点胶复位，移动到浸针位
+    //      MyFengWok.FengPianAllRest();
          
-         MyRanseMsg.RestXYZ(4);
-         MyRanseMsg.WarningClear(WarnMoto);//解除故障
-         if (Ran_Paused == 1)    //暂停
-         {
-             Ran_Paused = 2;
-         }
-         else if (Ran_Paused == 3)   //继续运行   
-         {
-             MyRanseMsg.WarnClearStep = 1;
-             MyRanseMsg.RstWarnCount = 0;
-             Ran_Paused = 0;
-             WarningFlag = WarningFlag & 0x02;           //将错误消除
-             MyDacai.AnimationPlayFrame(18, 19, 1);     //Z轴错误
-             MyDacai.AnimationPlayFrame(18, 21, 1);     //X轴错误
-             MyDacai.AnimationPlayFrame(18, 23, 1);     //Y轴错误	
-             MyDacai.SetTextValue(18, 2, (uint8_t*)"染色信息！");//显示运行信息
-         }
-     }
+    //      MyRanseMsg.RestXYZ(4);
+    //      MyRanseMsg.WarningClear(WarnMoto);//解除故障
+    //      if (Ran_Paused == 1)    //暂停
+    //      {
+    //          Ran_Paused = 2;
+    //      }
+    //      else if (Ran_Paused == 3)   //继续运行   
+    //      {
+    //          MyRanseMsg.WarnClearStep = 1;
+    //          MyRanseMsg.RstWarnCount = 0;
+    //          Ran_Paused = 0;
+    //          WarningFlag = WarningFlag & 0x02;           //将错误消除
+    //          MyDacai.AnimationPlayFrame(18, 19, 1);     //Z轴错误
+    //          MyDacai.AnimationPlayFrame(18, 21, 1);     //X轴错误
+    //          MyDacai.AnimationPlayFrame(18, 23, 1);     //Y轴错误	
+    //          MyDacai.SetTextValue(18, 2, (uint8_t*)"染色信息！");//显示运行信息
+    //      }
+    //  }
      while (1)
      {
          InfoShowCtrl();

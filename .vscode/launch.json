@@ -9,7 +9,7 @@
             "serverpath": "/home/ubuntu/openocd/src/openocd",
             "searchDir": ["/home/ubuntu/openocd/tcl"],
             "cwd": "${workspaceFolder}",
-            "executable": "/home/ubuntu/桌面/CubeMX/E6Plus/build/Debug/E6Plus.elf",
+            "executable": "${workspaceFolder}/build/Debug/E6Plus.elf",
             "configFiles": [
                 // "interface/cmsis-dap.cfg",
                 "/home/ubuntu/openocd/tcl/interface/stlink.cfg",

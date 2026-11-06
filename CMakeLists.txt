@@ -53,6 +53,20 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/sys/delay.c
     ${CMAKE_CURRENT_SOURCE_DIR}/sys/sys.c
     ${CMAKE_CURRENT_SOURCE_DIR}/sys/usart.c
+
+    # GUI
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/BootScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/ProgramScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/MonitorScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/RunningScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/SettingScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/HistoryScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/Root1Screen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/Root2Screen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/StepDetailScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/StepSettingScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/ReagentScreen.cpp
+    
     
     # BSP层
     ${CMAKE_CURRENT_SOURCE_DIR}/BSP/DigitalInput.cpp
@@ -75,6 +89,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/BSP
     ${CMAKE_CURRENT_SOURCE_DIR}/MID
     ${CMAKE_CURRENT_SOURCE_DIR}/APP
+    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Inc
 )
 
 # Add project symbols (macros)
