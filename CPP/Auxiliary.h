@@ -17,10 +17,10 @@
 #define MOTOXP		 0x02       //吸片电机2
 #define MOTOTP	     0x03       //推片电机3
 #define MOTOCar	     0x04       //小车电机4
-#define MOTOJG			0x05       //				进缸电机5
+#define MOTOJG		 0x05       //进缸电机5
 #define MOTOSJ  	 0x06       //升降电机6
 #define MOTOCG		 0x07       //出缸电机7
-#define MOT08		 0x08       //电机8
+#define MOTOZSB		 0x08       //柱塞泵电机8
 #define MOTMTDJ        0x09       //电机9
 #define MOT10		 0x0A       //电机10
 #define MOT11		 0x0B       //电机11

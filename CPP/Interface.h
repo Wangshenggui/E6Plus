@@ -253,7 +253,7 @@ extern "C" {
 	*LED 蜂鸣器
 	*
 	***********************/
-#define NULL    0
+// #define NULL    0
 #define LED(x) do{ x ? HAL_GPIO_WritePin(GPIOG,GPIO_PIN_12, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOG,GPIO_PIN_12, GPIO_PIN_RESET); \
                   }while(0)       //PG12

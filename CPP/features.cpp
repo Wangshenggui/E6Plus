@@ -62,7 +62,7 @@ void MOTO::Dir_Out(uint8_t Dir)
 					DIR5(0);      
 					break;
 				}
-			case MOT08:       //电机9方向
+			case MOTOZSB:       //电机9方向
 				{
 					DIR4(0);       
 					break;
@@ -129,7 +129,7 @@ void MOTO::Dir_Out(uint8_t Dir)
 					DIR5(1);      
 					break;
 				}
-			case MOT08:       //电机9方向
+			case MOTOZSB:       //电机9方向
 				{
 					DIR4(1);       
 					break;
@@ -202,7 +202,7 @@ void MOTO::Pul_Toggle(void)
 					PUL5;     
 					break;
 				} 
-			case MOT08:    //电机9脉冲
+			case MOTOZSB:    //电机9脉冲
 				{
 					PUL4;    
 					break;
@@ -280,9 +280,9 @@ uint8_t MOTO::Rst_Read(void)
 			{
 				return CHUGANG_IN?1:0;        
 			}
-			case MOT08:    //电机9复位信号
+			case MOTOZSB:    //电机9复位信号
 			{
-				return 1;       
+				return ZSB_MOT_RET?1:0;
 			}
 //			case MOT09:    //电机10复位信号
 //			{
@@ -639,11 +639,11 @@ void MOTO::Set_Code(uint16_t Code)//设置编码
 //			TIM3->CNT=Code; 
 //			break;
 //		}
-		case MOT08:             //
-		{
-			TIM4->CNT=Code;   
-			break;
-		}
+		// case MOT08:             //
+		// {
+		// 	TIM4->CNT=Code;   
+		// 	break;
+		// }
 		default:break;
 	}
 }
@@ -656,10 +656,10 @@ uint16_t MOTO::Get_Code(void)//读取编码器值
 //		{
 //      return (TIM3->CNT>30000)?0:TIM3->CNT;	
 //		}
-		case MOT08:             
-		{
-			return (TIM4->CNT>30000)?0:TIM4->CNT;
-		}
+		// case MOT08:             
+		// {
+		// 	return (TIM4->CNT>30000)?0:TIM4->CNT;
+		// }
 		default:return 0;
 	}
 }

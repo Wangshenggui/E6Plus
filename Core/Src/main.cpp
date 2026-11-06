@@ -973,6 +973,8 @@ u8 USART1_RX_BUF[200];
  
              MOT[MOTOJG].Ctrl_Callback();    //进缸电机
              MOT[MOTOCG].Ctrl_Callback();    //出缸电机
+
+             MOT[MOTOZSB].Ctrl_Callback();    //柱塞泵电机
          }
          if (htim->Instance == TIM5)
          {
@@ -1487,8 +1489,9 @@ u8 USART1_RX_BUF[200];
      MOT[MOTOTP].Speed(1, 300);      //推片电机3
      MOT[MOTOCar].Speed(1, 300);     //小车电机4
      MOT[MOTOSJ].Speed(1, 300);      //升降电机6	
-     MOT[MOTOJG].Speed(1, 300);
-     MOT[MOTOCG].Speed(1, 300);
+     MOT[MOTOJG].Speed(1, 300);     // 进缸电机5
+     MOT[MOTOCG].Speed(1, 300);     // 出缸电机7
+     MOT[MOTOZSB].Speed(1, 300);     // 柱塞泵电机8
      //开机写入软件版本号  机器编码
      MyDacai.SetTextValue(13, 30, (uint8_t*)"E6PV1.0W-20260623");//显示程序修改的月份也代表程序版本了
      MyDacai.SetTextValue(13, 42, (uint8_t*)"E6PLUSMC-V1.0");//显示主板硬件版本
