@@ -15,7 +15,7 @@
  #endif
  #include "main.h"
  #include "FengpianMsg.h"
- 
+ #include "usart.h"
  
  // BSP
  #include "DigitalInput.h"
@@ -170,20 +170,20 @@ u8 USART1_RX_BUF[200];
 // g_tim5_handle, g_tim7_handle 在 Interface.cpp 中定义
 // g_fdcan1x_handle, g_fdcan2x_handle 在 Interface.cpp 中定义
 // g_fdcan1x_rxheade, g_fdcan2x_rxheade 在 Interface.cpp 中定义
-UART_HandleTypeDef g_uart1_handle;
-UART_HandleTypeDef g_uart2_handle;
-UART_HandleTypeDef g_uart3_handle;
-UART_HandleTypeDef g_uart4_handle;
-UART_HandleTypeDef g_uart6_handle;
-UART_HandleTypeDef g_uart7_handle;
-UART_HandleTypeDef g_uart8_handle;
-uint8_t g_rx1_buffer[200];
-uint8_t g_rx2_buffer[200];
-uint8_t g_rx3_buffer[1];
-uint8_t g_rx4_buffer[1];
-uint8_t g_rx6_buffer[1];
-uint8_t g_rx7_buffer[1];
-uint8_t g_rx8_buffer[1];
+// UART_HandleTypeDef g_uart1_handle;
+// UART_HandleTypeDef g_uart2_handle;
+// UART_HandleTypeDef g_uart3_handle;
+// UART_HandleTypeDef g_uart4_handle;
+// UART_HandleTypeDef g_uart6_handle;
+// UART_HandleTypeDef g_uart7_handle;
+// UART_HandleTypeDef g_uart8_handle;
+// uint8_t g_rx1_buffer[200];
+// uint8_t g_rx2_buffer[200];
+// uint8_t g_rx3_buffer[1];
+// uint8_t g_rx4_buffer[1];
+// uint8_t g_rx6_buffer[1];
+// uint8_t g_rx7_buffer[1];
+// uint8_t g_rx8_buffer[1];
  
  //////////////////函数声明/////////////////////////////
  //接收从板反馈处理
