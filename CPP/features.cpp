@@ -24,7 +24,7 @@ void MOTO::Dir_Out(uint8_t Dir)
 		{
 			case MOTOCZ:       //电机1方向 叉子电机
 				{
-					DIR12(0);       
+					DIR12(1);       
 					break;
 				}
 			case MOTOYP:      //电机2方向 压片电机
@@ -39,22 +39,22 @@ void MOTO::Dir_Out(uint8_t Dir)
 				}
 			case MOTOTP:      //电机4方向 推片电机
 				{
-					DIR9(0);      
+					DIR9(1);      
 					break;
 				}
 			case MOTOCar:       //电机5方向 小车电机
 				{
-					DIR8(0);    
+					DIR8(1);    
 					break;
 				}
 				case MOTOJG:      //电机6方向 进缸电机
 				{
-					DIR7(0);      
+					DIR7(1);      
 					break;
 				}
 			case MOTOSJ:       //电机7方向 升降电机
 				{
-					DIR6(0);      
+					DIR6(1);      
 					break;
 				}
 			case MOTOCG:      //电机8方向
@@ -91,7 +91,7 @@ void MOTO::Dir_Out(uint8_t Dir)
 		{
 			case MOTOCZ:       //电机1方向 叉子电机
 				{
-					DIR12(1);       
+					DIR12(0);       
 					break;
 				}
 			case MOTOYP:      //电机2方向 压片电机
@@ -106,22 +106,22 @@ void MOTO::Dir_Out(uint8_t Dir)
 				}
 			case MOTOTP:      //电机4方向 推片电机
 				{
-					DIR9(1);      
+					DIR9(0);      
 					break;
 				}
 			case MOTOCar:       //电机5方向 小车电机
 				{
-					DIR8(1);    
+					DIR8(0);    
 					break;
 				}
 				case MOTOJG:      //电机6方向 进缸电机
 				{
-					DIR7(1);      
+					DIR7(0);      
 					break;
 				}
 			case MOTOSJ:       //电机7方向  升降电机
 				{
-					DIR6(1);      
+					DIR6(0);      
 					break;
 				}
 			case MOTOCG:      //电机8方向

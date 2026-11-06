@@ -18,32 +18,36 @@ void RanseMsg::ProgUniRead(uint8_t Prog)
 **************************************************/
 void RanseMsg::ProgUniWrite(uint8_t Prog)
 {
-	uint8_t List_Stop_Num = 0;      //当筛选出小车和出缸关键词时自动程序优化
-	if (Prog > 19)
-	{
-		return;//防止溢出
-	}
-	for (uint8_t i = 0; i < MyRanseMsg.MyProg[Prog].ProgData.StepCount; i++)
-	{
-		if(!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name,(char*)"转运车")\
-			  ||!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name,(char*)"出缸"))
-		{
-			//如果出现转运车 和出缸就结束
-			List_Stop_Num=i;
-			break;
-		}
-	}
-	if (List_Stop_Num >= MyRanseMsg.MyProg[Prog].ProgData.StepCount)
-	{
-		List_Stop_Num = MyRanseMsg.MyProg[Prog].ProgData.StepCount - 1;
-	}
-	MyRanseMsg.MyProg[Prog].ProgData.TimeAll = 0;
-	MyRanseMsg.MyProg[Prog].ProgData.StepCount = List_Stop_Num + 1;
-	for (uint8_t i = 0; i < MyRanseMsg.MyProg[Prog].ProgData.StepCount; i++)
-	{
-		MyRanseMsg.MyProg[Prog].ProgData.TimeAll += MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Time;
-	}
-	My_Flash.W25QXX_Write(MyRanseMsg.MyProg[Prog].U8Data, Prog * 4096, 1500);
+    if (Prog > 19)
+    {
+        return;   // 防止溢出
+    }
+
+    uint16_t stepCnt = MyRanseMsg.MyProg[Prog].ProgData.StepCount;
+    uint16_t List_Stop_Num = stepCnt;   // 默认：不截断
+
+    for (uint16_t i = 0; i < stepCnt; i++)
+    {
+        if (!strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, (char*)"转运车")
+            || !strcmp((char*)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, (char*)"出缸"))
+        {
+            List_Stop_Num = i;          // 记录“最后一个”匹配位置，不 break
+        }
+    }
+
+    if (List_Stop_Num < stepCnt)        // 命中了才截断
+    {
+        MyRanseMsg.MyProg[Prog].ProgData.StepCount = List_Stop_Num + 1;  // 保留到命中步（含）
+    }
+    // 没命中：StepCount 保持原值，不截断
+
+    MyRanseMsg.MyProg[Prog].ProgData.TimeAll = 0;
+    for (uint16_t i = 0; i < MyRanseMsg.MyProg[Prog].ProgData.StepCount; i++)
+    {
+        MyRanseMsg.MyProg[Prog].ProgData.TimeAll += MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Time;
+    }
+
+    My_Flash.W25QXX_Write(MyRanseMsg.MyProg[Prog].U8Data, Prog * 4096, 1500);
 }
 
 /**************************************************

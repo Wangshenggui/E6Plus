@@ -52,7 +52,7 @@ static void Valve_SetState(VALVE_ID id, VALVE_STATE state)
 void Valve_CtrlPath(PPumpSource src, PPumpDestination dest)
 {
 	// 选择源A
-	if(src == PPumpSourceA)
+	if(src == PPumpSourceXYLENE)
 	{
 		Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_ON);
 	}

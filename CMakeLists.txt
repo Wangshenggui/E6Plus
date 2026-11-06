@@ -75,12 +75,12 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # MID层
     ${CMAKE_CURRENT_SOURCE_DIR}/MID/DI_fsm.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/MID/MotorReset_fsm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/MID/PlungerPump.cpp
     
     # APP层
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/DI_control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/MotorReset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/InOutVat.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/APP/PlungerPump.cpp
 )
 
 # Add include paths

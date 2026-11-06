@@ -40,8 +40,8 @@ extern "C" {
 	// 阀门来源枚举
 	typedef enum
 	{
-		PPumpSourceA,   	// 选液体源 A
-		PPumpSourceB,       // 选液体源 B
+		PPumpSourceXYLENE,   	// 选液体源 二甲苯
+		PPumpSourceRESIN,       // 选液体源 树胶
 	} PPumpSource;
 	
 	// 去向枚举

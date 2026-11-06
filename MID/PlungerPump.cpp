@@ -1,0 +1,76 @@
+#include "PlungerPump.h"
+#include "Interface.h"
+#include "Auxiliary.h"
+#include "features.h"
+
+extern MOTO MOT[15];                  //15个电机
+
+PlungerPump_Structure plungerPump_struct = 
+{
+    .state = PLUNGER_PUMP_STATE_IDLE,
+    .liquidType = LIQUID_TYPE_UNKNOWN,
+    .source = PPumpSourceXYLENE,
+    .dest = PPumpDestOutlet,
+};
+
+/*
+ * @brief 柱塞泵初始化
+ * @param ppump 柱塞泵结构体指针
+ * @return void
+ */
+void PlungerPump_Init(PlungerPump_Structure *ppump)
+{
+    
+}
+
+/**
+ * @brief 柱塞泵填充
+ * @param ppump 柱塞泵结构体指针
+ * @param source 液体源
+ * @param volume 填充量(uL)
+ * @return void
+ */
+void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume)
+{
+    // 计算电机步数
+    uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
+
+    // 设置泵状态为充胶中
+    ppump->state = PLUNGER_PUMP_STATE_FILLING;
+    // 设置泵内液体类型为未知
+    ppump->liquidType = LIQUID_TYPE_UNKNOWN;
+    // 设置液体源
+    ppump->source = source;
+    // 设置去向为柱塞泵
+    ppump->dest = PPumpDestPump;
+    // 选择阀
+    Valve_CtrlPath(ppump->source, ppump->dest);
+    // 执行电机充胶动作
+    MOT[MOTOZSB].Ctrl_Set(-steps, 20, 3);
+}
+
+/*
+    * @brief 柱塞泵排放
+    * @param ppump 柱塞泵结构体指针
+    * @param volume 排放量(uL)
+    * @return void
+*/
+void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
+{
+    // 计算电机步数
+    uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
+
+    // 设置泵状态为排胶中
+    ppump->state = PLUNGER_PUMP_STATE_DISPENSING;
+    // 设置泵内液体类型为未知
+    ppump->liquidType = LIQUID_TYPE_UNKNOWN;
+    // 设置液体源为柱塞泵
+    // ppump->source = PPumpSourceRESIN;
+    // 设置去向
+    ppump->dest = PPumpDestOutlet;
+    // 选择阀
+    Valve_CtrlPath(ppump->source, ppump->dest);
+    // 执行电机排胶动作
+    MOT[MOTOZSB].Ctrl_Set(steps, 20, 3);
+}
+
