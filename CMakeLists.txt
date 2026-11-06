@@ -70,6 +70,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     
     # BSP层
     ${CMAKE_CURRENT_SOURCE_DIR}/BSP/DigitalInput.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/BSP/FluidPath.cpp
     
     # MID层
     ${CMAKE_CURRENT_SOURCE_DIR}/MID/DI_fsm.cpp
@@ -79,6 +80,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/DI_control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/MotorReset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/APP/InOutVat.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/APP/PlungerPump.cpp
 )
 
 # Add include paths
