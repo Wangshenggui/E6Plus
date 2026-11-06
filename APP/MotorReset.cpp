@@ -44,12 +44,12 @@ void MotorRest_Init(void)
 
 	
 	BILI(1);                //比例阀供电开启
-	PENJAO(1);              //喷胶电磁阀关闭
+	// //PENJAO(1);              //喷胶电磁阀关闭
 	MyFengWok.PenjiaoFlag = 0;            //喷胶标志位
 	Kaogang(0);             //烤缸关
-	XIPANMO(1);             //吸盘气泵
-	XIPANB(1);              //吸盘B关
-	XIPANA(1);              //吸盘A关
+	ZHENKONG_MOTO(1);             //吸盘气泵
+	XP_B(1);              //吸盘B关
+	XP_A(1);              //吸盘A关
 	MyDly.PQDLY = 0;
 	MOT[MOTOYP].SetEndCheck(0);//设置不检测限位 压片电机
 	MyRst.FLG_RST_CARD = 1;  //小车电机复位 

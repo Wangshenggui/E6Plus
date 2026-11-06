@@ -326,64 +326,61 @@ extern "C"
 }
 
 /********************28路基本输出******************************/                       
-#define XIPANMO(x)  do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_2, GPIO_PIN_SET) : \
+#define JINGANG_DENG(x)  do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_2, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOE,GPIO_PIN_2, GPIO_PIN_RESET); \
-                        }while(0)       //OUT1---PE2 真空泵
-#define OUT2(x) do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_3, GPIO_PIN_SET) : \
+                        }while(0)       //OUT1---PE2 进缸按键灯
+#define CUGANG_DENG(x) do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_3, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOE,GPIO_PIN_3, GPIO_PIN_RESET); \
-                        }while(0)       //OUT2---PE3 预留烤缸风扇
-#define PENJAO(x)     do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_4, GPIO_PIN_SET) : \
+                        }while(0)       //OUT2---PE3 出缸按键灯
+#define CAR_EN_CTRL(x)     do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_4, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOE,GPIO_PIN_4, GPIO_PIN_RESET); \
-                        }while(0)       //OUT3---PE4 点胶阀
-#define XIPANA(x)    do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_5, GPIO_PIN_SET) : \
+                        }while(0)       //OUT3---PE4 小车使能
+#define SHIJI_JINSHUI(x)    do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_5, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOE,GPIO_PIN_5, GPIO_PIN_RESET); \
-                        }while(0)       //OUT4---PE5 吸盘阀A
-#define XIPANB(x)     do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_6, GPIO_PIN_SET) : \
+                        }while(0)       //OUT4---PE5 试剂进水阀
+#define SHUIXI_JINSHUI(x)     do{ x ? HAL_GPIO_WritePin(GPIOE,GPIO_PIN_6, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOE,GPIO_PIN_6, GPIO_PIN_RESET); \
-                        }while(0)       //OUT5---PE6 吸盘阀B
-#define OUT6(x)     do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_8, GPIO_PIN_SET) : \
+                        }while(0)       //OUT5---PE6 水洗进水阀
+#define FENGJI(x)     do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_8, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOI,GPIO_PIN_8, GPIO_PIN_RESET); \
-                        }while(0)       //OUT6---PI8 
-#define OUT7(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13, GPIO_PIN_SET) : \
+                        }while(0)       //OUT6---PI8 风机
+#define CHOUSHUI_MOTO(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOC,GPIO_PIN_13, GPIO_PIN_RESET); \
-                        }while(0)       //OUT7---PC13 
-//点胶电机供电
-#define DJMOTO(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_14, GPIO_PIN_SET) : \
+                        }while(0)       //OUT7---PC13 抽水电机
+#define ZHENKONG_MOTO(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_14, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOC,GPIO_PIN_14, GPIO_PIN_RESET); \
-                        }while(0)       //OUT8---PC14 
-//进缸创建灯
-#define StartLed(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_15, GPIO_PIN_SET) : \
+                        }while(0)       //OUT8---PC14 真空泵
+#define XP_A(x)    do{ x ? HAL_GPIO_WritePin(GPIOC,GPIO_PIN_15, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOC,GPIO_PIN_15, GPIO_PIN_RESET); \
-                        }while(0)       //OUT9---PC15 进缸创建灯
-//出缸按键灯
-#define EndLed(x)      do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_9, GPIO_PIN_SET) : \
+                        }while(0)       //OUT9---PC15 吸盘阀A
+#define XP_B(x)      do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_9, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOI,GPIO_PIN_9, GPIO_PIN_RESET); \
-                        }while(0)       //OUT10--PI9  出缸按键灯
-#define Car_En_Ctrl(x)   do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_10, GPIO_PIN_SET) : \
+                        }while(0)       //OUT10--PI9  吸盘阀B
+#define MAITA_POW(x)   do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_10, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOI,GPIO_PIN_10, GPIO_PIN_RESET); \
-                        }while(0)       //OUT11--PI10 小车使能
-#define JINSHUI1(x)   do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_11, GPIO_PIN_SET) : \
+                        }while(0)       //OUT11--PI10 脉塔供电
+#define DIANJIAO_A(x)   do{ x ? HAL_GPIO_WritePin(GPIOI,GPIO_PIN_11, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOI,GPIO_PIN_11, GPIO_PIN_RESET); \
-                        }while(0)       //OUT12--PI11  
-#define OUT13(x)      do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_0, GPIO_PIN_SET) : \
+                        }while(0)       //OUT12--PI11 点胶阀A
+#define DIANJIAO_B(x)      do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_0, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_0, GPIO_PIN_RESET); \
-                        }while(0)       //OUT13--PF0   
+                        }while(0)       //OUT13--PF0 点胶阀B
 #define OUT14(x)       do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_1, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_1, GPIO_PIN_RESET); \
                         }while(0)       //OUT14--PF1  
-#define KGFengsan(x) do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_2, GPIO_PIN_SET) : \
+#define OUT15(x) do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_2, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_2, GPIO_PIN_RESET); \
                        }while(0)       //OUT15--PF2   
-#define KGFengsan1(x)  do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_3, GPIO_PIN_SET) : \
+#define OUT16(x)  do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_3, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_3, GPIO_PIN_RESET); \
                        }while(0)       //OUT16--PF3   
-#define PENJAO1(x)     do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_4, GPIO_PIN_SET) : \
+#define OUT17(x)     do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_4, GPIO_PIN_SET) : \
                           HAL_GPIO_WritePin(GPIOF,GPIO_PIN_4, GPIO_PIN_RESET); \
                          }while(0)       //OUT17--PF4  
-#define FanOnOff(x)   do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_5, GPIO_PIN_SET) : \
+#define OUT18(x)   do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_5, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_5, GPIO_PIN_RESET); \
                        }while(0)       //OUT18--PF5  
-#define FengChuiJia(x) do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_6, GPIO_PIN_SET) : \
+#define OUT19(x) do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_6, GPIO_PIN_SET) : \
                         HAL_GPIO_WritePin(GPIOF,GPIO_PIN_6, GPIO_PIN_RESET); \
                   }while(0)       //OUT19--PF6  
 #define OUT20(x) do{ x ? HAL_GPIO_WritePin(GPIOF,GPIO_PIN_7, GPIO_PIN_SET) : \

@@ -6,33 +6,33 @@ void Root1Screen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     {
         if (msg->param[1] == 0)  //弹起来 关电磁阀
         {
-            XIPANA(1);
+            XP_A(1);
         }
         else    //按下去 开电磁阀
         {
-            XIPANA(0);
+            XP_A(0);
         }
     }
     else if (control_id == 7)  //吸盘B  Y6
     {
         if (msg->param[1] == 0)  //弹起来 关电磁阀
         {
-            XIPANB(1);
+            XP_B(1);
         }
         else    //按下去 开电磁阀
         {
-            XIPANB(0);
+            XP_B(0);
         }
     }
     else if (control_id == 8) //真空泵
     {
         if (msg->param[1] == 0)  //弹起来 关泵
         {
-            XIPANMO(1);
+            ZHENKONG_MOTO(1);
         }
         else    //按下去 开泵
         {
-            XIPANMO(0);
+            ZHENKONG_MOTO(0);
         }
     }
     else if (control_id == 29)  //程序界面
@@ -133,7 +133,7 @@ void Root1Screen::HandleMotorPopup(uint16_t screen_id, PCTRL_MSG msg, u8 control
         {
             //0x07代表小车
             //小车使能
-            Car_En_Ctrl(1);
+            CAR_EN_CTRL(1);
             MyFengMsg.CTRLB = (MOTOCar) << 5 | control_id;//最高三位电机编码低五位控件ID  
         }
     }

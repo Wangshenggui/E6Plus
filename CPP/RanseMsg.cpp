@@ -7334,7 +7334,7 @@ void RanseMsg::HandWork(void)
                             }
                             if (WaterFlag == 0)   //说明水缸没有架子
                             {
-                                JINSHUI1(1);
+                                SHUIXI_JINSHUI(1);
                                 Water_OpenFlag = 0;
                             }
                         }
@@ -7364,7 +7364,7 @@ void RanseMsg::HandWork(void)
                             }
                             if (WaterFlag == 0)   //说明水缸没有架子
                             {
-                                JINSHUI1(1);
+                                SHUIXI_JINSHUI(1);
                                 Water_OpenFlag = 0;
                             }
                         }
@@ -7764,7 +7764,7 @@ void RanseMsg::HandWork(void)
                         }
                         if (WaterFlag == 0)   //说明水缸没有架子
                         {
-                            JINSHUI1(1);
+                            SHUIXI_JINSHUI(1);
                             Water_OpenFlag = 0;
                         }
                     }
@@ -7793,7 +7793,7 @@ void RanseMsg::HandWork(void)
                         }
                         if (WaterFlag == 0)   //说明水缸没有架子
                         {
-                            JINSHUI1(1);
+                            SHUIXI_JINSHUI(1);
                             Water_OpenFlag = 0;
                         }
                     }
@@ -8105,7 +8105,7 @@ void RanseMsg::ProgWork(void)//未被占用 或者 被自己占用
                                     MyZhan[JingX[Tempk]].InUse = MyProgRun[JQList[Tempi]].serial;//内部占用			
                                     if (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"流水"))
                                     {
-                                        JINSHUI1(0);    //开水阀
+                                        SHUIXI_JINSHUI(0);    //开水阀
                                         Water_OpenFlag = 1;
                                     }
                                     else if ((!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"水洗"))\
@@ -8121,7 +8121,7 @@ void RanseMsg::ProgWork(void)//未被占用 或者 被自己占用
                                                          || (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"水洗5"))
 										       )											
 										{
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
     }
@@ -8166,7 +8166,7 @@ return;//分配完成,直接执行
             MyZhan[MyProgRun[JQList[Tempi]].runStep[0].Gang].InUse = MyProgRun[JQList[Tempi]].serial;//内部占用
             if (!strcmp((char*)MyGang.GangData[MyProgRun[JQList[Tempi]].runStep[0].Gang].Name, (char*)"流水"))
             {
-                JINSHUI1(0);    //开水阀
+                SHUIXI_JINSHUI(0);    //开水阀
                 Water_OpenFlag = 1;
             }
             else if ((!strcmp((char*)MyGang.GangData[MyProgRun[JQList[Tempi]].runStep[0].Gang].Name, (char*)"水洗"))\
@@ -8181,7 +8181,7 @@ return;//分配完成,直接执行
 
                                                  || (!strcmp((char*)MyGang.GangData[MyProgRun[JQList[Tempi]].runStep[0].Gang].Name, (char*)"水洗5")))
 									{
-                JINSHUI1(0);    //开水阀
+                SHUIXI_JINSHUI(0);    //开水阀
                 Water_OpenFlag = 1;
             }
         }
@@ -8200,7 +8200,7 @@ return;//分配完成,直接执行
                                        || (!strcmp((char*)MyGang.GangData[MyProgRun[JQList[Tempi]].runStep[0].Gang].Name, (char*)"流水"))\
 											 )   //如果占用了也要判断一下水阀的状态  1没开
 							{
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
         MyHand.HandNow = MyProgRun[JQList[Tempi]].nowGang;//从这里拿走
@@ -8288,7 +8288,7 @@ return;//分配完成,直接执行
                                 MyZhan[JingX[Tempk]].InUse = MyProgRun[YXList[Tempi]].serial;//内部占用
                                 if (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"流水"))
                                 {
-                                    JINSHUI1(0);    //开水阀
+                                    SHUIXI_JINSHUI(0);    //开水阀
                                     Water_OpenFlag = 1;
                                 }
                                 else if (
@@ -8303,7 +8303,7 @@ return;//分配完成,直接执行
                             || (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"水洗5"))
 													 )
 										{
-    JINSHUI1(0);    //开水阀
+    SHUIXI_JINSHUI(0);    //开水阀
     Water_OpenFlag = 1;
 }
 									}
@@ -8346,7 +8346,7 @@ return;//分配完成,直接执行
         MyZhan[TempSW].InUse = MyProgRun[YXList[Tempi]].serial;//内部占用
         if (!strcmp((char*)MyGang.GangData[TempSW].Name, (char*)"流水"))
         {
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
         else if (
@@ -8362,7 +8362,7 @@ return;//分配完成,直接执行
                                                 || (!strcmp((char*)MyGang.GangData[TempSW].Name, (char*)"水洗5"))
 											 )
 									{
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
         MyHand.HandNow = MyProgRun[YXList[Tempi]].nowGang;//从这里拿走
@@ -8447,7 +8447,7 @@ return;//分配完成,直接执行
                                 MyZhan[JingX[Tempk]].InUse = MyProgRun[PTList[Tempi]].serial;//内部占用
                                 if (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"流水"))
                                 {
-                                    JINSHUI1(0);    //开水阀
+                                    SHUIXI_JINSHUI(0);    //开水阀
                                     Water_OpenFlag = 1;
                                 }
                                 else if (
@@ -8464,7 +8464,7 @@ return;//分配完成,直接执行
                                                          || (!strcmp((char*)MyGang.GangData[JingX[Tempk]].Name, (char*)"水洗5"))\
 											     )
 										{
-    JINSHUI1(0);    //开水阀
+    SHUIXI_JINSHUI(0);    //开水阀
     Water_OpenFlag = 1;
 }
 									}
@@ -8505,7 +8505,7 @@ return;//分配完成,直接执行
         MyZhan[TempSW].InUse = MyProgRun[PTList[Tempi]].serial;//内部占用
         if (!strcmp((char*)MyGang.GangData[TempSW].Name, (char*)"流水"))
         {
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
         else if ((!strcmp((char*)MyGang.GangData[TempSW].Name, (char*)"水洗"))\
@@ -8521,7 +8521,7 @@ return;//分配完成,直接执行
                                                  || (!strcmp((char*)MyGang.GangData[TempSW].Name, (char*)"水洗5"))\
 									     )
 								{
-            JINSHUI1(0);    //开水阀
+            SHUIXI_JINSHUI(0);    //开水阀
             Water_OpenFlag = 1;
         }
         MyHand.HandNow = MyProgRun[PTList[Tempi]].nowGang;//从这里拿走
@@ -9028,7 +9028,7 @@ void RanseMsg::Creat_Ranse(void)
                 //监控界面2 控件104 显示状态 
                 MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行");
                 My485_uart6.Light(0x02); //创建任务显示绿色
-                StartLed(1);                   //Start按键灯灭
+                JINGANG_DENG(1);                   //Start按键灯灭
                 Modify_flag = 1;                //表示有程序创建
                 Power_Pro_Num = 1;
                 Ranse_Count_Num++;  //染色执行计数
@@ -9183,7 +9183,7 @@ void RanseMsg::Creat_Ranse(uint8_t  Ran_num)
                 MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行");
                 My485_uart6.Light(0x02); //创建任务显示绿色
                 MyDacai.SetScreen(2);  //切换到监控状态详情
-                StartLed(1);                   //Start按键灯灭
+                JINGANG_DENG(1);                   //Start按键灯灭
                 Modify_flag = 1;                //表示有程序创建
                 Power_Pro_Num = 1;
                 break;
@@ -9317,7 +9317,7 @@ void RanseMsg::RanseIN_Test(void)
 ******************************************************/
 void RanseMsg::Power_ON_Continue(void)
 {
-    JINSHUI1(0);    //开水阀
+    SHUIXI_JINSHUI(0);    //开水阀
                     //循环查询掉电时存的程序数据
                     //每3次循环
     for (uint8_t i = 0; i < 42; i += 3)

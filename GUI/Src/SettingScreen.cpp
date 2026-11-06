@@ -63,12 +63,12 @@ void SettingScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 18)  //水阀测试开水阀
     {
-        JINSHUI1(0);    //开水阀
+        SHUIXI_JINSHUI(0);    //开水阀
         Water_OpenFlag = 1;
     }
     else if (control_id == 19)  //水阀测试关水阀
     {
-        JINSHUI1(1);    //关水阀
+        SHUIXI_JINSHUI(1);    //关水阀
         Water_OpenFlag = 0;
     }
     else if (control_id == 24)  //开启水流检测  是

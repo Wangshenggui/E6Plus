@@ -73,7 +73,7 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
         //										{
         //											MyDly.PQDLY=1;
         //										}
-        //										PENJAO(0);          //开始喷胶
+        //										//PENJAO(0);          //开始喷胶
         //										My_BEEP.Blink(5,12,2);//提示一下
         //										MyDacai.SetButtonValue(2,135,1);//按键按下
         //									}
@@ -87,8 +87,8 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
                 if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
                 {
                     //小车使能
-                    Car_En_Ctrl(1);
-                    EndLed(1);
+                    CAR_EN_CTRL(1);
+                    CUGANG_DENG(1);
                     MyDacai.AnimationPlayFrame(18, 12, 1);     //
                     MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
                     CarRanZhan = 0;
@@ -105,8 +105,8 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
                 }
                 else
                 {
-                    Car_En_Ctrl(1);
-                    EndLed(1);
+                    CAR_EN_CTRL(1);
+                    CUGANG_DENG(1);
                     MyDacai.AnimationPlayFrame(18, 12, 1);     //
                     MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
                     //CarRanZhan=0;

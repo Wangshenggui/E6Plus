@@ -39,7 +39,7 @@ void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick)
             // 在里面
             if (!MOT[MOTOJG].Rst_Read())
             {
-                StartLed(0);
+                JINGANG_DENG(0);
             }
         }
         break;

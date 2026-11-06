@@ -2922,7 +2922,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                             {
                                 MyDly.PQDLY = 1;
                             }
-                            PENJAO(0);          //开始喷胶
+                            // //PENJAO(0);          //开始喷胶
                             My_BEEP.Blink(5, 12, 2);//提示一下
                             MyDacai.SetButtonValue(2, 140, 1);//按键按下
                         }
@@ -3124,7 +3124,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 22)  //点胶针电机零点保存
                     {
-                        DJMOTO(0);
+                        MAITA_POW(0);
                         delay_ms(800);
                         MOT[MOTMTDJ].SetMTDATA(0x64);
                         delay_ms(800);
@@ -3134,12 +3134,12 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 23)    //点胶针电机失能
                     {
-                        DJMOTO(1);
+                        MAITA_POW(1);
                         SoundMsg.JQCWarn(ERRADRR1);
                     }
                     else if (control_id == 24)  //点胶针电机使能
                     {
-                        DJMOTO(0);
+                        MAITA_POW(0);
                         SoundMsg.JQCWarn(ERRADRR1);
                     }
                     else if (control_id == 26)  //读取电机角度

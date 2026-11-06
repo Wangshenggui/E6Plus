@@ -88,9 +88,9 @@ void FengWork::FengPianAllRest(void)
     }
     case 6:
     {
-        DJMOTO(1); //开机点胶针断电
+        MAITA_POW(1); //开机点胶针断电
         delay_ms(1000);
-        DJMOTO(0); //开机点胶针供电
+        MAITA_POW(0); //开机点胶针供电
         delay_ms(1000);
         MyRst.FLG_RST_DJZD++;
         break;
@@ -146,12 +146,12 @@ void FengWork::FengPianAllRest(void)
 //    case 1:                    //启动全部复位
 //    {
 //        BILI(1);                //比例阀供电开启
-//        PENJAO(1);              //喷胶电磁阀关闭
+//        //PENJAO(1);              //喷胶电磁阀关闭
 //        PenjiaoFlag = 0;            //喷胶标志位
 //        Kaogang(0);             //烤缸关
-//        XIPANMO(1);             //吸盘气泵
-//        XIPANB(1);              //吸盘B关
-//        XIPANA(1);              //吸盘A关
+//        ZHENKONG_MOTO(1);             //吸盘气泵
+//        XP_B(1);              //吸盘B关
+//        XP_A(1);              //吸盘A关
 //        MyDly.PQDLY = 0;
 //        MOT[MOTOYP].SetEndCheck(0);//设置不检测限位 压片电机
 //        MyRst.FLG_RST_CARD = 1;  //小车电机复位 
@@ -695,9 +695,9 @@ void FengWork::FengPianAllRest(void)
 //    }
 //    case 6:
 //    {
-//        DJMOTO(1); //开机点胶针断电
+//        MAITA_POW(1); //开机点胶针断电
 //        delay_ms(1000);
-//        DJMOTO(0); //开机点胶针供电
+//        MAITA_POW(0); //开机点胶针供电
 //        delay_ms(1000);
 //        MyRst.FLG_RST_DJZD++;
 //        break;
@@ -1000,7 +1000,7 @@ void FengWork::PageMotoCtrlFeng(u8 Cmd)
                     if (!MOT[MOTOCar].Rst_Read())   //在复位点
                     {
                         //有复位小车失能
-                        Car_En_Ctrl(0);
+                        CAR_EN_CTRL(0);
                         DealFlag = 0;
                         MyFengMsg.CTRLB = 0;
                     }
@@ -1141,7 +1141,7 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
         if (!MOT[MOTOCar].Rst_Read())     //小车入有信号 先查询叉子状态
         {
-            Car_En_Ctrl(0);//小车失能
+            CAR_EN_CTRL(0);//小车失能
             if (MOT[MOTOCZ].Get_State() == STOP)
             {
                 ChaZiErrorCount = 0;
@@ -1307,7 +1307,7 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
             // MyDacai.SetTextValue(2, 57, (uint8_t*)"  ");
             RanseFengJia_Flag = 0;
 			// 架子放回后重新使能小车
-			Car_En_Ctrl(1);
+			CAR_EN_CTRL(1);
             //小车回到等待位置
             MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARRST, 3);//小车回到等待位置
             //后面加判断信号
@@ -1667,7 +1667,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_WRK_TPS = 0XFD;              //结束
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
-            PENJAO(1);                             //关闭喷胶
+            // //PENJAO(1);                             //关闭喷胶
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -1813,7 +1813,7 @@ void FengWork::MotoChackTui(void)
     {
         if (MyWork.FLG_WRK_DJZ == 0xFF)
         {
-            PENJAO(0);         //开始喷胶
+            // //PENJAO(0);         //开始喷胶
             PenjiaoFlag = 1;
             MyDly.PQDLQ = 0;    //开始喷胶延时前计时
             MyWork.FLG_WRK_TPS = 13; //下一步
@@ -1828,7 +1828,7 @@ void FengWork::MotoChackTui(void)
         {
             if (MyDly.PQDLQ < MyData.TPDLY)
             {
-                PENJAO(0);//开始喷胶
+                // //PENJAO(0);//开始喷胶
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -1844,7 +1844,7 @@ void FengWork::MotoChackTui(void)
         {
             if (MyDly.PQDLQ < MyData.TPDLY1)
             {
-                PENJAO(0);//开始喷胶
+                //PENJAO(0);//开始喷胶
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -1882,7 +1882,7 @@ void FengWork::MotoChackTui(void)
         else
         {
             MyDly.PQDLQ = 0; //清零
-            PENJAO(1);      //停止喷胶 
+            //PENJAO(1);      //停止喷胶 
             PenjiaoFlag = 0;
             MOT[MOTMTDJ].SetMTSP(0x141, 0xA4, 0x00, MyData.DJSPD, MyData.DJTQW);//点胶抬起位置	
 
@@ -2027,7 +2027,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_WRK_TPS = 0XFA;              //结束
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
-            PENJAO(1);                             //关闭喷胶
+            //PENJAO(1);                             //关闭喷胶
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -2086,11 +2086,11 @@ void FengWork::MotoChackTui(void)
         if (!MOT[MOTOSJ].Get_States())
         {
             MyWork.FLG_RUN_MOD = 1;//停机模式
-            PENJAO(1);           //关闭喷胶
+            //PENJAO(1);           //关闭喷胶
             PenjiaoFlag = 0;
             His_Save();
-//            Car_En_Ctrl(1);
-            EndLed(1);
+//            CAR_EN_CTRL(1);
+            CUGANG_DENG(1);
             Feng_Paused = 0;          //开始
             Fengpian_State = 0;         //封片状态置零，叉子到水平位置			
             MyWork.FLG_WRK_TPS++;
@@ -2404,9 +2404,9 @@ void FengWork::MotoChackYa(void)
     }
     case 14:   //压片电机下去吸片
     {
-        XIPANA(0);   //吸盘A开启
-        XIPANB(0);   //吸盘B开启
-        XIPANMO(0);  //真空泵开启
+        XP_A(0);   //吸盘A开启
+        XP_B(0);   //吸盘B开启
+        ZHENKONG_MOTO(0);  //真空泵开启
         MOT[MOTOYP].Ctrl_Set(MyData.YPALL, MyData.YPSPD, 3);//压片电机下去吸片
         MyWork.FLG_WRK_XYP++;
         break;
@@ -2423,9 +2423,9 @@ void FengWork::MotoChackYa(void)
     {
         if (!MOT[MOTOYP].End_Read())//检测到了片子信号    ？？ 
         {
-            XIPANA(0);   //吸盘A开启
-            XIPANB(0);   //吸盘B开启
-            XIPANMO(0);  //真空泵开启
+            XP_A(0);   //吸盘A开启
+            XP_B(0);   //吸盘B开启
+            ZHENKONG_MOTO(0);  //真空泵开启
             MyDly.XPDLY = MyData.XPDLY;     //先清零
             Check_State = 0;
             MyWork.FLG_WRK_XYP++;//下一步	
@@ -2606,7 +2606,7 @@ void FengWork::MotoChackYa(void)
     {
         if (!MOT[MOTOYP].Get_States())
         {
-            XIPANA(1);            //关吸盘A
+            XP_A(1);            //关吸盘A
             MyDly.YPDLY = 0;      //先清空
             MyWork.FLG_WRK_XYP++;//下一步
         }
@@ -2626,7 +2626,7 @@ void FengWork::MotoChackYa(void)
         else
         {
             MyDly.YPDLY = 0;//清零
-            XIPANA(1);//关吸盘A
+            XP_A(1);//关吸盘A
             MyWork.FLG_WRK_XYP++;//下一步					
         }
         break;
@@ -2652,9 +2652,9 @@ void FengWork::MotoChackYa(void)
     {
         if (!MOT[MOTOYP].Get_States())
         {
-            XIPANA(1);   //关吸盘A
-            XIPANB(1);   //关吸盘B
-            XIPANMO(1);  //关真空泵
+            XP_A(1);   //关吸盘A
+            XP_B(1);   //关吸盘B
+            ZHENKONG_MOTO(1);  //关真空泵
             MyDly.YPDLY = 0;//先清空
             MyWork.FLG_WRK_XYP++;//下一步
         }
@@ -2680,9 +2680,9 @@ void FengWork::MotoChackYa(void)
     }
     case 39:    //使能压片传感器控制
     {
-        XIPANA(1);    //关吸盘A
-        XIPANB(1);    //关吸盘B
-        XIPANMO(1);    //关真空泵
+        XP_A(1);    //关吸盘A
+        XP_B(1);    //关吸盘B
+        ZHENKONG_MOTO(1);    //关真空泵
         MOT[MOTOYP].SetEndCheck(1);
         MyWork.FLG_WRK_XYP++;//下一步
         break;
@@ -2867,9 +2867,9 @@ void FengWork::MotoChackYa(void)
     {
         if (!MOT[MOTOXP].Get_States())
         {
-            XIPANA(1);     //关吸盘A
-            XIPANB(1);     //关吸盘B
-            XIPANMO(1);    //关吸盘
+            XP_A(1);     //关吸盘A
+            XP_B(1);     //关吸盘B
+            ZHENKONG_MOTO(1);    //关吸盘
             MyWork.FLG_WRK_XYP++;//下一步
         }
         else
@@ -3078,7 +3078,7 @@ void FengWork::DropGlue(void)
         {
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
-                PENJAO(0);          //开始喷胶
+                //PENJAO(0);          //开始喷胶
                 CtrlPenBtnFlag = 0;
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -3089,7 +3089,7 @@ void FengWork::DropGlue(void)
             }
             else
             {
-                PENJAO(0);          //开始喷胶
+                //PENJAO(0);          //开始喷胶
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -3121,7 +3121,7 @@ void FengWork::DropGlue(void)
         {
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
-                PENJAO(0);          //开始喷胶
+                //PENJAO(0);          //开始喷胶
                 CtrlPenBtnFlag = 0;  //
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -3132,7 +3132,7 @@ void FengWork::DropGlue(void)
             }
             else
             {
-                PENJAO(0);          //开始喷胶
+                //PENJAO(0);          //开始喷胶
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -3148,7 +3148,7 @@ void FengWork::DropGlue(void)
     {
         if (!MyDly.PQDLY)//喷胶结束，去浸泡位置
         {
-            PENJAO(1);          //关闭喷胶
+            //PENJAO(1);          //关闭喷胶
             FJPenEndDelay = MyData.powerOnGlueDelay;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
             MyWork.FLG_WRK_DJZ++;
@@ -3223,7 +3223,7 @@ void FengWork::DropGlue(void)
             if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000)))
             {
                 FJPenDelay = MyData.DJFJYT;
-                PENJAO(0);          //开始喷胶
+                //PENJAO(0);          //开始喷胶
                 MyWork.FLG_WRK_DJZ++;
             }
             else
@@ -3241,7 +3241,7 @@ void FengWork::DropGlue(void)
     {
         if (!FJPenDelay)//废胶倒计时结束结束
         {
-            PENJAO(1);          //关闭喷胶
+            //PENJAO(1);          //关闭喷胶
             MyWork.FLG_WRK_DJZ++;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
         }

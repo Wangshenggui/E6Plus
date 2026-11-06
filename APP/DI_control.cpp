@@ -77,7 +77,7 @@ void DI_Click_Callback(DI_ID id)
 		
 		case(DI_KEY_CuGang):
 		{
-			EndLed(0);
+			CUGANG_DENG(0);
 			MOT[MOTOCG].Ctrl_Set(-MyData.CGEND,MyData.CGRST,3);
 		}
 		break;
@@ -97,21 +97,21 @@ void DI_DoubleClick_Callback(DI_ID id)
 	{
 		case(DI_KEY_JinGang):
 		{
-			StartLed(1);
+			JINGANG_DENG(1);
 			MOT[MOTOJG].Ctrl_Set(MyData.JGEND,MyData.JGSPD,3);
 		}
 		break;
 		
 		case(DI_KEY_CuGang):
 		{
-			EndLed(1);
+			CUGANG_DENG(1);
 			MOT[MOTOCG].Ctrl_Set(MyData.CGEND,MyData.CGSPD,3);
 		}
 		break;
 
 		case(DI_KEY_JGJiaZi):
 		{
-			StartLed(0);
+			JINGANG_DENG(0);
 			MOT[MOTOCG].Ctrl_Set(-MyData.CGEND,MyData.CGRST,3);
 		}
 		break;

@@ -259,7 +259,7 @@ u8 USART1_RX_BUF[200];
      CODE2.Begin(4);                                 //编码器2
      MyRcan1.Begin(1);                               //MyCan1初始化
      MyFcan2.Begin(2);                               //MyCan2初始化
-     DJMOTO(0); //开机点胶针供电
+     MAITA_POW(0); //开机点胶针供电
      RS_485_TX6_ENABLE();
      First_boot_flag = 0;                             //第一次开机标志位
      OpenShowData();
@@ -282,9 +282,9 @@ u8 USART1_RX_BUF[200];
      
  //	while(1)
  //	{
- //	EndLed(1);
+ //	CUGANG_DENG(1);
  //		delay_ms(200);
- //		EndLed(0);
+ //		CUGANG_DENG(0);
  //		delay_ms(200);
  //	}
      /////////////////////////////////////////////////////
@@ -367,7 +367,7 @@ u8 USART1_RX_BUF[200];
              if ((flag == 1) && (!JGMRST))
              {
                  flag = 0;
-                 StartLed(0);     // Start按键灯亮
+                 JINGANG_DENG(0);     // Start按键灯亮
                  Test_Start = 1;
              }
          }
@@ -401,11 +401,11 @@ u8 USART1_RX_BUF[200];
  //                if (((!CarRanZhan) && (!CarZhan)))
  //                {
  //                    //小车使能
- //                    Car_En_Ctrl(1);
- //                    EndLed(1);
+ //                    CAR_EN_CTRL(1);
+ //                    CUGANG_DENG(1);
  //                    if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
  //                    {
- //                        EndLed(1);
+ //                        CUGANG_DENG(1);
  //                        Feng_Paused = 0;          //开始
  //                        MyDacai.AnimationPlayFrame(18, 12, 1);     //
  //                        MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
@@ -422,7 +422,7 @@ u8 USART1_RX_BUF[200];
  //                    }
  //                    else
  //                    {
- //                        EndLed(1);
+ //                        CUGANG_DENG(1);
  //                        Feng_Paused = 0;          //开始
  //                        MyDacai.AnimationPlayFrame(18, 12, 1);     //
  //                        MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
@@ -524,7 +524,7 @@ u8 USART1_RX_BUF[200];
              {
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
-                     PENJAO(1);           //停止喷胶
+                    //  //PENJAO(1);           //停止喷胶
                  }
                  Feng_Paused = 2;
              }
@@ -534,7 +534,7 @@ u8 USART1_RX_BUF[200];
                  Feng_Paused = 0;
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
-                     PENJAO(0);              //继续喷胶
+                    //  //PENJAO(0);              //继续喷胶
                      MyFengWok.PenjiaoFlag = 0;
                  }
                  MyDacai.AnimationPlayFrame(18, 10, 1);     //卡片故障
@@ -1022,12 +1022,12 @@ u8 USART1_RX_BUF[200];
  //                    if (((!CarRanZhan) && (!CarZhan)))
  //                    {
  //                        //小车使能
- //                        Car_En_Ctrl(1);
- //                        EndLed(1);
+ //                        CAR_EN_CTRL(1);
+ //                        CUGANG_DENG(1);
  //                        if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
  //                        {
  //                            CarRanZhan = 0;
- //                            EndLed(1);
+ //                            CUGANG_DENG(1);
  //                            Feng_Paused = 0;          //开始
  //                            Fengpian_State = 0;         //封片状态置零，叉子到水平位置	
  //                            MyDacai.AnimationPlayFrame(18, 12, 1);     //
@@ -1036,7 +1036,7 @@ u8 USART1_RX_BUF[200];
  //                        else
  //                        {
  //                            //CarRanZhan=0;
- //                            EndLed(1);
+ //                            CUGANG_DENG(1);
  //                            Feng_Paused = 0;          //开始
  //                            MyDacai.AnimationPlayFrame(18, 12, 1);     //
  //                            MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
@@ -2177,7 +2177,7 @@ u8 USART1_RX_BUF[200];
          if (!WaterError)   //有水溢出   报警提示不暂停
          {
              WaterError = 2;
-             JINSHUI1(1);                    //关水阀
+             SHUIXI_JINSHUI(1);                    //关水阀
              SoundC = MyFlag.WARNTIME;
              WarningFlag = WarningFlag | 0x01;
              MyDacai.AnimationPlayFrame(18, 20, 0);   //排水异常
@@ -2187,7 +2187,7 @@ u8 USART1_RX_BUF[200];
          else if (WaterError == 1)  //水正常了
          {
              WaterError = 3;
-             JINSHUI1(0);                         //开水阀
+             SHUIXI_JINSHUI(0);                         //开水阀
              WarningFlag = WarningFlag & 0x02;      //将错误消除
              MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行");
          }
