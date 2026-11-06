@@ -250,35 +250,35 @@ uint8_t MOTO::Rst_Read(void)
 		{
 			case MOTOCZ:    //叉子电机1复位信号
 			{
-				return CZMRST?1:0;       
+				return CHAZI_MOT_RET?1:0;       
 			}
 			case MOTOYP:    //压片电机2复位信号
 			{
-				return YPMRST?1:0;       
+				return YP_MOT_RET?1:0;       
 			}
 			case MOTOXP:    //吸片电机3复位信号
 			{
-				return XPMRST?1:0;       
+				return XP_MOT_RET?1:0;       
 			}
 			case MOTOTP:    //推片电机4复位信号
 			{
-				return TPMRST?1:0;       
+				return TP_MOT_RET?1:0;       
 			}
 			case MOTOCar:    //小车电机5复位信号
 			{
-				return CarMRST?1:0;       
+				return CAR_MOT_RET?1:0;       
 			}
 			case MOTOJG:    //进缸电机6复位信号
 			{
-				return JGMRST?1:0;       
+				return JINGANG_IN?1:0;       
 			}
 			case MOTOSJ:    //升降电机7复位信号
 			{
-				return SJMRST?1:0;       
+				return SJ_MOT_RET?1:0;       
 			}
 			case MOTOCG:    //电机8复位信号
 			{
-				return CGMRST?1:0;        
+				return CHUGANG_IN?1:0;        
 			}
 			case MOT08:    //电机9复位信号
 			{
@@ -310,12 +310,12 @@ uint8_t MOTO::End_Read(void)
 		{
 			case MOTOYP:         //压片终点检测
 			{
-				return PianCheck_IN?1:0;
+				return BOLI_IN?1:0;
 				break;
 			}
 			case MOTOCar:        //小车终点检测
 			{ 
-				return CarEndFlag?1:0;
+				return CAR_MOT_END?1:0;
 				break;
 			}
 			default:break;	

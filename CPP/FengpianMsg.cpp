@@ -1655,7 +1655,7 @@ void FengWork::MotoChackTui(void)
     }
     case 3:   //检测被动复位信号 
     {
-        if (!PianZi_IN)//被动片复位
+        if (!BDP_RET)//被动片复位
         {
             MyWork.FLG_WRK_TPS++;//下一步
         }
@@ -1768,7 +1768,7 @@ void FengWork::MotoChackTui(void)
     {
         if (!MOT[MOTOTP].Get_States())
         {
-            if (PianZi_IN)//有片子
+            if (BDP_RET)//有片子
             {
                 MyEnable.XPEnaFlag = 1;//允许吸片子	
                 if (!MyWork.FLG_WRK_XYP)
@@ -1911,7 +1911,7 @@ void FengWork::MotoChackTui(void)
         if (!MOT[MOTOTP].Get_States())
         {
             //压片允许不允许判断推片最末尾是否到位
-            if (!Tuipian_End)
+            if (!BDP_END)
             {
                 MyEnable.YPEnaFlag = 1;//允许压片了
             }
@@ -2015,7 +2015,7 @@ void FengWork::MotoChackTui(void)
     }
     case 24:  //判断被动是否到位
     {
-        if (!PianZi_IN)//被动片复位
+        if (!BDP_RET)//被动片复位
         {
             MyWork.FLG_WRK_TPS++;//下一步
         }
@@ -2185,7 +2185,7 @@ void FengWork::MotoChackTui(void)
     {
         if (!MyWork.FLG_PAU_SED)//暂停消除
         {
-            if (!PianZi_IN)//被动片复位
+            if (!BDP_RET)//被动片复位
             {
                 My_BEEP.Blink(5, 12, 2);//提示			
                 MyWork.FLG_WRK_TPS = 42;//下一步	
@@ -3434,7 +3434,7 @@ void FengWork::FengpianIN_Test(void)
         }
         //推片终点
         delay_ms(10);    //延时10ms判断状态
-        if (!Tuipian_End)                    //推片后检测
+        if (!BDP_END)                    //推片后检测
         {
             MyDacai.AnimationPlayFrame(6, 14, 1);
         }
@@ -3493,16 +3493,16 @@ void FengWork::FengpianIN_Test(void)
         //		}
 
 
-        //罩子检测
+        // //罩子检测
 
-        if (Zhaozi)                    //判断罩子是否合上\/
-        {
-            MyDacai.AnimationPlayFrame(6, 20, 1);
-        }
-        else
-        {
-            MyDacai.AnimationPlayFrame(6, 20, 0);
-        }
+        // if (Zhaozi)                    //判断罩子是否合上\/
+        // {
+        //     MyDacai.AnimationPlayFrame(6, 20, 1);
+        // }
+        // else
+        // {
+        //     MyDacai.AnimationPlayFrame(6, 20, 0);
+        // }
 
         //小车电机复位
         delay_ms(10);    //延时10ms判断状态
@@ -3526,17 +3526,17 @@ void FengWork::FengpianIN_Test(void)
         }
         //取架时架子检测
         delay_ms(10);    //延时10ms判断状态
-        if (!JiaQ_IN)                    //架子在位信号
-        {
-            MyDacai.AnimationPlayFrame(6, 23, 1);
-        }
-        else
-        {
-            MyDacai.AnimationPlayFrame(6, 23, 0);
-        }
+        // if (!JiaQ_IN)                    //架子在位信号
+        // {
+        //     MyDacai.AnimationPlayFrame(6, 23, 1);
+        // }
+        // else
+        // {
+        //     MyDacai.AnimationPlayFrame(6, 23, 0);
+        // }
         delay_ms(10);    //延时10ms判断状态
         //载玻片检测
-        if (!PianZi_IN)
+        if (!BDP_RET)
         {
             MyDacai.AnimationPlayFrame(6, 24, 1);
         }

@@ -80,59 +80,59 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 129)  //取架子
     {
-        if (JiaQ_IN)
-        {
-            if (((!CarRanZhan) && (!CarZhan)))
-            {
-                if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
-                {
-                    //小车使能
-                    CAR_EN_CTRL(1);
-                    CUGANG_DENG(1);
-                    MyDacai.AnimationPlayFrame(18, 12, 1);     //
-                    MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
-                    CarRanZhan = 0;
-                    Feng_Paused = 0;          //开始
-                    Fengpian_State = 0;         //封片状态置零，叉子到水平位置	
-                    if (Modify_flag == 0)  //没有任务
-                    {
-                        My485_uart6.Light(0x03);            //蓝灯  
-                    }
-                    else
-                    {
-                        My485_uart6.Light(0x02);            //绿灯
-                    }
-                }
-                else
-                {
-                    CAR_EN_CTRL(1);
-                    CUGANG_DENG(1);
-                    MyDacai.AnimationPlayFrame(18, 12, 1);     //
-                    MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
-                    //CarRanZhan=0;
-                    Feng_Paused = 0;          //开始
-                    WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空
-                    if (Modify_flag == 0)  //没有任务
-                    {
-                        My485_uart6.Light(0x03);            //蓝灯  
-                    }
-                    else
-                    {
-                        My485_uart6.Light(0x02);            //绿灯
-                    }
-                }
-                if (JiaZiFlag)
-                {
-                    MyDacai.SetScreen(2);//返回监控界面
-                    JiaZiFlag = 0;
-                }
-            }
-        }
-        else  //取架检测位置有信号
-        {
-            JiaZiFlag = 1;
-            MyDacai.SetScreen(21);//提示界面
-        }
+        // if (JiaQ_IN)
+        // {
+        //     if (((!CarRanZhan) && (!CarZhan)))
+        //     {
+        //         if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
+        //         {
+        //             //小车使能
+        //             CAR_EN_CTRL(1);
+        //             CUGANG_DENG(1);
+        //             MyDacai.AnimationPlayFrame(18, 12, 1);     //
+        //             MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
+        //             CarRanZhan = 0;
+        //             Feng_Paused = 0;          //开始
+        //             Fengpian_State = 0;         //封片状态置零，叉子到水平位置	
+        //             if (Modify_flag == 0)  //没有任务
+        //             {
+        //                 My485_uart6.Light(0x03);            //蓝灯  
+        //             }
+        //             else
+        //             {
+        //                 My485_uart6.Light(0x02);            //绿灯
+        //             }
+        //         }
+        //         else
+        //         {
+        //             CAR_EN_CTRL(1);
+        //             CUGANG_DENG(1);
+        //             MyDacai.AnimationPlayFrame(18, 12, 1);     //
+        //             MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
+        //             //CarRanZhan=0;
+        //             Feng_Paused = 0;          //开始
+        //             WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空
+        //             if (Modify_flag == 0)  //没有任务
+        //             {
+        //                 My485_uart6.Light(0x03);            //蓝灯  
+        //             }
+        //             else
+        //             {
+        //                 My485_uart6.Light(0x02);            //绿灯
+        //             }
+        //         }
+        //         if (JiaZiFlag)
+        //         {
+        //             MyDacai.SetScreen(2);//返回监控界面
+        //             JiaZiFlag = 0;
+        //         }
+        //     }
+        // }
+        // else  //取架检测位置有信号
+        // {
+        //     JiaZiFlag = 1;
+        //     MyDacai.SetScreen(21);//提示界面
+        // }
     }
     else if (control_id == 123)  //运行界面
     {

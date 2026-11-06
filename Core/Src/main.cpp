@@ -352,10 +352,10 @@ u8 USART1_RX_BUF[200];
          static uint32_t test_tick = 0;
          static uint8_t flag = 0;
          // 进缸检测
-         if ((!Rg2_FuziIN) && (flag == 0) && (JGMRST))
+         if ((!JIAGANG_IN) && (flag == 0) && (JINGANG_IN))
          {
              delay_ms(5);
-             if (!Rg2_FuziIN)
+             if (!JIAGANG_IN)
              {
                  flag = 1;
                  test_tick = HAL_GetTick();
@@ -364,7 +364,7 @@ u8 USART1_RX_BUF[200];
          // 一秒内视为进缸
          if (HAL_GetTick() - test_tick <= 1000)
          {
-             if ((flag == 1) && (!JGMRST))
+             if ((flag == 1) && (!JINGANG_IN))
              {
                  flag = 0;
                  JINGANG_DENG(0);     // Start按键灯亮
@@ -382,17 +382,17 @@ u8 USART1_RX_BUF[200];
          }
  
  
-         if (BP_FAN_EnFlag)    //玻片吹风打开才可以吹风
-         {
-             if (!JiaQ_IN && Fengpian_State == 1)//检测到架子且工位架子数大于0
-             {
-                 FengChuiJia(0);//风扇吹架开
-             }
-             else
-             {
-                 FengChuiJia(1);//风扇吹架关					
-             }
-         }
+        //  if (BP_FAN_EnFlag)    //玻片吹风打开才可以吹风
+        //  {
+        //      if (!JiaQ_IN && Fengpian_State == 1)//检测到架子且工位架子数大于0
+        //      {
+        //         //  FengChuiJia(0);//风扇吹架开
+        //      }
+        //      else
+        //      {
+        //         //  FengChuiJia(1);//风扇吹架关					
+        //      }
+        //  }
  //        if (!Qujia_IN)    //检测到架子且工位架子数大于0
  //        {
  //            WarningFlag1 = 0;
@@ -690,7 +690,7 @@ u8 USART1_RX_BUF[200];
              //加热条件浮子要有信号  加热输入有信号  是否需要加热
              if (MyData.Kaogang_Heat)    //如果染色流程需要烤缸，则标志位置1
              {
-                 if (!JGMRST)
+                 if (!JINGANG_IN)
                  {
                      Kaogang(1);
                  }
@@ -704,13 +704,13 @@ u8 USART1_RX_BUF[200];
                  FengCount10S > 0 ? FengCount10S-- : 0;
                  if (FengCount10S == 0)
                  {
-                     KGFengsan(1);//关风扇
-                     KGFengsan1(1);
+                    //  KGFengsan(1);//关风扇
+                    //  KGFengsan1(1);
                  }
              }
              //试剂加热控制
              //加热条件浮子要有信号  加热输入有信号  是否需要加热
-             if ((!Rg1_FuziIN) && (MyData.Reag1_Heat))
+             if ((!SJ_FUZI_IN) && (MyData.Reag1_Heat))
              {
                  if (Heat1_Warn_flag == 1)
                  {
@@ -735,7 +735,7 @@ u8 USART1_RX_BUF[200];
                          BengRightM21(1);           //关闭注水泵
                      }
                  }
-                 if (!Rg1_HeatIN)
+                 if (!SJ_FUZI_IN)
                  {
                      ReagHeat1(1);
                  }
@@ -746,7 +746,7 @@ u8 USART1_RX_BUF[200];
              }
              else if (MyData.Reag1_Heat)     //如果加热打开了 又没水了得提示一下
              {
-                 if (Rg1_FuziIN)      //缺水了要提示一下  先关了加热
+                 if (SJ_FUZI_IN)      //缺水了要提示一下  先关了加热
                  {
                      Heat1_Warn_flag = 1;
                      Beng1CountS++;
@@ -771,7 +771,7 @@ u8 USART1_RX_BUF[200];
                  }
              }
              //加热条件浮子要有信号  加热输入有信号  是否需要加热
-             if ((!Rg2_FuziIN) && (MyData.Reag2_Heat))
+             if ((!JIAGANG_IN) && (MyData.Reag2_Heat))
              {
                  if (Heat2_Warn_flag == 1)
                  {
@@ -796,18 +796,18 @@ u8 USART1_RX_BUF[200];
                          BengLeftM11(1);           //关闭注水泵
                      }
                  }
-                 if (!Rg2_HeatIN)
-                 {
-                     ReagHeat2(1);
-                 }
-                 else
-                 {
-                     ReagHeat2(0);
-                 }
+                //  if (!Rg2_HeatIN)
+                //  {
+                //      ReagHeat2(1);
+                //  }
+                //  else
+                //  {
+                //      ReagHeat2(0);
+                //  }
              }
              else if (MyData.Reag2_Heat)        //如果说加热打开了 但是试剂2没水了
              {
-                 if (Rg2_FuziIN)        //没水了
+                 if (JIAGANG_IN)        //没水了
                  {
                      Beng2CountS++;
                      Heat2_Warn_flag = 1;
@@ -1060,11 +1060,11 @@ u8 USART1_RX_BUF[200];
              {
                  if ((Waterdata1 | Waterdata2) != 0x03)
                  {
-                     if (!AIN10)//有水流信号
+                     if (!SHUILIU_IN)//有水流信号
                      {
                          Waterdata1 |= 0x01;
                      }
-                     if (AIN10)
+                     if (SHUILIU_IN)
                      {
                          Waterdata2 |= 0x02;
                      }
@@ -1692,11 +1692,11 @@ u8 USART1_RX_BUF[200];
      MyFlag.VOLUME = ((MyFlag.VOLUME - 1 + 0xE0) > 0xEF) ? 0xEF : (MyFlag.VOLUME - 1 + 0xE0);  //开机语音芯片音量大小需要设置，不然重新上电默认最大
      if (My_I2C.ReadOneByte(Add_FANONOFF) == 0)   //关闭风扇
      {
-         FanOnOff(1);
+        //  FanOnOff(1);
      }
      else
      {
-         FanOnOff(0);
+        //  FanOnOff(0);
      }
      //报警
      SoundMsg.JQCWarn(MyFlag.VOLUME);
@@ -1708,7 +1708,7 @@ u8 USART1_RX_BUF[200];
      SoundC = MyFlag.WARNTIME;
      MyData.XTOLD = My_I2C.ReadTwoByte(Add_XTOLD);//读 系统气压初始值
      BP_FAN_EnFlag = My_I2C.ReadOneByte(Add_BP_FAN_En);//读取玻片架子风扇
-     FengChuiJia(1);//风扇吹架关		
+    //  FengChuiJia(1);//风扇吹架关		
      //Root1 封片数据
      MyData.SYSPRES = My_I2C.ReadOneByte(Add_SYSPRES);//设定系统压力
      MyDacai.SetTextValue(6, 27, MyData.SYSPRES);//
@@ -1988,8 +1988,8 @@ u8 USART1_RX_BUF[200];
      if (MyData.Kaogang_Heat)   //开启试剂1加热
      {
          Kaogang(1);
-         KGFengsan(0);     //开风扇
-         KGFengsan1(0);     //开风扇
+        //  KGFengsan(0);     //开风扇
+        //  KGFengsan1(0);     //开风扇
          MyDacai.AnimationPlayFrame(18, 4, 1);
          MyDacai.AnimationPlayFrame(18, 39, 0);
      }
@@ -1997,8 +1997,8 @@ u8 USART1_RX_BUF[200];
      {
          //显示灰色
          Kaogang(0);
-         KGFengsan(1);     //关风扇
-         KGFengsan1(1);     //关风扇
+        //  KGFengsan(1);     //关风扇
+        //  KGFengsan1(1);     //关风扇
          MyDacai.AnimationPlayFrame(18, 4, 0);
          MyDacai.AnimationPlayFrame(18, 39, 1);
      }
@@ -2166,7 +2166,7 @@ u8 USART1_RX_BUF[200];
      if (Water_OpenFlag)      //只有开阀的时候才判断
      {
          //水洗有
-         if (FUZI_IN)                    //水太多了溢出
+         if (SX_FUZI_IN)                    //水太多了溢出
          {
              WaterError = 0;          //溢出
          }
@@ -2224,37 +2224,37 @@ u8 USART1_RX_BUF[200];
              }
          }
      }
-     //罩子开关
-     if (Zhaozi)                     //罩子闭合
-     {
-         if (Sendflag != 1)   //没有发送罩子状态则发送
-         {
-             Sendflag = 1;     //不连续发送
-             //是否暂停
-             if (MyData.OPEN_PRO)   //运行开始
-             {
-                 Ran_Paused = 3;
-                 MyDacai.SetButtonValue(2, 157, 0);//弹起
-                 MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行!");//
-                 WarningFlag = WarningFlag & 0x02;//将错误消除
-             }
-         }
-     }
-     else
-     {
-         if (Sendflag != 2)   //没有发送罩子状态则发送
-         {
-             Sendflag = 2;     //不连续发送
-             //反馈罩子打开
-             if (MyData.OPEN_PRO)   //运行开始
-             {
-                 Ran_Paused = 1;
-                 MyDacai.SetButtonValue(2, 157, 1);//按下
-                 MyDacai.SetTextValue(18, 2, (uint8_t*)"暂停运行");//soundC=MyFlag.WARNTIME;
-                 WarningFlag = WarningFlag & 0x01;
-             }
-         }
-     }
+    //  //罩子开关
+    //  if (Zhaozi)                     //罩子闭合
+    //  {
+    //      if (Sendflag != 1)   //没有发送罩子状态则发送
+    //      {
+    //          Sendflag = 1;     //不连续发送
+    //          //是否暂停
+    //          if (MyData.OPEN_PRO)   //运行开始
+    //          {
+    //              Ran_Paused = 3;
+    //              MyDacai.SetButtonValue(2, 157, 0);//弹起
+    //              MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行!");//
+    //              WarningFlag = WarningFlag & 0x02;//将错误消除
+    //          }
+    //      }
+    //  }
+    //  else
+    //  {
+    //      if (Sendflag != 2)   //没有发送罩子状态则发送
+    //      {
+    //          Sendflag = 2;     //不连续发送
+    //          //反馈罩子打开
+    //          if (MyData.OPEN_PRO)   //运行开始
+    //          {
+    //              Ran_Paused = 1;
+    //              MyDacai.SetButtonValue(2, 157, 1);//按下
+    //              MyDacai.SetTextValue(18, 2, (uint8_t*)"暂停运行");//soundC=MyFlag.WARNTIME;
+    //              WarningFlag = WarningFlag & 0x01;
+    //          }
+    //      }
+    //  }
  }
  
  /*****************************************************

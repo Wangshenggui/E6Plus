@@ -9245,7 +9245,7 @@ void RanseMsg::RanseIN_Test(void)
         }
         //水阀溢出
         delay_ms(10);    //延时10ms判断状态
-        if (!FUZI_IN)
+        if (!SX_FUZI_IN)
         {
             MyDacai.AnimationPlayFrame(12, 4, 1);
         }
@@ -9255,7 +9255,7 @@ void RanseMsg::RanseIN_Test(void)
         }
         //流量阀
         delay_ms(10);    //延时10ms判断状态
-        if (!AIN10)
+        if (!SHUILIU_IN)
         {
             MyDacai.AnimationPlayFrame(12, 5, 1);
         }
@@ -9290,7 +9290,7 @@ void RanseMsg::RanseIN_Test(void)
         delay_ms(200);
         //试剂1水阀浮子
         delay_ms(100);    //延时10ms判断状态
-        if (!Rg1_FuziIN)                    //试剂1浮球
+        if (!SJ_FUZI_IN)                    //试剂1浮球
         {
             MyDacai.AnimationPlayFrame(12, 29, 1);
         }
@@ -9300,7 +9300,7 @@ void RanseMsg::RanseIN_Test(void)
         }
         //试剂2水阀浮子
         delay_ms(100);    //延时10ms判断状态
-        if (!Rg2_FuziIN)                    //试剂2浮球
+        if (!JIAGANG_IN)                    //试剂2浮球
         {
             MyDacai.AnimationPlayFrame(12, 30, 1);
         }

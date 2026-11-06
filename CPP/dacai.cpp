@@ -2785,7 +2785,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                 {
                     if (control_id == 8)        //推片出
                     {
-                        if (Tuipian_End)
+                        if (BDP_END)
                         {
                             MyWork.FLG_KaPian_WOK = 1;
                         }
@@ -2857,8 +2857,8 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 41)       //烤缸加热开
                     {
-                        KGFengsan(0);     //开风扇
-                        KGFengsan1(0);     //开风扇
+                        // KGFengsan(0);     //开风扇
+                        // KGFengsan1(0);     //开风扇
                         MyData.Kaogang_Heat = 1;
                         My_I2C.WriteOneByte(Add_Kaogang_Heat, 1);//写
                     }
@@ -2916,16 +2916,16 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                 {
                     if (control_id == 2)     //喷胶按键
                     {
-                        if (Dj_IN)                    //判断点胶针是否放上必须拿出来才能喷胶
-                        {
-                            if (!MyDly.PQDLY)
-                            {
-                                MyDly.PQDLY = 1;
-                            }
-                            // //PENJAO(0);          //开始喷胶
-                            My_BEEP.Blink(5, 12, 2);//提示一下
-                            MyDacai.SetButtonValue(2, 140, 1);//按键按下
-                        }
+                        // if (Dj_IN)                    //判断点胶针是否放上必须拿出来才能喷胶
+                        // {
+                        //     if (!MyDly.PQDLY)
+                        //     {
+                        //         MyDly.PQDLY = 1;
+                        //     }
+                        //     // //PENJAO(0);          //开始喷胶
+                        //     My_BEEP.Blink(5, 12, 2);//提示一下
+                        //     MyDacai.SetButtonValue(2, 140, 1);//按键按下
+                        // }
                     }
                     break;
                 }
@@ -3346,12 +3346,12 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         else if (!strcmp((char*)TempData, (char*)"FANON"))   //排风扇打开
                         {
                             My_I2C.WriteOneByte(Add_FANONOFF, 1);//写
-                            FanOnOff(0);
+                            // FanOnOff(0);
                         }
                         else if (!strcmp((char*)TempData, (char*)"FANOFF"))   //排风扇关闭
                         {
                             My_I2C.WriteOneByte(Add_FANONOFF, 0);//写
-                            FanOnOff(1);
+                            // FanOnOff(1);
                         }
                         //保存当前大气压的值					
                         else if (!strcmp((char*)TempData, (char*)"qiya"))//保存标准大气压
@@ -3370,7 +3370,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         else if (!strcmp((char*)TempData, (char*)"bpfoff"))//关闭
                         {
                             My_BEEP.Blink(4, 10, 3);
-                            FengChuiJia(1);                                //风扇吹架关	
+                            // FengChuiJia(1);                                //风扇吹架关	
                             BP_FAN_EnFlag = 0;
                             My_I2C.WriteOneByte(Add_BP_FAN_En, BP_FAN_EnFlag);//写
                         }
