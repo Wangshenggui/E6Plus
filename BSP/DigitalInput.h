@@ -3,15 +3,16 @@
 
 #include "stm32h7xx.h"
 
-//IN22--PG11 
+//IN6---PI0 进缸按键
+#define KEY_JinGang_Port	GPIOI
+#define KEY_JinGang_Pin		GPIO_PIN_0
+//IN7---PG5 出缸按键
 #define KEY_CuGang_Port		GPIOG
-#define KEY_CuGang_Pin		GPIO_PIN_11
-//IN24--PG9 
-#define KEY_JinGang_Port	GPIOG
-#define KEY_JinGang_Pin		GPIO_PIN_9
-//IN2---PD3 
-#define KEY_JGJiaZi_Port	GPIOD
-#define KEY_JGJiaZi_Pin		GPIO_PIN_3
+#define KEY_CuGang_Pin		GPIO_PIN_5
+
+//IN8---PG4 进缸检测架子
+#define KEY_JGJiaZi_Port	GPIOG
+#define KEY_JGJiaZi_Pin		GPIO_PIN_4
 
 
 #ifdef __cplusplus

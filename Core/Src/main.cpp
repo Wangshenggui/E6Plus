@@ -351,37 +351,37 @@ u8 USART1_RX_BUF[200];
          // 运行进出缸程序状态机
          InOutVat_Fsm(tick);
  
-         static uint32_t test_tick = 0;
-         static uint8_t flag = 0;
-         // 进缸检测
-         if ((!JIAGANG_IN) && (flag == 0) && (JINGANG_IN))
-         {
-             delay_ms(5);
-             if (!JIAGANG_IN)
-             {
-                 flag = 1;
-                 test_tick = HAL_GetTick();
-             }
-         }
-         // 一秒内视为进缸
-         if (HAL_GetTick() - test_tick <= 1000)
-         {
-             if ((flag == 1) && (!JINGANG_IN))
-             {
-                 flag = 0;
-                 JINGANG_DENG(0);     // Start按键灯亮
-                 Test_Start = 1;
-             }
-         }
-         else if (HAL_GetTick() - test_tick >= 1500)
-         {
-             flag = 0;
-         }
+        //  static uint32_t test_tick = 0;
+        //  static uint8_t flag = 0;
+        //  // 进缸检测
+        //  if ((!JIAGANG_IN) && (flag == 0) && (JINGANG_IN))
+        //  {
+        //      delay_ms(5);
+        //      if (!JIAGANG_IN)
+        //      {
+        //          flag = 1;
+        //          test_tick = HAL_GetTick();
+        //      }
+        //  }
+        //  // 一秒内视为进缸
+        //  if (HAL_GetTick() - test_tick <= 1000)
+        //  {
+        //      if ((flag == 1) && (!JINGANG_IN))
+        //      {
+        //          flag = 0;
+        //          JINGANG_DENG(0);     // Start按键灯亮
+        //          Test_Start = 1;
+        //      }
+        //  }
+        //  else if (HAL_GetTick() - test_tick >= 1500)
+        //  {
+        //      flag = 0;
+        //  }
  
-         if (Test_Start == 1) {
-             Test_Start = 0;
-             TestRanse();
-         }
+        //  if (Test_Start == 1) {
+        //      Test_Start = 0;
+        //      TestRanse();
+        //  }
  
  
         //  if (BP_FAN_EnFlag)    //玻片吹风打开才可以吹风

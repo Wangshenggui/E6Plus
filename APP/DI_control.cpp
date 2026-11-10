@@ -3,6 +3,7 @@
 
 #include "features.h"
 #include "InOutVat.h"
+#include "RanseMsg.h"
 
 extern MOTO MOT[15];                  //15个电机
 extern DATA_Str MyData;          //电机配置结构体 喷胶等
@@ -31,7 +32,7 @@ void app_di_fsm_init()
 	cfg.get_state              = Key_GetState;
 	cfg.long_press_time        = 0;				// 长按触发时间，0为不触发
 	cfg.long_repeat_time       = 0;				// 长按后连续触发时间，0为不触发
-	cfg.double_click_time      = 200;				// 双击触发窗口，0为不触发
+	cfg.double_click_time      = 0;				// 双击触发窗口，0为不触发
 	cfg.click_callback         = DI_Click_Callback;
 	cfg.double_click_callback  = DI_DoubleClick_Callback;
 	cfg.long_press_callback    = DI_LongPress_Callback;
@@ -43,7 +44,7 @@ void app_di_fsm_init()
 	cfg.get_state              = Key_GetState;
 	cfg.long_press_time        = 0;				// 长按触发时间，0为不触发
 	cfg.long_repeat_time       = 0;				// 长按后连续触发时间，0为不触发
-	cfg.double_click_time      = 200;				// 双击触发窗口，0为不触发
+	cfg.double_click_time      = 0;				// 双击触发窗口，0为不触发
 	// 初始化KEY状态机
 	DI_KEY_CuGang_Fsm = DI_FSM_Init(&cfg);
 
@@ -69,16 +70,19 @@ void DI_Click_Callback(DI_ID id)
 {
 	switch(id)
 	{
+		// 进缸按钮
 		case(DI_KEY_JinGang):
 		{
-			invat_fsm.state = IOV_STATE_START;
+			// 启动进缸状态机
+			SetInVat_State(IOV_STATE_START);
 		}
 		break;
 		
+		// 出缸按钮
 		case(DI_KEY_CuGang):
 		{
-			CUGANG_DENG(0);
-			MOT[MOTOCG].Ctrl_Set(-MyData.CGEND,MyData.CGRST,3);
+			// 启动出缸状态机
+			SetOutVat_State(IOV_STATE_START);
 		}
 		break;
 		
@@ -95,24 +99,16 @@ void DI_DoubleClick_Callback(DI_ID id)
 {
 	switch(id)
 	{
-		case(DI_KEY_JinGang):
-		{
-			JINGANG_DENG(1);
-			MOT[MOTOJG].Ctrl_Set(MyData.JGEND,MyData.JGSPD,3);
-		}
-		break;
-		
-		case(DI_KEY_CuGang):
-		{
-			CUGANG_DENG(1);
-			MOT[MOTOCG].Ctrl_Set(MyData.CGEND,MyData.CGSPD,3);
-		}
-		break;
-
+		// 进缸架子检测
 		case(DI_KEY_JGJiaZi):
 		{
-			JINGANG_DENG(0);
-			MOT[MOTOCG].Ctrl_Set(-MyData.CGEND,MyData.CGRST,3);
+			// 不是检测时候
+			if (GetInVat_Rack() == false)
+			{
+				return;
+			}
+			// 进缸有架子
+			SetInHas_Flag(true);
 		}
 		break;
 		
@@ -129,12 +125,6 @@ void DI_LongPress_Callback(DI_ID id)
 {
 	switch(id)
 	{
-		case(DI_KEY_JinGang):
-		{
-			
-		}
-		break;
-		
 		default:
 		{
 			
@@ -148,12 +138,6 @@ void DI_LongPressRepeat_Callback(DI_ID id)
 {
 	switch(id)
 	{
-		case(DI_KEY_JinGang):
-		{
-			
-		}
-		break;
-		
 		default:
 		{
 			

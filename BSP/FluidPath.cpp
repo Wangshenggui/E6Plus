@@ -42,10 +42,7 @@ static void Valve_SetState(VALVE_ID id, VALVE_STATE state)
 	{
 		pinState = (valve_registry[id].polarity == VALVE_POLARITY_LOW) ? GPIO_PIN_SET : GPIO_PIN_RESET;
 	}
-	HAL_GPIO_WritePin(
-		valve_registry[id].GPIOx, 
-		valve_registry[id].GPIO_Pin, 
-		pinState);
+	HAL_GPIO_WritePin(valve_registry[id].GPIOx, valve_registry[id].GPIO_Pin, pinState);
 }
 
 // 阀门去向控制

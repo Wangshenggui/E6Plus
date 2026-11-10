@@ -13,20 +13,23 @@ extern "C"{
     {
         IOV_STATE_START,		// 启动
         IOV_STATE_RUN,		    // 执行中
+        IOV_STATE_STOP,		    // 执行中
         IOV_STATE_IDLE			// 空闲
     } IOV_STATE;
 
-    typedef struct
-    {
-        IOV_STATE state;
-    } InOutVat_Structure;
-    extern InOutVat_Structure invat_fsm;
-    
+    /*前向声明*/
+    typedef struct InOutVat_Structure InOutVat_Structure;
+
+    void SetInVat_State(IOV_STATE state);
+void SetOutVat_State(IOV_STATE state);
+
+void SetInHas_Flag(bool flag);
+void SetOutHas_Flag(bool flag);
+
+    bool GetInVat_Rack(void);
+bool GetOutVat_Rack(void);
 
 void InOutVat_Fsm(uint32_t tick);
-
-
-
 
 
 #ifdef __cplusplus

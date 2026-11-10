@@ -1,0 +1,166 @@
+#include "InOutVat.h"
+#include "MotorReset.h"
+#include "Auxiliary.h"
+#include "FengpianMsg.h"
+#include "features.h"
+#include "Interface.h"
+
+extern MOTO MOT[15];                  //15个电机
+extern DATA_Str MyData;          //电机配置结构体 喷胶等
+extern RST_Str MyRst;            //电机复位完成标志
+extern FengWork MyFengWok;      //封片机操作
+extern uint8_t  Fengpian_State;              //封片状态
+
+extern void TestRanse(void);
+
+
+/* 进出缸结构体 */
+struct InOutVat_Structure
+{
+    IOV_STATE state;
+    bool vat_rack_flag;     // 进出缸架子检测标志位
+    bool has_rack_flag;     // 有架子标志位
+
+    uint8_t motor_index;    // 电机索引
+    
+    GPIO_TypeDef* GPIOx;        // 灯端口
+    uint16_t GPIO_Pin;          // 灯引脚
+};
+
+InOutVat_Structure invat_fsm = 
+{
+    IOV_STATE_IDLE, // 初始状态
+    false,  // 进出缸架子检测标志位
+    false,  // 有架子标志位
+
+    MOTOJG, // 电机索引
+
+    GPIOE,  // 灯端口
+    GPIO_PIN_2, // 灯引脚
+};
+
+InOutVat_Structure outvat_fsm = 
+{
+    IOV_STATE_IDLE, // 初始状态
+    false,  // 进出缸架子检测标志位
+    false,  // 有架子标志位
+
+    MOTOCG, // 电机索引
+
+    GPIOE,  // 灯端口
+    GPIO_PIN_3, // 灯引脚
+};
+
+void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick);
+
+void InOutVat_Fsm(uint32_t tick)
+{
+    InVat_Fsm(&invat_fsm,  tick);
+    InVat_Fsm(&outvat_fsm, tick);
+}
+
+//////////////////////
+void SetInVat_State(IOV_STATE state)
+{
+    invat_fsm.state = state;
+}
+void SetOutVat_State(IOV_STATE state)
+{
+    outvat_fsm.state = state;
+}
+//////////////////////
+void SetInHas_Flag(bool flag)
+{
+    invat_fsm.has_rack_flag = flag;
+}
+void SetOutHas_Flag(bool flag)
+{
+    outvat_fsm.has_rack_flag = flag;
+}
+//////////////////////
+bool GetInVat_Rack(void)
+{
+    return invat_fsm.vat_rack_flag;
+}
+bool GetOutVat_Rack(void)
+{
+    return outvat_fsm.vat_rack_flag;
+}
+
+static void light(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState)
+{
+    HAL_GPIO_WritePin(GPIOx, GPIO_Pin, PinState);
+}
+
+void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick)
+{
+    switch(fsm->state)
+    {
+        // 空闲
+        case(IOV_STATE_IDLE):
+        {
+            
+        }
+        break;
+        
+        // 启动
+        case(IOV_STATE_START):
+        {
+            // 点亮进缸灯
+            light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_RESET);
+            // 在里面
+            if (!MOT[fsm->motor_index].Rst_Read())
+            {
+                // 进缸-出
+                MOT[fsm->motor_index].Ctrl_Set(MyData.JGEND,MyData.JGSPD,3);
+                fsm->state = IOV_STATE_RUN;
+                // 从里面出来，不检测架子
+                fsm->vat_rack_flag = false;
+            }
+            else    // 在外面
+            {
+                // 进缸-出，确保进缸到位
+                MOT[fsm->motor_index].Ctrl_Set(-0x7FFFFFFF,MyData.JGRST,3);
+                fsm->state = IOV_STATE_RUN;
+                // 从外面进去，启动进缸架子检测
+                fsm->vat_rack_flag = true;
+            }
+        }
+        break;
+
+        // 执行中
+        case(IOV_STATE_RUN):
+        {
+            if (!MOT[fsm->motor_index].Get_States())
+            {
+                fsm->state = IOV_STATE_STOP;
+            }
+        }
+        break;
+
+        // 停止
+        case(IOV_STATE_STOP):
+        {
+            light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_SET);
+            // 进缸，检测架子状态
+            if(fsm == &invat_fsm)
+            {
+                // 有架子
+                if (fsm->has_rack_flag == true)
+                {
+                    // 清空架子标志
+                    fsm->has_rack_flag = false;
+                    TestRanse();
+                }
+            }
+            
+            // 关闭进缸架子检测
+            fsm->vat_rack_flag = false;
+            // 空闲等待
+            fsm->state = IOV_STATE_IDLE;
+        }
+        break;
+    }
+}
+
+
