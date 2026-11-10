@@ -30,7 +30,7 @@ class FengWork{
 	  void His_Save(void);               //存储历史记录
 	  void FengpianIN_Test(void);         //Root1界面检测信号
 		 void DropGlue(void);               //点胶函数
-	void FengPianAllRest(void);
+	void MaiTaRest(void);				//脉塔复位函数
 
 }; 
 extern ErrorFlag MyError;       //错误系统错误标志

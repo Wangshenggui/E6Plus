@@ -316,7 +316,7 @@ u8 USART1_RX_BUF[200];
          Motor_Rest_FSM_Run(tick);
          
          // 脉塔点胶复位，移动到浸针位
-         MyFengWok.FengPianAllRest();
+         MyFengWok.MaiTaRest();
          
          MyRanseMsg.RestXYZ(4);
          MyRanseMsg.WarningClear(WarnMoto);//解除故障

@@ -45,53 +45,53 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/dacai.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/features.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/FengpianMsg.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Interface.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/RanseMsg.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/sys/delay.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/sys/sys.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/sys/usart.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Src/dacai.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Src/features.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Src/FengpianMsg.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Src/Interface.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Src/RanseMsg.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/Src/delay.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/Src/sys.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/Src/usart.c
 
     # GUI
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/BootScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/ProgramScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/MonitorScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/RunningScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/SettingScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/HistoryScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/Root1Screen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/Root2Screen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/StepDetailScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/StepSettingScreen.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Src/ReagentScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/BootScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/ProgramScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/MonitorScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/RunningScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/SettingScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/HistoryScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/Root1Screen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/Root2Screen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/StepDetailScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/StepSettingScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/ReagentScreen.cpp
     
     
     # BSP层
-    ${CMAKE_CURRENT_SOURCE_DIR}/BSP/DigitalInput.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/BSP/FluidPath.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Src/DigitalInput.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Src/FluidPath.cpp
     
     # MID层
-    ${CMAKE_CURRENT_SOURCE_DIR}/MID/DI_fsm.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/MID/MotorReset_fsm.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/MID/PlungerPump.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/MID/InOutVat.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Src/DI_fsm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Src/MotorReset_fsm.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Src/PlungerPump.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Src/InOutVat.cpp
     
     # APP层
-    ${CMAKE_CURRENT_SOURCE_DIR}/APP/DI_control.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/APP/MotorReset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Src/DI_control.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Src/MotorReset.cpp
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-    ${CMAKE_CURRENT_SOURCE_DIR}/CPP
-    ${CMAKE_CURRENT_SOURCE_DIR}/sys
-    ${CMAKE_CURRENT_SOURCE_DIR}/BSP
-    ${CMAKE_CURRENT_SOURCE_DIR}/MID
-    ${CMAKE_CURRENT_SOURCE_DIR}/APP
-    ${CMAKE_CURRENT_SOURCE_DIR}/GUI/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/CPP/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/sys/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Inc
 )
 
 # Add project symbols (macros)

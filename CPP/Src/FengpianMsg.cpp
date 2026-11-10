@@ -3,8 +3,9 @@
 /**************************************************
 *封片部分复位函数
 ************************************************/
-void FengWork::FengPianAllRest(void)
+void FengWork::MaiTaRest(void)
 {
+    static uint32_t tick = 0;
 	//点胶针电机复位
     switch (MyRst.FLG_RST_DJZD)
     {
@@ -69,10 +70,14 @@ void FengWork::FengPianAllRest(void)
             if (((MOT[MOTMTDJ].Code - 36000) < (5000 + 1000)) && ((MOT[MOTMTDJ].Code - 36000) >= (5000 - 1000)))   //异常情况1
             {
                 MyRst.FLG_RST_DJZD++;
+                tick = HAL_GetTick();
+                MAITA_POW(1); //开机点胶针断电
             }
             else if (((MOT[MOTMTDJ].Code + 36000) < (-1000 + 1000)) && ((MOT[MOTMTDJ].Code + 36000) >= (-1000 - 1000)))  //异常情况2
             {
                 MyRst.FLG_RST_DJZD++;
+                tick = HAL_GetTick();
+                MAITA_POW(1); //开机点胶针断电
             }
             else
             {
@@ -88,11 +93,28 @@ void FengWork::FengPianAllRest(void)
     }
     case 6:
     {
-        MAITA_POW(1); //开机点胶针断电
-        delay_ms(1000);
-        MAITA_POW(0); //开机点胶针供电
-        delay_ms(1000);
-        MyRst.FLG_RST_DJZD++;
+        static bool flag = false;
+        if(HAL_GetTick() - tick >= 1000)
+        {
+            tick = HAL_GetTick();
+
+            if(flag == false)
+            {
+                flag = true;
+                MAITA_POW(0); //开机点胶针供电
+            }
+            else
+            {
+                flag = false;
+                MyRst.FLG_RST_DJZD++;
+            }
+        }
+
+        // MAITA_POW(1); //开机点胶针断电
+        // delay_ms(1000);
+        // MAITA_POW(0); //开机点胶针供电
+        // delay_ms(1000);
+        // MyRst.FLG_RST_DJZD++;
         break;
     }
     case 7:     //点胶针电机去浸针位置
