@@ -12,8 +12,8 @@ extern "C" {
 
 // 定义柱塞泵容积(uL)
 #define PLUNGER_PUMP_VOLUME 5000uL
-// 满行程电机步数
-#define PLUNGER_PUMP_MAX_STEPS 5000
+// 满行程电机步数(11.5圈)
+#define PLUNGER_PUMP_MAX_STEPS 115000
 
 /* 柱塞泵状态枚举 */
 typedef enum

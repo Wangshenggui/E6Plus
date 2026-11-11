@@ -282,7 +282,7 @@ uint8_t MOTO::Rst_Read(void)
 			}
 			case MOTOZSB:    //电机9复位信号
 			{
-				return ZSB_MOT_RET?1:0;
+				return ZSB_MOT_RET?0:1;
 			}
 //			case MOT09:    //电机10复位信号
 //			{

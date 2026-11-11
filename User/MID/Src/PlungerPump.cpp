@@ -46,7 +46,7 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, 20, 3);
+    MOT[MOTOZSB].Ctrl_Set(steps, 5, 3);
 }
 
 /*
@@ -71,6 +71,6 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机排胶动作
-    MOT[MOTOZSB].Ctrl_Set(steps, 20, 3);
+    MOT[MOTOZSB].Ctrl_Set(-steps, 5, 3);
 }
 

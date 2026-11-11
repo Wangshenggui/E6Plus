@@ -16,6 +16,7 @@
  #include "main.h"
  #include "FengpianMsg.h"
  #include "usart.h"
+ #include "FluidPath.h"
  
  // BSP
  #include "DigitalInput.h"
@@ -279,6 +280,12 @@ u8 USART1_RX_BUF[200];
     //  MyRanseMsg.Gang_first_boot();
     //  MyRanseMsg.ReadGang_data();
     // MyRanseMsg.First_boot();
+
+    
+    // while(1)
+    // {
+    //     Valve_CtrlPath(PPumpSourceXYLENE, PPumpDestPump);
+    // }
      
  //	while(1)
  //	{
