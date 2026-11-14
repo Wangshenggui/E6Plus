@@ -20,7 +20,9 @@ PlungerPump_Structure plungerPump_struct =
  */
 void PlungerPump_Init(PlungerPump_Structure *ppump)
 {
-    
+    // 关闭两个电磁阀
+    Valve_Init();
+
 }
 
 /**
@@ -74,3 +76,8 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     MOT[MOTOZSB].Ctrl_Set(-steps, 5, 3);
 }
 
+
+void PlungerPump_Fsm(PlungerPump_Structure *ppump)
+{
+
+}

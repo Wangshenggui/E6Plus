@@ -51,8 +51,8 @@ extern "C" {
 		PPumpDestPump,       // 泵
 	} PPumpDestination;
 
-	/*VALVE初始化*/
-	void VALVE_Init(void);
+	/*valve初始化*/
+	void Valve_Init(void);
 	// 阀门去向控制
 	void Valve_CtrlPath(PPumpSource src, PPumpDestination dest);
 

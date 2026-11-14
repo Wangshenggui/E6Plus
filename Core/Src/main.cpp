@@ -16,13 +16,13 @@
  #include "main.h"
  #include "FengpianMsg.h"
  #include "usart.h"
- #include "FluidPath.h"
  
  // BSP
  #include "DigitalInput.h"
  // MID
  #include "DI_fsm.h"
  #include "MotorReset_fsm.h"
+ #include "PlungerPump.h"
  // APP
  #include "DI_control.h"
  #include "MotorReset.h"
@@ -69,7 +69,6 @@ History_StrUni MyHisOld;
  //////////////////变量定义/////////////////////////////
 uint8_t Count100ms = 0;
 uint16_t Count1S = 0;
-uint8_t Key_Count = 0, Key_Processed = 0;
 uint8_t Key_Count1 = 0, Key1_Processed = 0;
 uint16_t Show1S = 0;
 uint8_t Count5S = 0;
@@ -301,7 +300,7 @@ u8 USART1_RX_BUF[200];
       
      /*********************************/
      /*********** 初始化MID ************/
-     
+     PlungerPump_Init(&plungerPump_struct);
      /*********************************/
      /*********** 初始化APP ************/
      // 初始化按键
@@ -343,7 +342,6 @@ u8 USART1_RX_BUF[200];
              MyDacai.SetTextValue(18, 2, (uint8_t*)"染色信息！");//显示运行信息
          }
      }
-     My_I2C.WriteTwoByte(Add_Z_JB_SPD, (uint16_t)20000);
      while (1)
      {
          InfoShowCtrl();
@@ -358,39 +356,6 @@ u8 USART1_RX_BUF[200];
          // 运行进出缸程序状态机
          InOutVat_Fsm(tick);
  
-        //  static uint32_t test_tick = 0;
-        //  static uint8_t flag = 0;
-        //  // 进缸检测
-        //  if ((!JIAGANG_IN) && (flag == 0) && (JINGANG_IN))
-        //  {
-        //      delay_ms(5);
-        //      if (!JIAGANG_IN)
-        //      {
-        //          flag = 1;
-        //          test_tick = HAL_GetTick();
-        //      }
-        //  }
-        //  // 一秒内视为进缸
-        //  if (HAL_GetTick() - test_tick <= 1000)
-        //  {
-        //      if ((flag == 1) && (!JINGANG_IN))
-        //      {
-        //          flag = 0;
-        //          JINGANG_DENG(0);     // Start按键灯亮
-        //          Test_Start = 1;
-        //      }
-        //  }
-        //  else if (HAL_GetTick() - test_tick >= 1500)
-        //  {
-        //      flag = 0;
-        //  }
- 
-        //  if (Test_Start == 1) {
-        //      Test_Start = 0;
-        //      TestRanse();
-        //  }
- 
- 
         //  if (BP_FAN_EnFlag)    //玻片吹风打开才可以吹风
         //  {
         //      if (!JiaQ_IN && Fengpian_State == 1)//检测到架子且工位架子数大于0
@@ -402,63 +367,6 @@ u8 USART1_RX_BUF[200];
         //         //  FengChuiJia(1);//风扇吹架关					
         //      }
         //  }
- //        if (!Qujia_IN)    //检测到架子且工位架子数大于0
- //        {
- //            WarningFlag1 = 0;
- //            if (JiaQ_IN)     //没有架子而且小车没有占用
- //            {
- //                if (((!CarRanZhan) && (!CarZhan)))
- //                {
- //                    //小车使能
- //                    CAR_EN_CTRL(1);
- //                    CUGANG_DENG(1);
- //                    if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
- //                    {
- //                        CUGANG_DENG(1);
- //                        Feng_Paused = 0;          //开始
- //                        MyDacai.AnimationPlayFrame(18, 12, 1);     //
- //                        MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
- //                        CarRanZhan = 0;
- //                        if (Modify_flag == 0)  //没有任务
- //                        {
- //                            My485_uart6.Light(0x03);            //蓝灯  
- //                        }
- //                        else
- //                        {
- //                            My485_uart6.Light(0x02);            //绿灯
- //                        }
- //                        Fengpian_State = 0;         //封片状态置零，叉子到水平位置									 
- //                    }
- //                    else
- //                    {
- //                        CUGANG_DENG(1);
- //                        Feng_Paused = 0;          //开始
- //                        MyDacai.AnimationPlayFrame(18, 12, 1);     //
- //                        MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
- //                        WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空
- //                        if (Modify_flag == 0)  //没有任务
- //                        {
- //                            My485_uart6.Light(0x03);            //蓝灯  
- //                        }
- //                        else
- //                        {
- //                            My485_uart6.Light(0x02);            //绿灯
- //                        }
- //                        //CarRanZhan=0;
- //                    }
- //                    if (JiaZiFlag)
- //                    {
- //                        MyDacai.SetScreen(2);//返回监控界面	
- //                        JiaZiFlag = 0;
- //                    }
- //                }
- //            }
- //            else  //取架检测位置有信号
- //            {
- //                JiaZiFlag = 1;
- //                MyDacai.SetScreen(21);//提示界面
- //            }
- //        }
  
          MyRanseMsg.RestXYZ(MyRanseMsg.XYZrst); //XYZ复位
          if (!Ran_Paused)   //不是染色机暂停状态
@@ -987,14 +895,6 @@ u8 USART1_RX_BUF[200];
          }
          if (htim->Instance == TIM5)
          {
-             //读取一下快速按键的按键值，如果按下就++
-             if (!HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_9))
-             {
-                 if (Key_Count < 20)
-                 {
-                     Key_Count++;
-                 }
-             }
              if (Show1S < 100)
              {
                  Show1S++;
@@ -1025,47 +925,6 @@ u8 USART1_RX_BUF[200];
                  MyDly.XPDLY > 0 ? MyDly.XPDLY-- : 0;
                  Task100ms();
              }
- //            if (!Qujia_IN)     //如果去架子按键按下
- //            {
- //                WarningFlag1 = 0;
- //                if (JiaQ_IN)      //取架位置没有信号
- //                {
- //                    if (((!CarRanZhan) && (!CarZhan)))
- //                    {
- //                        //小车使能
- //                        CAR_EN_CTRL(1);
- //                        CUGANG_DENG(1);
- //                        if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
- //                        {
- //                            CarRanZhan = 0;
- //                            CUGANG_DENG(1);
- //                            Feng_Paused = 0;          //开始
- //                            Fengpian_State = 0;         //封片状态置零，叉子到水平位置	
- //                            MyDacai.AnimationPlayFrame(18, 12, 1);     //
- //                            MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息					 
- //                        }
- //                        else
- //                        {
- //                            //CarRanZhan=0;
- //                            CUGANG_DENG(1);
- //                            Feng_Paused = 0;          //开始
- //                            MyDacai.AnimationPlayFrame(18, 12, 1);     //
- //                            MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
- //                            WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空
- //                        }
- //                        if (JiaZiFlag)
- //                        {
- //                            MyDacai.SetScreen(2);//返回监控界面			
- //                            JiaZiFlag = 0;
- //                        }
- //                    }
- //                }
- //                else  //取架检测位置有信号
- //                {
- //                    JiaZiFlag = 1;
- //                    MyDacai.SetScreen(21);//提示界面
- //                }
- //            }
              //每10ms检测一下水洗
              if (MyFlag.CHECKWATER && Water_OpenFlag)//判断是否开启水洗且进水时
              {
@@ -2316,7 +2175,7 @@ u8 USART1_RX_BUF[200];
  
      if (MyZhan[4].Zhan == 0 && MyZhan[4].InUse == 0)  //如果进缸空闲 则可以创建  目前不支持换缸
      {
-         // if (Ranse_Count_Num < 7)
+         if (Ranse_Count_Num < 7)
          {
              MyRanseMsg.Creat_Ranse();
  

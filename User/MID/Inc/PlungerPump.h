@@ -43,6 +43,7 @@ typedef struct
 } PlungerPump_Structure;
 extern PlungerPump_Structure plungerPump_struct;
 
+void PlungerPump_Init(PlungerPump_Structure *ppump);
 void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume);
 void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume);
 
