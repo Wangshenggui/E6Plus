@@ -40,7 +40,7 @@ void MotorRest_Init(void)
 	// 进缸电机复位初始化
 	JinGangMot = Motor_RestFSM_Init(MOTOJG, MyData.JGEND, 400, MyData.JGRST, 10000);
 	// 出缸电机复位初始化
-	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 2000, MyData.CGRST, 10000);
+	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 400, MyData.CGRST, 10000);
 
 	
 	BILI(1);                //比例阀供电开启
@@ -89,7 +89,7 @@ void Motor_Rest_FSM_Run(uint32_t tick)
 		&& MyRst.FLG_RST_CARD == 0x80 
 		&& MyRst.FLG_RST_DJZD == 0x80 
 		&& MyRst.FLG_RST_JG == 0x80 
-		// && MyRst.FLG_RST_CG == 0x80 
+		&& MyRst.FLG_RST_CG == 0x80 
 	)
 	{
 		MyRst.FLG_RST_FALL = 0x80;
@@ -170,45 +170,19 @@ void MotorRest_OnDone(uint8_t mot_index)
 		// 走到终点位置
 		MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARRST, 3);
 		
-		// // 触发进缸
-		// SetMotorRestState(JinGangMot, MOTRES_STATE_RESET_START);
-		// MyDacai.SetTextValue(0, 3, (uint8_t*)"进缸电机复位...");
-
-
-		MOT[MOTOJG].Set_Position(0);
-		MyRst.FLG_RST_JG = 0x80;
-
-		MOT[MOTOCG].Set_Position(0);
-		MyRst.FLG_RST_CG = 0x80;
-		
-		Fengpian_State = 1;             //小车到位
-		MyWork.FLG_Cha_WOK = 1;          //达到水平位置
-		CarZhan = 0;
-		MyZhan[0].Zhan = 0;            //叉子位置被占用
-		MyZhan[0].InUse = 0;            //叉子位置自占用
-		MyDacai.SetTextValue(2, 98, (uint8_t*)"  ");
-		MyRst.FLG_RST_CARD = 0x80;      //运行完成
+		// 触发进缸
+		SetMotorRestState(JinGangMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t*)"进缸电机复位...");
 	}
 	break;
 	case(MOTOJG):	// 进电机复位完成
 	{
 		MOT[MOTOJG].Set_Position(0);
 		MyRst.FLG_RST_JG = 0x80;
-
-		MOT[MOTOCG].Set_Position(0);
-		MyRst.FLG_RST_CG = 0x80;
 		
-		Fengpian_State = 1;             //小车到位
-		MyWork.FLG_Cha_WOK = 1;          //达到水平位置
-		CarZhan = 0;
-		MyZhan[0].Zhan = 0;            //叉子位置被占用
-		MyZhan[0].InUse = 0;            //叉子位置自占用
-		MyDacai.SetTextValue(2, 98, (uint8_t*)"  ");
-		MyRst.FLG_RST_CARD = 0x80;      //运行完成
-		
-		// // 触发出缸
-		// SetMotorRestState(CuGangMot, MOTRES_STATE_RESET_START);
-		// MyDacai.SetTextValue(0, 3, (uint8_t*)"出缸电机复位...");
+		// 触发出缸
+		SetMotorRestState(CuGangMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t*)"出缸电机复位...");
 	}
 	break;
 	case(MOTOCG):	// 出电机复位完成

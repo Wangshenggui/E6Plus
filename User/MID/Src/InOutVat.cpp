@@ -22,6 +22,9 @@ struct InOutVat_Structure
     bool has_rack_flag;     // 有架子标志位
 
     uint8_t motor_index;    // 电机索引
+    s16 Out_End;            // 出位置
+    s16 rst_speed;          // 复位速度
+    s16 speed;              // 工作速度
     
     GPIO_TypeDef* GPIOx;        // 灯端口
     uint16_t GPIO_Pin;          // 灯引脚
@@ -34,6 +37,10 @@ InOutVat_Structure invat_fsm =
     false,  // 有架子标志位
 
     MOTOJG, // 电机索引
+    1000,  // 出位置
+    50,  // 复位速度
+    20,  // 工作速度
+
 
     GPIOE,  // 灯端口
     GPIO_PIN_2, // 灯引脚
@@ -46,6 +53,9 @@ InOutVat_Structure outvat_fsm =
     false,  // 有架子标志位
 
     MOTOCG, // 电机索引
+    1000,  // 出位置
+    50,  // 复位速度
+    20,  // 工作速度
 
     GPIOE,  // 灯端口
     GPIO_PIN_3, // 灯引脚
@@ -106,21 +116,34 @@ void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick)
         // 启动
         case(IOV_STATE_START):
         {
+            // 获取速度和位置
+            if(fsm == &invat_fsm)
+            {
+                fsm->Out_End = MyData.JGEND;
+                fsm->rst_speed = MyData.JGRST;
+                fsm->speed = MyData.JGSPD;
+            }
+            else if(fsm == &outvat_fsm)
+            {
+                fsm->Out_End = MyData.CGEND;
+                fsm->rst_speed = MyData.CGRST;
+                fsm->speed = MyData.CGSPD;
+            }
             // 点亮进缸灯
             light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_RESET);
             // 在里面
             if (!MOT[fsm->motor_index].Rst_Read())
             {
-                // 进缸-出
-                MOT[fsm->motor_index].Ctrl_Set(MyData.JGEND,MyData.JGSPD,3);
+                // 缸-出
+                MOT[fsm->motor_index].Ctrl_Set(fsm->Out_End,fsm->speed,3);
                 fsm->state = IOV_STATE_RUN;
                 // 从里面出来，不检测架子
                 fsm->vat_rack_flag = false;
             }
             else    // 在外面
             {
-                // 进缸-出，确保进缸到位
-                MOT[fsm->motor_index].Ctrl_Set(-0x7FFFFFFF,MyData.JGRST,3);
+                // 缸-入，确保进缸到位
+                MOT[fsm->motor_index].Ctrl_Set(-0x7FFFFFFF,fsm->rst_speed,3);
                 fsm->state = IOV_STATE_RUN;
                 // 从外面进去，启动进缸架子检测
                 fsm->vat_rack_flag = true;

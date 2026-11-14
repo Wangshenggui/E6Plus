@@ -606,7 +606,7 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
         if (CZLYTemp == 0)                   //打不打架子还得判断下存储满不满不满就打架子
         {
 			// 推片打架子
-			MOT[MOTOTP].Ctrl_Set(4400, MyData.TPRST, 3);
+			MOT[MOTOTP].Ctrl_Set(MyData.TPEND, MyData.TPRST, 3);
 			
             MyWork.FLG_WRK_CCD = 5;
         }
