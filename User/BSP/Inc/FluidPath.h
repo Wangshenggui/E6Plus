@@ -53,6 +53,8 @@ extern "C" {
 
 	/*valve初始化*/
 	void Valve_Init(void);
+	// 设置阀开关
+	void Valve_SetState(VALVE_ID id, VALVE_STATE state);
 	// 阀门去向控制
 	void Valve_CtrlPath(PPumpSource src, PPumpDestination dest);
 

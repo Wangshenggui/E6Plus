@@ -1,5 +1,6 @@
 #include "FengpianMsg.h"
 #include "features.h"
+#include "PlungerPump.h"
 /**************************************************
 *封片部分复位函数
 ************************************************/
@@ -1231,6 +1232,7 @@ void FengWork::MotoChackTui(void)
         if (MyWork.FLG_WRK_DJZ == 0xFF)
         {
             // //PENJAO(0);         //开始喷胶
+            PlungerPump_Dispense(&plungerPump_struct, 150);
             PenjiaoFlag = 1;
             MyDly.PQDLQ = 0;    //开始喷胶延时前计时
             MyWork.FLG_WRK_TPS = 13; //下一步
@@ -1246,6 +1248,7 @@ void FengWork::MotoChackTui(void)
             if (MyDly.PQDLQ < MyData.TPDLY)
             {
                 // //PENJAO(0);//开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -1262,6 +1265,7 @@ void FengWork::MotoChackTui(void)
             if (MyDly.PQDLQ < MyData.TPDLY1)
             {
                 //PENJAO(0);//开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -2496,6 +2500,7 @@ void FengWork::DropGlue(void)
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
                 //PENJAO(0);          //开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 CtrlPenBtnFlag = 0;
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -2507,6 +2512,7 @@ void FengWork::DropGlue(void)
             else
             {
                 //PENJAO(0);          //开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -2539,6 +2545,7 @@ void FengWork::DropGlue(void)
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
                 //PENJAO(0);          //开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 CtrlPenBtnFlag = 0;  //
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -2550,6 +2557,7 @@ void FengWork::DropGlue(void)
             else
             {
                 //PENJAO(0);          //开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -2641,6 +2649,7 @@ void FengWork::DropGlue(void)
             {
                 FJPenDelay = MyData.DJFJYT;
                 //PENJAO(0);          //开始喷胶
+                PlungerPump_Dispense(&plungerPump_struct, 150);
                 MyWork.FLG_WRK_DJZ++;
             }
             else

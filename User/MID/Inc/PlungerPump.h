@@ -36,6 +36,7 @@ typedef enum
 /* 柱塞泵结构体 */
 typedef struct
 {
+    uint32_t volume;                    // 泵内液体体积(uL)
     PlungerPump_State state;            // 泵动作状态
     Liquid_Type liquidType;             // 泵内液体
     PPumpSource source;                 // 液体源
@@ -45,7 +46,10 @@ extern PlungerPump_Structure plungerPump_struct;
 
 void PlungerPump_Init(PlungerPump_Structure *ppump);
 void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume);
+
+void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state);
 void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume);
+void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume);
 
 #ifdef __cplusplus
 }

@@ -41,6 +41,7 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 128)   //封片开始暂停
     {
+        PlungerPump_SuckBack(&plungerPump_struct, 50);
         if (msg->param[1] == 0)
         {
             Feng_Paused = 3;
@@ -158,7 +159,7 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     else if (control_id == 131)    //染色取架   先找出出缸的位置   出缸位置 占用的自己占用的都清空
     {
         // 复位，排出
-        PlungerPump_Dispense(&plungerPump_struct, 5000);
+        PlungerPump_Dispense(&plungerPump_struct, 50);
         for (uint8_t i = 0; i < 19; i++)       //循环28个缸
         {
             if (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"出缸"))   //是出缸

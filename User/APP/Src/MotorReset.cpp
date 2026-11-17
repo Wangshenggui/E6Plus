@@ -29,6 +29,7 @@ void MotorRest_Init(void)
 	// 吸片电机复位初始化
 	XiPianMot = Motor_RestFSM_Init(MOTOXP, MyData.XPXPD, 200, MyData.XPRST, 10000);
 	// 推片电机复位初始化
+	MOT[MOTOTP].SetEndCheck(1);//设置检测限位 推片电机
 	TuiPianMot = Motor_RestFSM_Init(MOTOTP, MyData.TPEND, 400, MyData.TPRST, 10000);
 	// 升降电机复位初始化
 	ShengJiangMot = Motor_RestFSM_Init(MOTOSJ, MyData.SJEND, 400, MyData.SJRST, 10000);

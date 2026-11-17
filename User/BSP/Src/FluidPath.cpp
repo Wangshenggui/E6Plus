@@ -16,8 +16,6 @@ const struct VALVE_Structure valve_registry[PPUMP_VALVE_COUNT] =
 	/*[PPUMP_VALVE_B]*/ {PPUMP_VALVE_B_PORT, PPUMP_VALVE_B_PIN, VALVE_POLARITY_LOW},
 };
 
-static void Valve_SetState(VALVE_ID id, VALVE_STATE state);
-
 /*valve初始化*/
 void Valve_Init()
 {
@@ -31,7 +29,7 @@ void Valve_Init()
 }
 
 // 设置阀开关
-static void Valve_SetState(VALVE_ID id, VALVE_STATE state)
+void Valve_SetState(VALVE_ID id, VALVE_STATE state)
 {
 	GPIO_PinState pinState;
 	if (state == VALVE_STATE_ON)

@@ -7,6 +7,7 @@ extern MOTO MOT[15];                  //15个电机
 
 PlungerPump_Structure plungerPump_struct = 
 {
+    .volume = 0,
     .state = PLUNGER_PUMP_STATE_IDLE,
     .liquidType = LIQUID_TYPE_UNKNOWN,
     .source = PPumpSourceXYLENE,
@@ -48,7 +49,7 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(steps, 5, 3);
+    MOT[MOTOZSB].Ctrl_Set(steps, 15, 3);
 }
 
 /*
@@ -73,11 +74,82 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机排胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, 5, 3);
+    MOT[MOTOZSB].Ctrl_Set(-steps, 15, 3);
 }
 
+/**
+ * @brief 柱塞泵回吸
+ * @param ppump 柱塞泵结构体指针
+ * @param volume 回吸量(uL)
+ * @return void
+ */
+void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume)
+{
+    // 计算电机步数
+    uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
 
+    // 设置泵状态为排胶中
+    ppump->state = PLUNGER_PUMP_STATE_DISPENSING;
+    // 设置泵内液体类型为未知
+    ppump->liquidType = LIQUID_TYPE_UNKNOWN;
+    // 设置液体源为柱塞泵
+    // ppump->source = PPumpSourceRESIN;
+    // 设置去向
+    ppump->dest = PPumpDestOutlet;
+    // 选择阀
+    Valve_CtrlPath(ppump->source, ppump->dest);
+    // 执行电机回吸动作
+    MOT[MOTOZSB].Ctrl_Set(steps, 15, 3);
+}
+
+/**
+ * @brief 设置柱塞泵状态
+ * @param ppump 柱塞泵结构体指针
+ * @param state 状态
+ * @return void
+ */
+void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
+{
+    ppump->state = state;
+}
+/*
+    * @brief 柱塞泵状态机
+    * @param ppump 柱塞泵结构体指针
+    * @return void
+*/
 void PlungerPump_Fsm(PlungerPump_Structure *ppump)
 {
+    switch (ppump->state)
+    {
+        // 空闲状态，关闭两个电磁阀
+        case PLUNGER_PUMP_STATE_IDLE:
+        {
+            // 空闲状态，关闭两个电磁阀
+            // Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+            // Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+        }
+        break;
 
+        // 充胶中，等待电机动作完成
+        case PLUNGER_PUMP_STATE_FILLING:
+        {
+            // 判断电机停止
+            if (!MOT[MOTOZSB].Get_States())
+            {
+                ppump->state = PLUNGER_PUMP_STATE_FILLING_DONE;
+            }
+        }
+
+        // 充胶完成，关闭两个电磁阀
+        case PLUNGER_PUMP_STATE_FILLING_DONE:
+        {
+            // 充胶完成，关闭两个电磁阀
+            Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+            Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+            ppump->state = PLUNGER_PUMP_STATE_IDLE;
+        }
+        
+        default:
+        break;
+    }
 }

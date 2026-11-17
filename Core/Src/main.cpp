@@ -452,6 +452,7 @@ u8 USART1_RX_BUF[200];
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
                     //  //PENJAO(0);              //继续喷胶
+                    PlungerPump_Dispense(&plungerPump_struct, 150);
                      MyFengWok.PenjiaoFlag = 0;
                  }
                  MyDacai.AnimationPlayFrame(18, 10, 1);     //卡片故障
