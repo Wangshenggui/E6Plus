@@ -1,3 +1,4 @@
+/* 步骤设置弹窗 */
 #include "StepSettingScreen.h"
 
 void StepSettingScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

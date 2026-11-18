@@ -1,3 +1,4 @@
+/* 设置界面 */
 #include "SettingScreen.h"
 
 void SettingScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

@@ -2,6 +2,7 @@
 #include "Auxiliary.h"
 #include "FengpianMsg.h"
 #include "features.h"
+#include "PlungerPump.h"
 
 /* 普通电机初始化结构体指针 */
 MotorRestFSM_Structure* TuiPianMot;      // 推片复位结构体
@@ -25,29 +26,30 @@ void MotorRest_Init(void)
 {
 	// 压片电机复位初始化
 	MOT[MOTOYP].SetEndCheck(0);//设置不检测限位 压片电机
-	YaPianMot = Motor_RestFSM_Init(MOTOYP, MyData.YPEND, 200, MyData.YPRST, 10000);
+	YaPianMot = Motor_RestFSM_Init(MOTOYP, MyData.YPEND, 200, MyData.YPRST/2, 10000);
 	// 吸片电机复位初始化
-	XiPianMot = Motor_RestFSM_Init(MOTOXP, MyData.XPXPD, 200, MyData.XPRST, 10000);
+	XiPianMot = Motor_RestFSM_Init(MOTOXP, MyData.XPXPD, 200, MyData.XPRST/2, 10000);
 	// 推片电机复位初始化
 	MOT[MOTOTP].SetEndCheck(1);//设置检测限位 推片电机
-	TuiPianMot = Motor_RestFSM_Init(MOTOTP, MyData.TPEND, 400, MyData.TPRST, 10000);
+	TuiPianMot = Motor_RestFSM_Init(MOTOTP, MyData.TPEND, 400, MyData.TPRST/2, 10000);
 	// 升降电机复位初始化
-	ShengJiangMot = Motor_RestFSM_Init(MOTOSJ, MyData.SJEND, 400, MyData.SJRST, 10000);
+	ShengJiangMot = Motor_RestFSM_Init(MOTOSJ, MyData.SJEND, 400, MyData.SJRST/2, 10000);
 	// 叉子电机复位初始化
-	ChaZiMot = Motor_RestFSM_Init(MOTOCZ, MyData.CZEND, 400, MyData.CZRST, 10000);
+	ChaZiMot = Motor_RestFSM_Init(MOTOCZ, MyData.CZEND, 400, MyData.CZRST/2, 10000);
 	// 小车电机复位初始化
-	CarMot = Motor_RestFSM_Init(MOTOCar, MyData.CAREND, 400, MyData.CARRST, 10000);
-	
+	CarMot = Motor_RestFSM_Init(MOTOCar, MyData.CAREND, 400, MyData.CARRST/2, 10000);
+
 	// 进缸电机复位初始化
-	JinGangMot = Motor_RestFSM_Init(MOTOJG, MyData.JGEND, 400, MyData.JGRST, 10000);
+	JinGangMot = Motor_RestFSM_Init(MOTOJG, MyData.JGEND, 400, MyData.JGRST/2, 10000);
 	// 出缸电机复位初始化
-	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 400, MyData.CGRST, 10000);
+	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 400, MyData.CGRST/2, 10000);
 
 	
 	BILI(1);                //比例阀供电开启
 	// //PENJAO(1);              //喷胶电磁阀关闭
+	PlungerPump_SuckBack(&plungerPump_struct, 50);
 	MyFengWok.PenjiaoFlag = 0;            //喷胶标志位
-	Kaogang(0);             //烤缸关
+	// Kaogang(0);             //烤缸关
 	ZHENKONG_MOTO(1);             //吸盘气泵
 	XP_B(1);              //吸盘B关
 	XP_A(1);              //吸盘A关

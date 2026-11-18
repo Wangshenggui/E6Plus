@@ -1086,6 +1086,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
             // //PENJAO(1);                             //关闭喷胶
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -1304,6 +1305,7 @@ void FengWork::MotoChackTui(void)
         {
             MyDly.PQDLQ = 0; //清零
             //PENJAO(1);      //停止喷胶 
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             PenjiaoFlag = 0;
             MOT[MOTMTDJ].SetMTSP(0x141, 0xA4, 0x00, MyData.DJSPD, MyData.DJTQW);//点胶抬起位置	
 
@@ -1449,6 +1451,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
             //PENJAO(1);                             //关闭喷胶
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -1508,6 +1511,7 @@ void FengWork::MotoChackTui(void)
         {
             MyWork.FLG_RUN_MOD = 1;//停机模式
             //PENJAO(1);           //关闭喷胶
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             PenjiaoFlag = 0;
             His_Save();
 //            CAR_EN_CTRL(1);
@@ -2574,6 +2578,7 @@ void FengWork::DropGlue(void)
         if (!MyDly.PQDLY)//喷胶结束，去浸泡位置
         {
             //PENJAO(1);          //关闭喷胶
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             FJPenEndDelay = MyData.powerOnGlueDelay;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
             MyWork.FLG_WRK_DJZ++;
@@ -2668,6 +2673,7 @@ void FengWork::DropGlue(void)
         if (!FJPenDelay)//废胶倒计时结束结束
         {
             //PENJAO(1);          //关闭喷胶
+            PlungerPump_SuckBack(&plungerPump_struct, 50);
             MyWork.FLG_WRK_DJZ++;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
         }

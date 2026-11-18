@@ -1,3 +1,4 @@
+/* 程序界面 */
 #include "ProgramScreen.h"
 
 void ProgramScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

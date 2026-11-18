@@ -350,6 +350,12 @@ u8 USART1_RX_BUF[200];
          CanRProcessSlave();                         //染色部分CAN1通讯数据处理
          
          uint32_t tick = HAL_GetTick();
+
+         if (!MOT[MOTOZSB].Get_States())
+         {
+            Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+            Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+         }
          
          // 运行数字输入状态机，检测按键和光电门
          app_di_fsm_run(tick);
@@ -442,6 +448,7 @@ u8 USART1_RX_BUF[200];
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
                     //  //PENJAO(1);           //停止喷胶
+                    PlungerPump_SuckBack(&plungerPump_struct, 50);
                  }
                  Feng_Paused = 2;
              }
@@ -610,11 +617,11 @@ u8 USART1_RX_BUF[200];
              {
                  if (!JINGANG_IN)
                  {
-                     Kaogang(1);
+                    //  Kaogang(1);
                  }
                  else
                  {
-                     Kaogang(0);
+                    //  Kaogang(0);
                  }
              }
              else//烤缸关的时候延时10s关风扇
@@ -655,11 +662,11 @@ u8 USART1_RX_BUF[200];
                  }
                  if (!SJ_FUZI_IN)
                  {
-                     ReagHeat1(1);
+                    //  ReagHeat1(1);
                  }
                  else
                  {
-                     ReagHeat1(0);
+                    //  ReagHeat1(0);
                  }
              }
              else if (MyData.Reag1_Heat)     //如果加热打开了 又没水了得提示一下
@@ -670,7 +677,7 @@ u8 USART1_RX_BUF[200];
                      Beng1CountS++;
                      BengRightM20(1);      //右侧泵正转补水 正转---M20(1)M21(0)
                      BengRightM21(0);      //打开注水泵
-                     ReagHeat1(0);
+                    //  ReagHeat1(0);
                      if (Beng1CountS > 90)//加水大于5分钟
                      {
                          Beng1CountS = 0;
@@ -679,7 +686,7 @@ u8 USART1_RX_BUF[200];
                          MyDacai.SetTextValue(18, 2, (uint8_t*)"加热水位低,泵故障！");
                          MyDacai.SetScreen(18);//提示界面 
                          MyData.Reag1_Heat = 0;
-                         ReagHeat1(0);
+                        //  ReagHeat1(0);
                          BengRightM20(1);           //关闭进注水泵刹车 刹车---M20(1)M21(1)
                          BengRightM21(1);
                          My_I2C.WriteOneByte(Add_Reag1_Heat, 0);//写
@@ -731,7 +738,7 @@ u8 USART1_RX_BUF[200];
                      Heat2_Warn_flag = 1;
                      BengLeftM10(1);     //左侧泵正转补水 正转---M10(1)M11(0)
                      BengLeftM11(0);     //打开注水泵
-                     ReagHeat2(0);
+                    //  ReagHeat2(0);
                      if (Beng2CountS > 90)//泵开3分钟
                      {
                          Beng2CountS = 0;
@@ -740,7 +747,7 @@ u8 USART1_RX_BUF[200];
                          MyDacai.SetTextValue(18, 2, (uint8_t*)"加热水位低,泵故障！");
                          MyDacai.SetScreen(18);//提示界面
                          MyData.Reag2_Heat = 0;
-                         ReagHeat2(0);
+                        //  ReagHeat2(0);
                          BengLeftM10(1);           //关闭注水泵刹车 刹车---M10(1)M11(1)
                          BengLeftM11(1);
                          My_I2C.WriteOneByte(Add_Reag2_Heat, 0);//写
@@ -1856,23 +1863,25 @@ u8 USART1_RX_BUF[200];
      MyDacai.SetTextValue(18, 35, MyData.Reag1T);
      MyData.Reag2T = My_I2C.ReadOneByte(Add_Reag2T);       //试剂2温度
      MyDacai.SetTextValue(18, 36, MyData.Reag2T);
-     MyData.Kaogang_Heat = My_I2C.ReadOneByte(Add_Kaogang_Heat);       //试剂1加热标志位
-     if (MyData.Kaogang_Heat)   //开启试剂1加热
+     MyData.Kaogang_Heat = My_I2C.ReadOneByte(Add_Kaogang_Heat);       //烤缸加热标志位
+     if (MyData.Kaogang_Heat)   //开启烤缸加热
      {
-         Kaogang(1);
+        //  Kaogang(1);
         //  KGFengsan(0);     //开风扇
         //  KGFengsan1(0);     //开风扇
-         MyDacai.AnimationPlayFrame(18, 4, 1);
-         MyDacai.AnimationPlayFrame(18, 39, 0);
+         MyDacai.AnimationPlayFrame(18, 5, 1);
+         MyDacai.AnimationPlayFrame(18, 6, 0);
+         My485_uart6.SetTemp(0, MyData.KaogangT * 10);
      }
      else
      {
          //显示灰色
-         Kaogang(0);
+        //  Kaogang(0);
         //  KGFengsan(1);     //关风扇
         //  KGFengsan1(1);     //关风扇
-         MyDacai.AnimationPlayFrame(18, 4, 0);
-         MyDacai.AnimationPlayFrame(18, 39, 1);
+        MyDacai.AnimationPlayFrame(18, 5, 0);
+        MyDacai.AnimationPlayFrame(18, 6, 1);
+         My485_uart6.SetTemp(0, 0);
      }
      MyData.Reag1_Heat = My_I2C.ReadOneByte(Add_Reag1_Heat);       //试剂1加热标志位
      if (MyData.Reag1_Heat)   //开启试剂1加热
@@ -1883,7 +1892,7 @@ u8 USART1_RX_BUF[200];
      else
      {
          //显示灰色
-         ReagHeat1(0);
+        //  ReagHeat1(0);
          MyDacai.AnimationPlayFrame(18, 5, 0);
          MyDacai.AnimationPlayFrame(18, 6, 1);
      }
@@ -1896,7 +1905,7 @@ u8 USART1_RX_BUF[200];
      else
      {
          //显示灰色
-         ReagHeat2(0);
+        //  ReagHeat2(0);
          MyDacai.AnimationPlayFrame(18, 7, 0);
          MyDacai.AnimationPlayFrame(18, 64, 1);
      }
@@ -1975,6 +1984,27 @@ u8 USART1_RX_BUF[200];
      MyDacai.SetTextValue(19, 3, MyData.powerOnGlueDelay);//显示
      MyDacai.SetControlVisiable(5, 6, 0);
      MyFengWok.Read_History(13);   //读取第一页的历史记录 默认先读取30条信息
+
+
+     if (MyData.Kaogang_Heat)   //开启烤缸加热
+     {
+        //  Kaogang(1);
+        //  KGFengsan(0);     //开风扇
+        //  KGFengsan1(0);     //开风扇
+         MyDacai.AnimationPlayFrame(18, 5, 1);
+         MyDacai.AnimationPlayFrame(18, 6, 0);
+         My485_uart6.SetTemp(0, MyData.KaogangT * 10);
+     }
+     else
+     {
+         //显示灰色
+        //  Kaogang(0);
+        //  KGFengsan(1);     //关风扇
+        //  KGFengsan1(1);     //关风扇
+        MyDacai.AnimationPlayFrame(18, 5, 0);
+        MyDacai.AnimationPlayFrame(18, 6, 1);
+         My485_uart6.SetTemp(0, 0);
+     }
  }
  /*****************************************************
  *报警函数

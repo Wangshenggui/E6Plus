@@ -1,3 +1,4 @@
+/* 启动界面 */
 #include "BootScreen.h"
 
 void BootScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

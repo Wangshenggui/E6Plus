@@ -13,7 +13,7 @@ extern "C" {
 // 定义柱塞泵容积(uL)
 #define PLUNGER_PUMP_VOLUME 5000uL
 // 满行程电机步数(11.5圈)
-#define PLUNGER_PUMP_MAX_STEPS 115000
+#define PLUNGER_PUMP_MAX_STEPS 11.5 * 20000
 
 /* 柱塞泵状态枚举 */
 typedef enum
@@ -44,12 +44,20 @@ typedef struct
 } PlungerPump_Structure;
 extern PlungerPump_Structure plungerPump_struct;
 
+// 初始化柱塞泵结构体
 void PlungerPump_Init(PlungerPump_Structure *ppump);
+// 柱塞泵填充
 void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume);
-
-void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state);
+// 柱塞泵排放
 void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume);
+// 柱塞泵回吸
 void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume);
+// 停止柱塞泵动作
+void PlungerPump_Stop(PlungerPump_Structure *ppump);
+
+// 设置柱塞泵状态
+void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state);
+
 
 #ifdef __cplusplus
 }

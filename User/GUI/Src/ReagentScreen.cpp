@@ -1,3 +1,4 @@
+/* 试剂名称创建弹窗 */
 #include "ReagentScreen.h"
 
 void ReagentScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

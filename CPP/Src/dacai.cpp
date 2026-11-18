@@ -2800,7 +2800,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         MyFlag.PRONUM = MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1]; //第几扇区的程序	
                         MyRanseMsg.Creat_Ranse(MyFlag.PRONUM);
                     }
-                    else if (control_id == 34)    //烤缸温度
+                    else if (control_id == 34)    //试剂加热关
                     {
                         Reg_ContrlNum = 0;
                         My485_uart6.FindSetData(0, 1);
@@ -2868,20 +2868,19 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         FengCount10S = 10;//烤缸关了之后10s计时
                         My_I2C.WriteOneByte(Add_Kaogang_Heat, 0);//写
                     }
-                    else if (control_id == 65)       //试剂1加热开
+                    else if (control_id == 65)       //烤缸加热开
                     {
-                        Beng1CountS = 0;
-                        MyData.Reag1_Heat = 1;
-                        My_I2C.WriteOneByte(Add_Reag1_Heat, 1);//写
+                        MyData.Kaogang_Heat = 1;
+                        My_I2C.WriteOneByte(Add_Kaogang_Heat, 1);//写
+                        // 将烤缸温度设置MyData.KaogangT
+                        My485_uart6.SetTemp(0, MyData.KaogangT * 10);
                     }
-                    else if (control_id == 67)       //试剂1加热关
+                    else if (control_id == 67)       //烤缸加热关
                     {
-                        MyData.Reag1_Heat = 0;
-                        //显示灰色
-                        ReagHeat1(0);
-                        BengRightM20(1);           //关闭进注水泵刹车 刹车---M20(1)M21(1)
-                        BengRightM21(1);
-                        My_I2C.WriteOneByte(Add_Reag1_Heat, 0);//写
+                        MyData.Kaogang_Heat = 0;
+                        My_I2C.WriteOneByte(Add_Kaogang_Heat, 0);//写
+                        // 将烤缸温度设置0
+                        My485_uart6.SetTemp(0, 0);
                     }
                     else if (control_id == 66)       //试剂2加热开
                     {
@@ -2893,7 +2892,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         Beng2CountS = 0;
                         MyData.Reag2_Heat = 0;
                         //显示灰色
-                        ReagHeat2(0);
+                        // ReagHeat2(0);
                         BengLeftM10(1);           //关闭注水泵刹车 刹车---M10(1)M11(1)
                         BengLeftM11(1);
                         My_I2C.WriteOneByte(Add_Reag2_Heat, 0);//写
@@ -4135,7 +4134,17 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         RunTemp = My_I2C.ReadOneByte(Add_KaogangT);  //读
                         SetTextValue(screen_id, control_id, RunTemp);  //显示
                         MyData.KaogangT = RunTemp;                   //烤缸温度
-                        My485_uart6.SetTemp(0, MyData.KaogangT * 10);
+                        if (MyData.Kaogang_Heat)
+                        {
+                            My485_uart6.SetTemp(0, MyData.KaogangT * 10);
+                        }
+                    }
+                    else if (control_id == 4)            //试剂温度
+                    {
+                        My_I2C.WriteOneByte(Add_Reag1_Heat, RunTemp);   //写
+                        RunTemp = My_I2C.ReadOneByte(Add_Reag1_Heat);  //读
+                        SetTextValue(screen_id, control_id, RunTemp);  //显示
+                        MyData.Reag1T = RunTemp;                   //烤缸温度
                     }
                     else if (control_id == 35)            //试剂1温度
                     {

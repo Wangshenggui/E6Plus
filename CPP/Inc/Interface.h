@@ -414,13 +414,13 @@ extern "C" {
 #define OUT2201(x)          do{ x ? HAL_GPIO_WritePin(GPIOB,GPIO_PIN_15, GPIO_PIN_SET) : \
                                  HAL_GPIO_WritePin(GPIOB,GPIO_PIN_15, GPIO_PIN_RESET); \
                            }while(0)       //220V1---PB15  
-#define Kaogang(x)         do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_11, GPIO_PIN_SET) : \
+#define OUT2202(x)         do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_11, GPIO_PIN_SET) : \
                                  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_11, GPIO_PIN_RESET); \
                            }while(0)       //220V2---PD11  485温控器
-#define ReagHeat1(x)      do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_12, GPIO_PIN_SET) : \
+#define OUT2203(x)      do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_12, GPIO_PIN_SET) : \
                                  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_12, GPIO_PIN_RESET); \
                            }while(0)       //220V3---PD12  
-#define ReagHeat2(x)      do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_13, GPIO_PIN_SET) : \
+#define OUT2204(x)      do{ x ? HAL_GPIO_WritePin(GPIOD,GPIO_PIN_13, GPIO_PIN_SET) : \
                                  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_13, GPIO_PIN_RESET); \
                            }while(0)       //220V4---PD13 
 /****************************两路比例阀输出控制***********************************/
@@ -446,7 +446,7 @@ extern "C" {
                         HAL_GPIO_WritePin(GPIOG,GPIO_PIN_14, GPIO_PIN_RESET); \
                           }while(0)       //M24C21---PG14  右泵M21										
 /***********************************输入引脚**************************************************/
-#define SJ_FUZI_IN			HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_4)     //IN1---PD4 试剂浮子
+#define SJ_FUZI_IN			!HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_4)     //IN1---PD4 试剂浮子
 #define SX_FUZI_IN			HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_3)     //IN2---PD3 水箱浮子
 #define SHUILIU_IN			HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_2)     //IN3---PD2 水流检测
 #define JINGANG_IN			HAL_GPIO_ReadPin(GPIOI, GPIO_PIN_2)     //IN4---PI2 进缸到位

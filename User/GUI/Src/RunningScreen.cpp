@@ -1,3 +1,4 @@
+/* 运行界面 */
 #include "RunningScreen.h"
 
 void RunningScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)

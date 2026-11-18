@@ -1,3 +1,4 @@
+/* 历史界面 */
 #include "HistoryScreen.h"
 
 void HistoryScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
