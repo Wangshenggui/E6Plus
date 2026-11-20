@@ -468,7 +468,7 @@ extern "C" {
 #define YP_MOT_RET			HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_7)     //IN20--PG7 压片复位
 #define BOLI_IN				HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_6)     //IN21--PG6 玻片检测
 #define ZSB_MOT_RET			HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_11)    //IN22--PG11 柱塞泵复位
-#define IN23				HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_10)    //IN23--PG10  
+#define PIANZI_CNT_IN		HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_10)    //IN23--PG10 片子计数
 #define IN24				HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_9)     //IN24--PG9   
 #define IN25				HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_1)     //IN25--PD1
 #define IN26				HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_0)     //IN26--PD0

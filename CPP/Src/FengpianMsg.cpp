@@ -1,6 +1,7 @@
 #include "FengpianMsg.h"
 #include "features.h"
 #include "PlungerPump.h"
+#include "main.h"
 /**************************************************
 *封片部分复位函数
 ************************************************/
@@ -541,7 +542,7 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
     case 1://叉子水平
     {
-        MyWork.FLG_WRK_DJZ = 11;//点胶针到废液位置
+        // 先不启动点胶针，等确认有片子后再启动
         MOT[MOTOCZ].Ctrl_Set(MyData.CZEND - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3);//到水平位置
         MyWork.FLG_WRK_CCD++;
         break;
@@ -550,6 +551,10 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
         if (MOT[MOTOCZ].Get_State() == STOP)
         {
+            // 清除片子数量
+            PianZi_Count = 0;
+            // 开始数片子
+            PianZi_Flag = true;
             MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3);//小车回到叉子位置
             MyWork.FLG_WRK_CCD++;
         }
@@ -559,6 +564,17 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
         if (!MOT[MOTOCar].Rst_Read())     //小车入有信号 先查询叉子状态
         {
+            // 架子上没有片子，直接跳转到小车到位后的状态
+            if (PianZi_Count <= 2)
+            {
+                MyWork.FLG_WRK_CCD = 12;        // 跳转到case 12，让小车完成到位处理
+                MyWork.FLG_WRK_DJZ = 0xA0;      // 点胶针返回到浸针位置
+                return;                         // 退出本次处理
+            }
+            
+            // 有片子了，现在启动点胶针到废液位置
+            MyWork.FLG_WRK_DJZ = 11;            // 点胶针到废液位置
+
             CAR_EN_CTRL(0);//小车失能
             if (MOT[MOTOCZ].Get_State() == STOP)
             {
@@ -1513,6 +1529,7 @@ void FengWork::MotoChackTui(void)
             //PENJAO(1);           //关闭喷胶
             PlungerPump_SuckBack(&plungerPump_struct, 50);
             PenjiaoFlag = 0;
+            MyWork.FLG_WRK_DJZ = 0xA0;  // 点胶针返回浸针位置
             His_Save();
 //            CAR_EN_CTRL(1);
             CUGANG_DENG(1);

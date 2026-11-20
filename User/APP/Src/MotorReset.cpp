@@ -26,23 +26,23 @@ void MotorRest_Init(void)
 {
 	// 压片电机复位初始化
 	MOT[MOTOYP].SetEndCheck(0);//设置不检测限位 压片电机
-	YaPianMot = Motor_RestFSM_Init(MOTOYP, MyData.YPEND, 200, MyData.YPRST/2, 10000);
+	YaPianMot = Motor_RestFSM_Init(MOTOYP, MyData.YPEND, 200, MyData.YPRST, 10000);
 	// 吸片电机复位初始化
-	XiPianMot = Motor_RestFSM_Init(MOTOXP, MyData.XPXPD, 200, MyData.XPRST/2, 10000);
+	XiPianMot = Motor_RestFSM_Init(MOTOXP, MyData.XPXPD, 200, MyData.XPRST, 10000);
 	// 推片电机复位初始化
 	MOT[MOTOTP].SetEndCheck(1);//设置检测限位 推片电机
-	TuiPianMot = Motor_RestFSM_Init(MOTOTP, MyData.TPEND, 400, MyData.TPRST/2, 10000);
+	TuiPianMot = Motor_RestFSM_Init(MOTOTP, MyData.TPEND, 400, MyData.TPRST, 10000);
 	// 升降电机复位初始化
-	ShengJiangMot = Motor_RestFSM_Init(MOTOSJ, MyData.SJEND, 400, MyData.SJRST/2, 10000);
+	ShengJiangMot = Motor_RestFSM_Init(MOTOSJ, MyData.SJEND, 400, MyData.SJRST, 10000);
 	// 叉子电机复位初始化
-	ChaZiMot = Motor_RestFSM_Init(MOTOCZ, MyData.CZEND, 400, MyData.CZRST/2, 10000);
+	ChaZiMot = Motor_RestFSM_Init(MOTOCZ, MyData.CZEND, 400, MyData.CZRST, 10000);
 	// 小车电机复位初始化
-	CarMot = Motor_RestFSM_Init(MOTOCar, MyData.CAREND, 400, MyData.CARRST/2, 10000);
+	CarMot = Motor_RestFSM_Init(MOTOCar, MyData.CAREND, 400, MyData.CARRST, 10000);
 
 	// 进缸电机复位初始化
-	JinGangMot = Motor_RestFSM_Init(MOTOJG, MyData.JGEND, 400, MyData.JGRST/2, 10000);
+	JinGangMot = Motor_RestFSM_Init(MOTOJG, MyData.JGEND, 400, MyData.JGRST, 10000);
 	// 出缸电机复位初始化
-	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 400, MyData.CGRST/2, 10000);
+	CuGangMot = Motor_RestFSM_Init(MOTOCG, MyData.CGEND, 400, MyData.CGRST, 10000);
 
 	
 	BILI(1);                //比例阀供电开启
@@ -65,10 +65,9 @@ void MotorRest_Init(void)
 	MyRst.FLG_RST_JG = 1;
 	MyRst.FLG_RST_FALL = 2;  //下一步
 
-	// 从升降电机复位开始
-	// 触发升降电机复位
-	SetMotorRestState(ShengJiangMot, MOTRES_STATE_RESET_START);
-	MyDacai.SetTextValue(0, 3, (uint8_t*)"升降电机复位...");
+	// 触发小车复位
+	SetMotorRestState(CarMot, MOTRES_STATE_RESET_START);
+	MyDacai.SetTextValue(0, 3, (uint8_t*)"小车电机复位...");
 }
 
 /* 运行电机复位状态机 */
@@ -132,9 +131,10 @@ void MotorRest_OnDone(uint8_t mot_index)
 	{
 		MOT[MOTOXP].Set_Position(0);
 		MyRst.FLG_RST_XPD = 0x80;
-		// 触发小车复位
-		SetMotorRestState(CarMot, MOTRES_STATE_RESET_START);
-		MyDacai.SetTextValue(0, 3, (uint8_t*)"小车电机复位...");
+		
+		// 触发进缸
+		SetMotorRestState(JinGangMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t*)"进缸电机复位...");
 	}
 	break;
 	case(MOTOTP):	// 推片电机复位完成
@@ -172,10 +172,10 @@ void MotorRest_OnDone(uint8_t mot_index)
 		MOT[MOTOCar].SetEndCheck(1);     //使能小车终点检测
 		// 走到终点位置
 		MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARRST, 3);
-		
-		// 触发进缸
-		SetMotorRestState(JinGangMot, MOTRES_STATE_RESET_START);
-		MyDacai.SetTextValue(0, 3, (uint8_t*)"进缸电机复位...");
+
+		// 触发升降电机复位
+		SetMotorRestState(ShengJiangMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t*)"升降电机复位...");
 	}
 	break;
 	case(MOTOJG):	// 进电机复位完成

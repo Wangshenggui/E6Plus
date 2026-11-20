@@ -512,6 +512,32 @@ void RanseMsg::DacaiprogRead()
             MyDacai.SetControlEnable(18, i + 29, 1);    //监控状态详情程序选择按键使能
         }
     }
+    
+    // 初始化第21个程序（MyProg[20]）- 单独封片专用程序
+    MyRanseMsg.MyProg[20].ProgData.IDVlaue = 0;  // ID为0，不显示在程序列表中
+    strcpy((char*)MyRanseMsg.MyProg[20].ProgData.Name, "封片");
+    MyRanseMsg.MyProg[20].ProgData.StepCount = 2;
+    MyRanseMsg.MyProg[20].ProgData.TimeAll = 0;
+    
+    // 步骤1: 转运车（0号缸位）
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].StepID = 1;
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].Gang = 0;  // 转运车是0号缸位
+    strcpy((char*)MyRanseMsg.MyProg[20].ProgData.StepList[0].Name, "转运车");
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].Mode = 0;  // 普通优先级
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].Time = 0;  // 0秒
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].Jiao = 0;  // 不搅拌
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].SHuai = 0; // 不甩片
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].LiYe = 0;  // 不沥液
+    
+    // 步骤2: 出缸（19号是出缸位置）
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].StepID = 2;
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].Gang = 19; // 出缸位置
+    strcpy((char*)MyRanseMsg.MyProg[20].ProgData.StepList[1].Name, "出缸");
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].Mode = 1;  // 优先优先级
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].Time = 0;  // 0秒
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].Jiao = 0;  // 不搅拌
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].SHuai = 0; // 不甩片
+    MyRanseMsg.MyProg[20].ProgData.StepList[1].LiYe = 0;  // 不沥液
 }
 /**************************************************
 **开机读取Flash 41扇区的所有试剂名称数据
@@ -9058,6 +9084,145 @@ void RanseMsg::Creat_Ranse(uint8_t  Ran_num)
     {
         if (!MyFlag.Auto_Ranse)    //如果是开启手动选择
         {//循环判断是否缸位信息都匹配
+            for (uint8_t i = 0; i < MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepCount; i++)
+            {
+                for (uint8_t j = 0; j < GangALL; j++)  //循环19个缸
+                {
+                    if (!strcmp((char*)MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepList[i].Name, (char*)MyGang.GangData[j].Name))
+                    {
+                        Reag_Y[i] = 0x00;
+                        //判断缸位是否一致
+                        if (MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepList[i].Gang == (j + 1))//缸位号也一样不做处理
+                        {
+
+                        }
+                        else
+                        {
+                            MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepList[i].Gang = j + 1;
+                        }
+                        break;
+                    }
+                    else
+                    {
+                        Reag_Y[i] = i + 1;
+                    }
+                }
+            }
+            //提示框中提示缺少染色试剂
+            for (uint8_t i = 0; i < MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepCount; i++)
+            {
+                if (Reag_Y[i])
+                {
+                    //监控界面2 控件104 显示状态 
+                    MyDacai.AnimationPlayFrame(18, 22, 0);     //缺失试剂
+                    MyRanseMsg.SHowReagList(ShowData, (uint8_t*)"缺少试剂", (uint8_t*)MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepList[Reag_Y[i] - 1].Name);
+                    MyDacai.SetTextValue(18, 2, (uint8_t*)ShowData);
+                    MyDacai.SetScreen(18);//监控二级界面弹出
+                    return;          //没有对应的试剂名称直接返回不再继续
+                }
+                else
+                {
+                    MyDacai.AnimationPlayFrame(18, 22, 1);     //缺失试剂
+                    MyDacai.SetTextValue(18, 2, (uint8_t*)"染色信息");
+                }
+            }
+            //循环19个缸 筛选出水洗或者流水多少个  在哪个位置
+            for (uint8_t i = 0; i < 19; i++)
+            {
+                if ((!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"流水"))\
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗"))\
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗1"))\
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗2")) \
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗3"))\
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗4"))\
+
+                    || (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"水洗5"))
+    				)
+				{
+                WaterFa[Water_Num] = i;      //记录水缸在哪个位置
+                Water_Num++;               //水缸数自加1
+            }
+        }
+        //循环已经运行的染色流程
+        for (uint8_t Cri = 0; Cri < RunALL; Cri++)
+        {
+            if (MyProgRun[Cri].progNum == 0)    //如果运行程序号为0
+            {
+                //做一个循环，判断进缸在哪个位置，从进缸开始
+                for (uint8_t i = 0; i < GangALL; i++)
+                {
+                    if (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"进缸"))
+                    {
+                        //先判断是否被占用
+                        if (MyZhan[i].Zhan)     //被占用
+                        {
+                            //监控界面2 控件104 显示状态 
+                            MyDacai.SetTextValue(18, 2, (uint8_t*)"进缸被占用！");
+                            return;
+                        }
+                        MyProgRun[Cri].nowGang = i;                     //进缸位置
+                        IN_Gang_Num = i;
+                        MyDacai.AnimationPlayFrame(2, 1 + i, 1);              //进缸染色变化
+                        MyDacai.SetTextValue(2, 57 + i, (uint8_t*)MyRanseMsg.MyProg[Ran_num - 1].ProgData.Name);
+                        MyRanseMsg.OneDayRunNum++;       //总运行架数++
+                        MyProgRun[Cri].serial = MyRanseMsg.OneDayRunNum;//运行的序号
+                        MyZhan[i].Zhan = MyProgRun[Cri].serial;           //进缸占用
+                        break;
+                    }
+                    else if (i == 19)     //如果没有进缸则提示警告
+                    {
+                        //监控界面2 控件104 显示状态 
+                        MyDacai.SetTextValue(18, 2, (uint8_t*)"没有进缸！");
+                        return;
+                    }
+                }
+                MyProgRun[Cri].progNum = Ran_num; //要运行的程序几（总计20套）
+                MyProgRun[Cri].allStep = MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepCount;  //总计多少步
+                MyProgRun[Cri].nowStep = 0;        //现在步数为0
+                MyProgRun[Cri].chexiao = 0;      //撤销为0
+                MyProgRun[Cri].paused = 0;       //暂停为0
+                MyProgRun[Cri].ChaoShi = 0;      //超时为0
+                MyProgRun[Cri].nowDelay = 0;
+                MyProgRun[Cri].timeAdd = 0;
+                MyProgRun[Cri].timeAll = MyRanseMsg.MyProg[Ran_num - 1].ProgData.TimeAll;   //本程序的总时间
+                MyProgRun[Cri].lastStep.LiYe = 0;
+                MyProgRun[Cri].lastStep.SHuai = 0;
+                //创建完成以后  循环一下看看有几个程序在运行  然后有几个就显示几个撤销
+                for (uint8_t i = 0; i < RunALL; i++)
+                {
+                    if (MyProgRun[i].progNum)//不为0 说明有程序运行
+                    {
+                        MyDacai.SetControlVisiable(3, 20 + i, 1);
+                    }
+                    else
+                    {
+                        MyDacai.SetControlVisiable(3, 20 + i, 0);
+                    }
+                }
+                // 将本程序的整个流程缸使用的状态先清0
+                for (uint8_t i = 0; i < GangALL; i++)
+                {
+                    MyProgRun[Cri].UseGang[i] = 0;
+                }
+                //监控界面2 控件104 显示状态 
+                MyDacai.SetTextValue(18, 2, (uint8_t*)"已运行");
+                My485_uart6.Light(0x02); //创建任务显示绿色
+                MyDacai.SetScreen(2);  //切换到监控状态详情
+                JINGANG_DENG(1);                   //Start按键灯灭
+                Modify_flag = 1;                //表示有程序创建
+                Power_Pro_Num = 1;
+                break;
+            }
+        }
+    }
+    else if (Ran_num == 21)
+    {
+        //循环判断是否缸位信息都匹配
             for (uint8_t i = 0; i < MyRanseMsg.MyProg[Ran_num - 1].ProgData.StepCount; i++)
             {
                 for (uint8_t j = 0; j < GangALL; j++)  //循环19个缸

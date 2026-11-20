@@ -160,6 +160,16 @@ int32_t LSCode;
 volatile uint8_t Ranse_Count_Num;
 uint8_t Test_Start;
 
+// 数片子计数
+volatile uint8_t PianZi_Count = 0;
+// 数片子标志位
+volatile bool PianZi_Flag = false;
+// 片子位置数组，保存每个位置是否有片子，0表示没有片子，1表示有片子
+bool PianZi_Position[10] = 
+{
+    false, false, false, false, false, false, false, false, false, false
+};
+
 //////////////////HAL句柄和缓冲区定义/////////////////////////////
 UART_HandleTypeDef USART1_Handler;
 u8 usart1_send_flag;
@@ -958,12 +968,19 @@ u8 USART1_RX_BUF[200];
          HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_5);         /* 调用中断处理函数,清除中断标志位 */
          __HAL_GPIO_EXTI_CLEAR_IT(GPIO_PIN_5);         /* 退出时再清一次中断，避免按键抖动误触发 */
      }
+     void EXTI15_10_IRQHandler(void)
+     {
+         HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_10);         /* 调用中断处理函数,清除中断标志位 */
+         __HAL_GPIO_EXTI_CLEAR_IT(GPIO_PIN_10);         /* 退出时再清一次中断，避免按键抖动误触发 */
+     }
      /**
     * @brief       中断服务程序中需要做的事情
                    在HAL库中所有的外部中断服务函数都会调用此函数
     * @param       GPIO_Pin:中断引脚号
     * @retval      无
     */
+
+    uint32_t _tick[10];
      void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
      {
          switch (GPIO_Pin)
@@ -990,6 +1007,16 @@ u8 USART1_RX_BUF[200];
                  My_Flash.W25QXX_Write(PD_Data, 24 * 4096, 42);
              }
              My_BEEP.Blink(10, 28, 10);
+             break;
+         }
+         case GPIO_PIN_10:
+         {
+            // 数片子生效
+            if (PianZi_Flag)
+            {
+                _tick[PianZi_Count] = HAL_GetTick();
+                PianZi_Count++;
+            }
              break;
          }
          default: break;

@@ -2899,15 +2899,25 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 69)   //单独封片
                     {
-                        if ((!CarRanZhan) && (!Feng_Paused))            //只有没架子才行  切染色机没有分配
-                        {
-                            MyFengWok.HandFengFlag = 1;
-                            MyRanseMsg.CZtest = 1;
-                            FengOnlyFlag = 1;                      //单独封片标志1
-                            MyDacai.AnimationPlayFrame(2, 1, 1);      //显示占用的缸位	
-                            MyDacai.SetScreen(2);//返回监控界面 		
-                            CarRanZhan = 1;     //             
-                        }
+                        MyRanseMsg.Creat_Ranse(21);
+                        // if ((!CarRanZhan) && (!Feng_Paused))            //只有没架子才行  切染色机没有分配
+                        // {
+                        //     // MyFengWok.HandFengFlag = 1;
+                        //     // MyRanseMsg.CZtest = 1;
+                        //     // FengOnlyFlag = 1;                      //单独封片标志1
+                        //     // MyDacai.AnimationPlayFrame(2, 1, 1);      //显示占用的缸位	
+                        //     // MyDacai.SetScreen(2);//返回监控界面
+                        //     // CarRanZhan = 1;
+                            
+                        //     // // 创建单独封片的染色任务
+                        //     // CarZhan = 1;                    // 小车被占用
+                        //     // MyFlag.PRONUM = 21;             // 设置程序编号为21（用于显示名称）
+                        //     // MyProgRun[0].progNum = 21;      // 使用第21个程序编号（实际是MyProg[20]）
+                        //     // MyProgRun[0].ChaoShi = 0;       // 超时清零
+                        //     // MyProgRun[0].paused = 0;        // 不暂停
+                        //     // MyProgRun[0].nowGang = 0xFF;    // 当前缸位初始化
+                        //     // MyRanseMsg.Creat_Ranse(21);     // 传入21，函数内部会访问MyProg[20]
+                        // }
                     }
                     break;
                 }

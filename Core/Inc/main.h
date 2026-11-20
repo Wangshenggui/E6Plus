@@ -46,7 +46,7 @@ typedef signed int     s32;
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "stdbool.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -101,6 +101,13 @@ extern uint8_t g_rx6_buffer[1];
 extern uint8_t g_rx7_buffer[1];
 extern uint8_t g_rx8_buffer[1];
 
+// 数片子计数
+extern volatile uint8_t PianZi_Count;
+// 数片子标志位
+extern volatile bool PianZi_Flag;
+
+extern // 片子位置数组，保存每个位置是否有片子，0表示没有片子，1表示有片子
+bool PianZi_Position[10];
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

@@ -1538,8 +1538,13 @@ void IN_GPIO_Init(void)
 	HAL_GPIO_Init(GPIOD, &gpio_init_struct);		
 
 	//G  PG2 PG3 PG4 PG5 PG6 PG7 PG8 PG9 PG10 PG11 ------------10
-	gpio_init_struct.Pin = 0x0FFC;
-	HAL_GPIO_Init(GPIOG, &gpio_init_struct);    
+	// gpio_init_struct.Pin = 0x0FFC;
+	// HAL_GPIO_Init(GPIOG, &gpio_init_struct);    
+
+	gpio_init_struct.Pin = GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5|
+							GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9|
+							GPIO_PIN_11;
+	HAL_GPIO_Init(GPIOG, &gpio_init_struct);
 
 	//H  PH15 PH3(BUSY) ---------------------------------------2
 	gpio_init_struct.Pin = GPIO_PIN_15|GPIO_PIN_3;
@@ -1566,6 +1571,19 @@ void IN_GPIO_Init(void)
 
 		HAL_NVIC_SetPriority(EXTI9_5_IRQn, 0, 2);               /* 抢占0，子优先级2 */
 		HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);                       /* 使能中断线5 */
+
+
+
+		// 玻片计数外部中断
+		gpio_init_struct.Pin   = GPIO_PIN_10;
+		gpio_init_struct.Mode  = GPIO_MODE_IT_FALLING;			/* 下降沿触发 */
+		gpio_init_struct.Pull  = GPIO_NOPULL;					/* 外部上拉，直接浮空 */
+		gpio_init_struct.Speed = GPIO_SPEED_FREQ_HIGH;
+		HAL_GPIO_Init(GPIOG, &gpio_init_struct);
+
+		/* 设置中断优先级并使能 EXTI10 中断 */
+		HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 3);
+		HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 	}
 }
 
