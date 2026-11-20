@@ -176,6 +176,56 @@ void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick)
                     TestRanse();
                 }
             }
+            else if(fsm == &outvat_fsm)
+            {
+                // 还没取走架子
+                if (!JIAZI1_IN)
+                {
+                    MyDacai.SetScreen(21);  // 切换到取架提示
+                    // 出缸在内
+                    if(!CHUGANG_IN)
+                    {
+                        // 弹出出缸
+                        SetOutVat_State(IOV_STATE_START);
+                    }
+                    break;
+                }
+                else
+                {
+                    if(!CHUGANG_IN)
+                    {
+                        MyDacai.SetScreen(2);  // 切换到监控界面
+                    }
+                    MyZhan[17].Zhan = 0;                    //占用清空
+                    MyZhan[17].InUse = 0;
+                    MyDacai.AnimationPlayFrame(2, 1 + 17, 0);   //背景清空
+                    MyDacai.SetTextValue(2, 57 + 17, (uint8_t*)"  ");   //文字清空	
+                }
+
+                // 还没取走架子
+                if (!JIAZI2_IN)
+                {
+                    MyDacai.SetScreen(21);  // 切换到取架提示
+                    // 出缸在内
+                    if(!CHUGANG_IN)
+                    {
+                        // 弹出出缸
+                        SetOutVat_State(IOV_STATE_START);
+                    }
+                    break;
+                }
+                else
+                {
+                    if(!CHUGANG_IN)
+                    {
+                        MyDacai.SetScreen(2);  // 切换到监控界面
+                    }
+                    MyZhan[18].Zhan = 0;                    //占用清空
+                    MyZhan[18].InUse = 0;
+                    MyDacai.AnimationPlayFrame(2, 1 + 18, 0);   //背景清空
+                    MyDacai.SetTextValue(2, 57 + 18, (uint8_t*)"  ");   //文字清空	
+                }
+            }
             
             // 关闭进缸架子检测
             fsm->vat_rack_flag = false;

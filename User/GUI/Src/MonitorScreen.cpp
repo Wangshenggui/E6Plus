@@ -1,6 +1,8 @@
 /* 监控界面 */
 #include "MonitorScreen.h"
 #include "PlungerPump.h"
+#include "DI_control.h"
+#include "InOutVat.h"
 
 void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 {
@@ -27,8 +29,6 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 130)  //染色暂停按键
     {
-        // 吸胶
-        // PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
         if (msg->param[1] == 0)
         {
             Ran_Paused = 3;
@@ -43,7 +43,7 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     else if (control_id == 128)   //封片开始暂停
     {
         // 回吸
-        // PlungerPump_SuckBack(&plungerPump_struct, 50);
+        // PlungerPump_Stop(&plungerPump_struct);
         if (msg->param[1] == 0)
         {
             Feng_Paused = 3;
@@ -160,30 +160,69 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 131)    //染色取架   先找出出缸的位置   出缸位置 占用的自己占用的都清空
     {
-        // 复位，排出
-        // PlungerPump_Dispense(&plungerPump_struct, 5000);
         for (uint8_t i = 0; i < 19; i++)       //循环28个缸
         {
             if (!strcmp((char*)MyRanseMsg.MyGang.GangData[i].Name, (char*)"出缸"))   //是出缸
             {
                 if (MyZhan[i].Zhan || MyZhan[i].InUse)
                 {
-                    MyZhan[i].Zhan = 0;                    //占用清空
-                    MyZhan[i].InUse = 0;
-                    MyDacai.AnimationPlayFrame(2, 1 + i, 0);   //背景清空
-                    MyDacai.SetTextValue(2, 57 + i, (uint8_t*)"  ");   //文字清空	
-                    WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空		
-                    if (Modify_flag == 0)  //没有任务
+                    if(i == 17 || i == 18)  //是出缸
                     {
-                        My485_uart6.Light(0x03);            //蓝灯  
-                    }
-                    else
-                    {
-                        My485_uart6.Light(0x02);            //绿灯
+                        if (!JIAZI1_IN)
+                        {
+                            MyDacai.SetScreen(21);  // 切换到取架提示
+                            // 出缸在内
+                            if(!CHUGANG_IN)
+                            {
+                                // 弹出出缸
+                                SetOutVat_State(IOV_STATE_START);
+                            }
+                            break;
+                        }
+                        if (!JIAZI2_IN)
+                        {
+                            MyDacai.SetScreen(21);  // 切换到取架提示
+                            // 出缸在内
+                            if(!CHUGANG_IN)
+                            {
+                                // 弹出出缸
+                                SetOutVat_State(IOV_STATE_START);
+                            }
+                            break;
+                        }
+                        MyZhan[i].Zhan = 0;                    //占用清空
+                        MyZhan[i].InUse = 0;
+                        MyDacai.AnimationPlayFrame(2, 1 + i, 0);   //背景清空
+                        MyDacai.SetTextValue(2, 57 + i, (uint8_t*)"  ");   //文字清空	
+                        WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空		
+                        if (Modify_flag == 0)  //没有任务
+                        {
+                            My485_uart6.Light(0x03);            //蓝灯  
+                        }
+                        else
+                        {
+                            My485_uart6.Light(0x02);            //绿灯
+                        }
                     }
                 }
             }
         }
+    }
+
+    else if (control_id == 96)
+    {
+        // 吸胶
+        PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
+    }
+    else if (control_id == 97)
+    {
+        // 复位，排出
+        PlungerPump_Dispense(&plungerPump_struct, 5000);
+    }
+    else if (control_id == 98)
+    {
+        // 停止
+        PlungerPump_Stop(&plungerPump_struct);
     }
 }
 

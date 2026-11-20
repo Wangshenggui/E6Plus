@@ -47,7 +47,7 @@ void MotorRest_Init(void)
 	
 	BILI(1);                //比例阀供电开启
 	// //PENJAO(1);              //喷胶电磁阀关闭
-	PlungerPump_SuckBack(&plungerPump_struct, 50);
+	PlungerPump_Stop(&plungerPump_struct);
 	MyFengWok.PenjiaoFlag = 0;            //喷胶标志位
 	// Kaogang(0);             //烤缸关
 	ZHENKONG_MOTO(1);             //吸盘气泵

@@ -1576,13 +1576,13 @@ void IN_GPIO_Init(void)
 
 		// 玻片计数外部中断
 		gpio_init_struct.Pin   = GPIO_PIN_10;
-		gpio_init_struct.Mode  = GPIO_MODE_IT_FALLING;			/* 下降沿触发 */
+		gpio_init_struct.Mode  = GPIO_MODE_IT_RISING_FALLING;			/* 下降沿触发 */
 		gpio_init_struct.Pull  = GPIO_NOPULL;					/* 外部上拉，直接浮空 */
 		gpio_init_struct.Speed = GPIO_SPEED_FREQ_HIGH;
 		HAL_GPIO_Init(GPIOG, &gpio_init_struct);
 
 		/* 设置中断优先级并使能 EXTI10 中断 */
-		HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 3);
+		HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
 		HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 	}
 }

@@ -74,7 +74,33 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机排胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, 35, 8);
+    MOT[MOTOZSB].Ctrl_Set(-steps, 25, 8);
+}
+
+/**
+ * @brief 柱塞泵回收
+ * @param ppump 柱塞泵结构体指针
+ * @param source 液体源
+ * @param volume 回收量(uL)
+ * @return void
+ */
+void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume)
+{
+    // 计算电机步数
+    uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
+
+    // 设置泵状态为充胶中
+    ppump->state = PLUNGER_PUMP_STATE_FILLING;
+    // 设置泵内液体类型为未知
+    ppump->liquidType = LIQUID_TYPE_UNKNOWN;
+    // 设置液体源
+    ppump->source = source;
+    // 设置去向为柱塞泵
+    ppump->dest = PPumpDestPump;
+    // 选择阀
+    Valve_CtrlPath(ppump->source, ppump->dest);
+    // 执行电机充胶动作
+    MOT[MOTOZSB].Ctrl_Set(-steps, 25, 8);
 }
 
 /**
@@ -110,7 +136,7 @@ void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume)
 void PlungerPump_Stop(PlungerPump_Structure *ppump)
 {
     // 停止电机动作
-    MOT[MOTOZSB].Moto_Pause(10);
+    MOT[MOTOZSB].Set_States(STOP);
     // 设置泵状态为空闲
     ppump->state = PLUNGER_PUMP_STATE_IDLE;
 }

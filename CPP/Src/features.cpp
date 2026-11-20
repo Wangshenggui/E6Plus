@@ -1312,8 +1312,8 @@ void MOTO::SetMotSpeed(u16 Reg, u8 inde, u32 speed)
     {
     case 0:
     {
-        SetRegiste23(RunAcc, inde, 152800);	// 加速度
-        SetRegiste23(RunDec, inde, 152800);	// 减速度
+        SetRegiste23(RunAcc, inde, 100000);	// 加速度
+        SetRegiste23(RunDec, inde, 100000);	// 减速度
         SetRegiste23(RunQStop, inde, 50000);	// 急停减速度
         SetRegiste23(Reg, inde, speed); // 速度
         

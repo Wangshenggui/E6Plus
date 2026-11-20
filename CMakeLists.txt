@@ -71,6 +71,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # BSP层
     ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Src/DigitalInput.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Src/FluidPath.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/BSP/Src/tim.cpp
     
     # MID层
     ${CMAKE_CURRENT_SOURCE_DIR}/User/MID/Src/DI_fsm.cpp

@@ -3494,7 +3494,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                             MyData.FPGLTH = RunTemp;             //喷胶起始位
                         }
                     }
-                    else if (control_id == 8)  //喷胶压力
+                    else if (control_id == 8)  //喷胶压力   //喷胶速度
                     {
                         if (MyData.MODE == 0)   //喷胶模式1
                         {

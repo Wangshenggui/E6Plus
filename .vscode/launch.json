@@ -18,12 +18,12 @@
             "openOCDLaunchCommands": [
                 "adapter speed 24000"
             ],
-            "rtos": "FreeRTOS",                    // 指定RTOS类型
-            "rtosVerbose": true,                    // 启用详细输出
-            "liveWatch": {                          
-                "enabled": true,
-                "samplesPerSecond": 10
-            },
+            // "rtos": "FreeRTOS",                    // 指定RTOS类型
+            // "rtosVerbose": true,                    // 启用详细输出
+            // "liveWatch": {                          
+            //     "enabled": true,
+            //     "samplesPerSecond": 10
+            // },
             "postLaunchCommands": [                  // 只保留这一个
                 "monitor reset halt",                // reset和halt合并
                 "load",

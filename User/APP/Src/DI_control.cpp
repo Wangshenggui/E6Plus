@@ -83,6 +83,53 @@ void DI_Click_Callback(DI_ID id)
 		{
 			// 启动出缸状态机
 			SetOutVat_State(IOV_STATE_START);
+			// 还没取走架子
+			if (!JIAZI1_IN)
+			{
+				MyDacai.SetScreen(21);  // 切换到取架提示
+				// 出缸在内
+				if(!CHUGANG_IN)
+				{
+					// 弹出出缸
+					SetOutVat_State(IOV_STATE_START);
+				}
+				break;
+			}
+			else
+			{
+				if(!CHUGANG_IN)
+				{
+					MyDacai.SetScreen(2);  // 切换到监控界面
+				}
+				MyZhan[17].Zhan = 0;                    //占用清空
+				MyZhan[17].InUse = 0;
+				MyDacai.AnimationPlayFrame(2, 1 + 17, 0);   //背景清空
+				MyDacai.SetTextValue(2, 57 + 17, (uint8_t*)"  ");   //文字清空	
+			}
+
+			// 还没取走架子
+			if (!JIAZI2_IN)
+			{
+				MyDacai.SetScreen(21);  // 切换到取架提示
+				// 出缸在内
+				if(!CHUGANG_IN)
+				{
+					// 弹出出缸
+					SetOutVat_State(IOV_STATE_START);
+				}
+				break;
+			}
+			else
+			{
+				if(!CHUGANG_IN)
+				{
+					MyDacai.SetScreen(2);  // 切换到监控界面
+				}
+				MyZhan[18].Zhan = 0;                    //占用清空
+				MyZhan[18].InUse = 0;
+				MyDacai.AnimationPlayFrame(2, 1 + 18, 0);   //背景清空
+				MyDacai.SetTextValue(2, 57 + 18, (uint8_t*)"  ");   //文字清空	
+			}
 		}
 		break;
 		

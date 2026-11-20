@@ -52,6 +52,8 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
 void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume);
 // 柱塞泵回吸
 void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume);
+// 柱塞泵回收
+void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint32_t volume);
 // 停止柱塞泵动作
 void PlungerPump_Stop(PlungerPump_Structure *ppump);
 

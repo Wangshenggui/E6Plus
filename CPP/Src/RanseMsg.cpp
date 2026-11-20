@@ -7192,8 +7192,26 @@ void RanseMsg::CZTest(void)
             {
                 if (UpDown == 0xFF)
                 {
-                    RanseFengJia_Flag = 1;    //放入叉子 Z轴复位
-                    CZtest = 0xFF;
+                    //启动封片前检测JIAZI_IN，如果低电平则启动封片，否则删除该染色任务
+                    if (!JIAZI_IN)  //架子已放入（低电平）
+                    {
+                        RanseFengJia_Flag = 1;    //放入叉子 Z轴复位
+                        CZtest = 0xFF;
+                    }
+                    else  //架子未放入，删除该染色任务
+                    {
+                        //标记删除该染色程序
+                        MyProgRun[MyHand.RunName].chexiao = 1;
+                        //释放小车位置占用
+                        MyZhan[0].Zhan = 0;
+                        MyZhan[0].InUse = 0;
+                        CarZhan = 0;
+                        //清除小车动画帧
+                        MyDacai.AnimationPlayFrame(2, 1, 0);
+                        Ranse_Count_Num--;  //染色执行计数减少
+                        CanWork = 0;  //重置状态
+                        CZtest = 0;
+                    }
                 }
                 break;
             }
@@ -7327,6 +7345,29 @@ void RanseMsg::HandWork(void)
                     if (MyHand.HandNext == 0)
                     {
                         MyProgRun[MyHand.RunName].paused = 1;
+                    }
+
+                    if (MyHand.HandNext == 17)     //是出缸
+                    {
+                        // 没有架子，清空
+                        if (JIAZI1_IN)
+                        {
+                            MyZhan[MyHand.HandNext].Zhan = 0;                    //占用清空
+                            MyZhan[MyHand.HandNext].InUse = 0;
+                            MyDacai.AnimationPlayFrame(2, 1 + MyHand.HandNext, 0);   //背景清空
+                            MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)"  ");   //文字清空	
+                        }
+                    }
+                    if (MyHand.HandNext == 18)     //是出缸
+                    {
+                        // 没有架子，清空
+                        if (JIAZI2_IN)
+                        {
+                            MyZhan[MyHand.HandNext].Zhan = 0;                    //占用清空
+                            MyZhan[MyHand.HandNext].InUse = 0;
+                            MyDacai.AnimationPlayFrame(2, 1 + MyHand.HandNext, 0);   //背景清空
+                            MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)"  ");   //文字清空	
+                        }
                     }
                     
                     //需要自动加时间待定
@@ -7531,7 +7572,16 @@ void RanseMsg::HandWork(void)
                         //判断试剂是否大于提醒试剂
                         if (SurPlus_P > MyFlag.REANUM)  //播放试剂缸的第1帧    被占用
                         {
-                            MyDacai.AnimationPlayFrame(2, 1 + MyHand.HandNext, 1);
+                            // 不是出缸
+                            if(MyHand.HandNext == 17 || MyHand.HandNext == 18)
+                            {
+                                if (MyZhan[MyHand.HandNext].Zhan != 0)
+                                    MyDacai.AnimationPlayFrame(2, 1 + MyHand.HandNext, 1);
+                            }
+                            else
+                            {
+                                MyDacai.AnimationPlayFrame(2, 1 + MyHand.HandNext, 1);
+                            }
                         }
                         else if (SurPlus_P < MyFlag.REANUM && SurPlus_P > 0)  //即将过期显示缸位的第2帧  被占用
                         {
@@ -7554,7 +7604,18 @@ void RanseMsg::HandWork(void)
                     {
                         MyDacai.SetTextValue(2, 57 + MyHand.HandNow, (uint8_t*)"  ");
                     }
-                    MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+
+                    // 不是出缸
+                    if(MyHand.HandNext == 17 || MyHand.HandNext == 18)
+                    {
+                        if (MyZhan[MyHand.HandNext].Zhan != 0)
+                            MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+                    }
+                    else
+                    {
+                        MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+                    }
+                    
                     MyProgRun[MyHand.RunName].lastStep = MyProgRun[MyHand.RunName].runStep[0];//记录上一次运行的缓存		
                     MyProgRun[MyHand.RunName].nowStep++;//下一步
                     if (MyProgRun[MyHand.RunName].nowStep >= MyProgRun[MyHand.RunName].allStep)//最后一步了 结束进程
@@ -7982,7 +8043,16 @@ void RanseMsg::HandWork(void)
                 {
                     MyDacai.SetTextValue(2, 57 + MyHand.HandNow, (uint8_t*)"  ");
                 }
-                MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+                // 不是出缸
+                if(MyHand.HandNext == 17 || MyHand.HandNext == 18)
+                {
+                    if (MyZhan[MyHand.HandNext].Zhan != 0)
+                        MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+                }
+                else
+                {
+                    MyDacai.SetTextValue(2, 57 + MyHand.HandNext, (uint8_t*)MyRanseMsg.MyProg[MyProgRun[MyHand.RunName].progNum - 1].ProgData.Name);
+                }
                 MyProgRun[MyHand.RunName].lastStep = MyProgRun[MyHand.RunName].runStep[0];//记录上一次运行的缓存		
                 MyProgRun[MyHand.RunName].nowStep++;//下一步
                 if (MyProgRun[MyHand.RunName].nowStep >= MyProgRun[MyHand.RunName].allStep)//最后一步了 结束进程

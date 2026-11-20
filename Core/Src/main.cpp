@@ -19,6 +19,7 @@
  
  // BSP
  #include "DigitalInput.h"
+ #include "tim.h"
  // MID
  #include "DI_fsm.h"
  #include "MotorReset_fsm.h"
@@ -235,14 +236,16 @@ u8 USART1_RX_BUF[200];
      HAL_Init();                                    /* 初始化HAL库 */
      sys_stm32_clock_init(160, 5, 2, 4);            /* 设置时钟, 400Mhz */
      delay_init(400);                               /* 延时初始化 */
-     USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
-     // Dacai_uart2.Begin(2, 115200);                 //串口2已改为备用，原屏幕功能移至串口1
+    //  USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
+     Dacai_uart2.Begin(2, 115200);                 //串口2已改为备用，原屏幕功能移至串口1
      My485_uart3.Begin(3, 115200);                   //485 串口3通讯   网络模块
      My232_uart4.Begin(4, 9600);                     //232 串口4通讯
      My485_uart6.Begin(6, 9600);                     //485 串口6通讯   连接温控器
      MyNet_uart7.Begin(7, 115200);                   //NET转串口7通讯
      My_APP_Tim.BeginUs(5);                         //10us
      My_APP_Tim.BeginMs(10);                        //10MS  
+     MX_TIM14_Init();                                 //TIM14初始化
+    //  HAL_TIM_Base_Start_IT(&htim14);                  //开启定时器中断
      IN_GPIO_Init();                                //输入配置
      EXTIX_Init();                                  //断电外部中断配置
      OUT_GPIO_Init();                               //输出配置
@@ -250,7 +253,7 @@ u8 USART1_RX_BUF[200];
      My_Flash.Begin();                              //FLASH 初始化
      My_LED.Begin(0);                               //LED
      My_BEEP.Begin(10);                             //BEEP
-     MyDacai.begin(&USBTTL_uart1);              //大彩屏，使用串口1（USART1）
+     MyDacai.begin(&Dacai_uart2);              //大彩屏，使用串口1（USART1）
      if (My_I2C.Check())
      {
          My_LED.Blink(20, 50);
@@ -458,7 +461,7 @@ u8 USART1_RX_BUF[200];
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
                     //  //PENJAO(1);           //停止喷胶
-                    PlungerPump_SuckBack(&plungerPump_struct, 50);
+                    PlungerPump_Stop(&plungerPump_struct);
                  }
                  Feng_Paused = 2;
              }
@@ -469,7 +472,7 @@ u8 USART1_RX_BUF[200];
                  if (MyFengWok.PenjiaoFlag)  //喷胶标志位电磁阀是打开的
                  {
                     //  //PENJAO(0);              //继续喷胶
-                    PlungerPump_Dispense(&plungerPump_struct, 150);
+                    PlungerPump_Dispense(&plungerPump_struct, 1000);
                      MyFengWok.PenjiaoFlag = 0;
                  }
                  MyDacai.AnimationPlayFrame(18, 10, 1);     //卡片故障
@@ -788,37 +791,64 @@ u8 USART1_RX_BUF[200];
     void USART1_IRQHandler(void)
     {
 //         uint32_t temp;
-        if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_IDLE) != RESET)
-        {
-            __HAL_UART_CLEAR_IDLEFLAG(&g_uart1_handle);            //清除标志位
-            len2 = 200 - (&g_uart1_handle)->RxXferCount;               //获取接收的数据大小
-            if (len2 > 0)
-            {
-                for (uint8_t i = 0;i < len2;i++)
-                {
-                    MyDacai.queue_push(g_rx1_buffer[i]);
-                }
-            }
-            memset(g_rx1_buffer, 0, 200);
-            len2 = 0;
-            temp = (&g_uart1_handle)->Instance->ISR;  //清除状态寄存器SR,读取SR寄存器可以实现清除SR寄存器的功能
-            temp = (&g_uart1_handle)->Instance->RDR; //读取数据寄存器中的数据
-            HAL_UART_AbortReceive(&g_uart1_handle);                          /* 传输完成以后关闭串口DMA */
-            HAL_UART_Receive_IT(&g_uart1_handle, (uint8_t*)g_rx1_buffer, 80);
-        }
-        else if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_ORE) != RESET)
-        {
-            __HAL_UART_CLEAR_IT(&g_uart1_handle, UART_FLAG_ORE);
-        }
-        else
-        {
-            HAL_UART_IRQHandler(&g_uart1_handle);
-        }
+        // if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_IDLE) != RESET)
+        // {
+        //     __HAL_UART_CLEAR_IDLEFLAG(&g_uart1_handle);            //清除标志位
+        //     len2 = 200 - (&g_uart1_handle)->RxXferCount;               //获取接收的数据大小
+        //     if (len2 > 0)
+        //     {
+        //         for (uint8_t i = 0;i < len2;i++)
+        //         {
+        //             MyDacai.queue_push(g_rx1_buffer[i]);
+        //         }
+        //     }
+        //     memset(g_rx1_buffer, 0, 200);
+        //     len2 = 0;
+        //     temp = (&g_uart1_handle)->Instance->ISR;  //清除状态寄存器SR,读取SR寄存器可以实现清除SR寄存器的功能
+        //     temp = (&g_uart1_handle)->Instance->RDR; //读取数据寄存器中的数据
+        //     HAL_UART_AbortReceive(&g_uart1_handle);                          /* 传输完成以后关闭串口DMA */
+        //     HAL_UART_Receive_IT(&g_uart1_handle, (uint8_t*)g_rx1_buffer, 80);
+        // }
+        // else if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_ORE) != RESET)
+        // {
+        //     __HAL_UART_CLEAR_IT(&g_uart1_handle, UART_FLAG_ORE);
+        // }
+        // else
+        // {
+        //     HAL_UART_IRQHandler(&g_uart1_handle);
+        // }
     }
     //串口2中断服务函数   USB转TTL通讯CH340（原屏幕串口）
     void USART2_IRQHandler(void)
     {
-        HAL_UART_IRQHandler(&g_uart2_handle);
+        // HAL_UART_IRQHandler(&g_uart2_handle);
+        uint32_t temp;
+		if( __HAL_UART_GET_FLAG(&g_uart2_handle, UART_FLAG_IDLE)  != RESET)
+		{
+			__HAL_UART_CLEAR_IDLEFLAG(&g_uart2_handle);            //清除标志位
+			len2=200-(&g_uart2_handle)->RxXferCount;               //获取接收的数据大小
+			if(len2>0)
+			{
+				for(uint8_t i=0;i<len2;i++)
+				{
+					MyDacai.queue_push(g_rx2_buffer[i]);
+				}
+			}
+      memset(g_rx2_buffer,0,200);                                            
+	    len2 = 0;
+			temp = (&g_uart2_handle)->Instance->ISR;  //清除状态寄存器SR,读取SR寄存器可以实现清除SR寄存器的功能
+			temp = (&g_uart2_handle)->Instance->RDR; //读取数据寄存器中的数据
+			HAL_UART_AbortReceive(&g_uart2_handle);                          /* 传输完成以后关闭串口DMA */
+      HAL_UART_Receive_IT(&g_uart2_handle, (uint8_t *)g_rx2_buffer, 80);			
+		}
+		else if(__HAL_UART_GET_FLAG(&g_uart2_handle,UART_FLAG_ORE)!=RESET)
+		{
+			__HAL_UART_CLEAR_IT(&g_uart2_handle,UART_FLAG_ORE);
+		}
+		else
+		{
+			HAL_UART_IRQHandler(&g_uart2_handle);
+		}
     }
      void USART3_IRQHandler(void)
      {
@@ -980,7 +1010,7 @@ u8 USART1_RX_BUF[200];
     * @retval      无
     */
 
-    uint32_t _tick[10];
+    uint32_t _tick[20];
      void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
      {
          switch (GPIO_Pin)
@@ -1010,15 +1040,57 @@ u8 USART1_RX_BUF[200];
              break;
          }
          case GPIO_PIN_10:
-         {
-            // 数片子生效
-            if (PianZi_Flag)
+        {
+            static uint8_t PianZi_EdgeFlag = 0;
+            // 读取当前电平判断是上升沿还是下降沿
+            // 注意：HAL库的回调在不同边沿触发时电平可能已变化，建议在回调里读IDR或用双边沿触发
+            if (HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_10) == GPIO_PIN_RESET)
             {
-                _tick[PianZi_Count] = HAL_GetTick();
-                PianZi_Count++;
+                // 下降沿
+                PianZi_EdgeFlag = 1;   // 标记已捕获下降沿，等待上升沿
             }
-             break;
-         }
+            else
+            {
+                // 上升沿
+                if (PianZi_EdgeFlag)   // 之前确实捕获到下降沿
+                {
+                    PianZi_EdgeFlag = 0;
+
+                    if (PianZi_Flag)
+                    {
+                        if (PianZi_Count == 0)
+                        {
+                            TIM14->CNT = 0;
+                            HAL_TIM_Base_Start_IT(&htim14);
+                        }
+                        else
+                        {
+                            _tick[PianZi_Count-1] = TIM14->CNT;
+
+                            switch(PianZi_Count-1)
+                            {
+                                case 0: // 第一个间隔
+                                {
+                                    // if(_tick[PianZi_Count-1] < 750)
+                                    // {
+                                    //     PianZi_Position[0] = true;
+                                    // }
+                                    // else if(_tick[PianZi_Count-1] > 750 && )
+                                    // {
+
+                                    // }
+                                }
+                                break;
+                            }
+
+                            // TIM14->CNT = 0;
+                        }
+                        PianZi_Count++;
+                    }
+                }
+            }
+            break;
+        }
          default: break;
          }
      }

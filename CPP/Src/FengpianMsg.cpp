@@ -524,6 +524,8 @@ void FengWork::PageMotoCtrlFeng(u8 Cmd)
 *第一个动作要确保封片已经完成 已经取架
 *第二个动作要确保染色架已经放入
 *********************************************/
+
+extern uint32_t _tick[20];
 void FengWork::MotoChackJia(uint8_t ChaJia)
 {
     if ((ChaJia == 1) && (!Fengpian_State))    //垂直到水平，且封片标志位完成
@@ -555,11 +557,20 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
             PianZi_Count = 0;
             // 开始数片子
             PianZi_Flag = true;
-            MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3);//小车回到叉子位置
-            MyWork.FLG_WRK_CCD++;
+            MOT[MOTOCar].Ctrl_Set(-(MyData.CAREND - 3500), MyData.CARSPD, 3);//小车回到玻片检测位置
+            MyWork.FLG_WRK_CCD = 0xD0;
         }
         break;
     }
+    case 0xD0:
+    {
+        if (MOT[MOTOCar].Get_State() == STOP)
+        {
+            MOT[MOTOCar].Ctrl_Set(-3500, 280, 3);//小车回到叉子位置
+            MyWork.FLG_WRK_CCD = 3;
+        }
+    }
+    break;
     case 3:
     {
         if (!MOT[MOTOCar].Rst_Read())     //小车入有信号 先查询叉子状态
@@ -571,6 +582,65 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
                 MyWork.FLG_WRK_DJZ = 0xA0;      // 点胶针返回到浸针位置
                 return;                         // 退出本次处理
             }
+
+            // 异常情况，_tick向前移动一位，第一位丢弃
+            if(PianZi_Count > 12 || _tick[0] < 1000)
+            {
+                for(uint8_t i = 0; i < 12; i++)
+                {
+                    _tick[i] = _tick[i + 1];
+                }
+                PianZi_Count = 12;
+            }
+            uint16_t tolerance = 1600;
+            for(uint8_t i = 0; i < 10; i++)
+            {
+                PianZi_Position[i] = false;
+            }
+            for(uint8_t i = 0; i < PianZi_Count; i++)
+            {
+                if(_tick[i] > 7275-tolerance && _tick[i] < 7275 + tolerance)
+                {
+                    PianZi_Position[0] = true;
+                }
+                else if(_tick[i] > 11530-tolerance && _tick[i] < 11530 + tolerance)
+                {
+                    PianZi_Position[1] = true;
+                }
+                else if(_tick[i] > 15193-tolerance && _tick[i] < 15193 + tolerance)
+                {
+                    PianZi_Position[2] = true;
+                }
+                else if(_tick[i] > 18855-tolerance && _tick[i] < 18855 + tolerance)
+                {
+                    PianZi_Position[3] = true;
+                }
+                else if(_tick[i] > 21465-tolerance && _tick[i] < 21465 + tolerance)
+                {
+                    PianZi_Position[4] = true;
+                }
+                else if(_tick[i] > 26043-tolerance && _tick[i] < 26043 + tolerance)
+                {
+                    PianZi_Position[5] = true;
+                }
+                else if(_tick[i] > 29970-tolerance && _tick[i] < 29970 + tolerance)
+                {
+                    PianZi_Position[6] = true;
+                }
+                else if(_tick[i] > 34280-tolerance && _tick[i] < 34280 + tolerance)
+                {
+                    PianZi_Position[7] = true;
+                }
+                else if(_tick[i] > 37400-tolerance && _tick[i] < 37400 + tolerance)
+                {
+                    PianZi_Position[8] = true;
+                }
+                else if(_tick[i] > 40832-tolerance && _tick[i] < 40832 + tolerance)
+                {
+                    PianZi_Position[9] = true;
+                }
+            }
+            // PianZi_Position[0] = 
             
             // 有片子了，现在启动点胶针到废液位置
             MyWork.FLG_WRK_DJZ = 11;            // 点胶针到废液位置
@@ -1102,7 +1172,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
             // //PENJAO(1);                             //关闭喷胶
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -1192,7 +1262,11 @@ void FengWork::MotoChackTui(void)
 
     case 9: //判断状态查询位置
     {
-        if (!MOT[MOTOTP].Get_States())
+        if (PianZi_Position[9 - TPNUM] == false)
+        {
+            MyWork.FLG_WRK_TPS++;//下一步
+        }
+        else if (!MOT[MOTOTP].Get_States())
         {
             MOT[MOTOTP].Ctrl_Set(MyData.TPCHK, MyData.TPSPD, 3);//推片检测 使用检测速度
             MyWork.FLG_WRK_TPS++;//下一步 
@@ -1249,7 +1323,7 @@ void FengWork::MotoChackTui(void)
         if (MyWork.FLG_WRK_DJZ == 0xFF)
         {
             // //PENJAO(0);         //开始喷胶
-            PlungerPump_Dispense(&plungerPump_struct, 150);
+            PlungerPump_Dispense(&plungerPump_struct, 1000);
             PenjiaoFlag = 1;
             MyDly.PQDLQ = 0;    //开始喷胶延时前计时
             MyWork.FLG_WRK_TPS = 13; //下一步
@@ -1265,7 +1339,7 @@ void FengWork::MotoChackTui(void)
             if (MyDly.PQDLQ < MyData.TPDLY)
             {
                 // //PENJAO(0);//开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -1282,7 +1356,7 @@ void FengWork::MotoChackTui(void)
             if (MyDly.PQDLQ < MyData.TPDLY1)
             {
                 //PENJAO(0);//开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 PenjiaoFlag = 1;
                 MyDly.PQDLQ++;
                 delay_ms(1);
@@ -1321,7 +1395,7 @@ void FengWork::MotoChackTui(void)
         {
             MyDly.PQDLQ = 0; //清零
             //PENJAO(1);      //停止喷胶 
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             PenjiaoFlag = 0;
             MOT[MOTMTDJ].SetMTSP(0x141, 0xA4, 0x00, MyData.DJSPD, MyData.DJTQW);//点胶抬起位置	
 
@@ -1467,7 +1541,7 @@ void FengWork::MotoChackTui(void)
             MyWork.FLG_RUN_MOD = 1;                 //停机模式
             Feng_Paused = 1;                        //暂停标志
             //PENJAO(1);                             //关闭喷胶
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             PenjiaoFlag = 0;
             //封片开始键按下显示暂停
             MyDacai.SetButtonValue(2, 128, 1);       //封片开始暂停键按下
@@ -1527,7 +1601,7 @@ void FengWork::MotoChackTui(void)
         {
             MyWork.FLG_RUN_MOD = 1;//停机模式
             //PENJAO(1);           //关闭喷胶
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             PenjiaoFlag = 0;
             MyWork.FLG_WRK_DJZ = 0xA0;  // 点胶针返回浸针位置
             His_Save();
@@ -2521,7 +2595,7 @@ void FengWork::DropGlue(void)
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
                 //PENJAO(0);          //开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 CtrlPenBtnFlag = 0;
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -2533,7 +2607,7 @@ void FengWork::DropGlue(void)
             else
             {
                 //PENJAO(0);          //开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -2566,7 +2640,7 @@ void FengWork::DropGlue(void)
             if (CtrlPenBtnFlag == 1)//是监控界面喷胶按钮
             {
                 //PENJAO(0);          //开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 CtrlPenBtnFlag = 0;  //
                 MyWork.FLG_WRK_DJZ = 0xFF;//结束
             }
@@ -2578,7 +2652,7 @@ void FengWork::DropGlue(void)
             else
             {
                 //PENJAO(0);          //开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 if (!MyDly.PQDLY)
                     MyDly.PQDLY = 1;
                 MyWork.FLG_WRK_DJZ++;//下一步
@@ -2595,7 +2669,7 @@ void FengWork::DropGlue(void)
         if (!MyDly.PQDLY)//喷胶结束，去浸泡位置
         {
             //PENJAO(1);          //关闭喷胶
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             FJPenEndDelay = MyData.powerOnGlueDelay;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
             MyWork.FLG_WRK_DJZ++;
@@ -2671,7 +2745,7 @@ void FengWork::DropGlue(void)
             {
                 FJPenDelay = MyData.DJFJYT;
                 //PENJAO(0);          //开始喷胶
-                PlungerPump_Dispense(&plungerPump_struct, 150);
+                PlungerPump_Dispense(&plungerPump_struct, 1000);
                 MyWork.FLG_WRK_DJZ++;
             }
             else
@@ -2690,7 +2764,7 @@ void FengWork::DropGlue(void)
         if (!FJPenDelay)//废胶倒计时结束结束
         {
             //PENJAO(1);          //关闭喷胶
-            PlungerPump_SuckBack(&plungerPump_struct, 50);
+            PlungerPump_Stop(&plungerPump_struct);
             MyWork.FLG_WRK_DJZ++;
             MOT[MOTMTDJ].SetMTMotFlag = 0;
         }
