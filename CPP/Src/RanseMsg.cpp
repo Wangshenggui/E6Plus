@@ -8618,7 +8618,53 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                         {
                             TempSW = MyProg[MyProgRun[PTList[Tempi]].progNum - 1].ProgData.StepList[MyProgRun[PTList[Tempi]].nowStep].Gang - 1; // 当前步骤信息
                                                                                                                                                 // 判断最后一步是否是小车，如果是判断是否在水平位置
-                            TempSW = FindChack(TempSW, MyProgRun[PTList[Tempi]].serial);
+                            
+                            static bool flag1 = false;
+                            static bool flag2 = false;
+                            // 架子被占用（JIAZI1_IN为低表示有架子）
+                            if (!JIAZI1_IN)
+                            {
+                                MyZhan[17].Zhan = 0xFF;
+                                MyZhan[17].InUse = 0xFF;
+                                if(flag1 == false)
+                                {
+                                    MyDacai.AnimationPlayFrame(2, 1 + 17, 1);          // 占用
+                                    flag1 = true;
+                                }
+                            }
+                            else
+                            {
+                                MyZhan[17].Zhan = 0;
+                                MyZhan[17].InUse = 0;
+                                if(flag1 == true)
+                                {
+                                    MyDacai.AnimationPlayFrame(2, 1 + 17, 0);
+                                    flag1 = false;
+                                }
+                            }
+
+                            // 架子被占用（JIAZI2_IN为低表示有架子）
+                            if (!JIAZI2_IN)
+                            {
+                                MyZhan[18].Zhan = 0xFF;
+                                MyZhan[18].InUse = 0xFF;
+                                if(flag2 == false)
+                                {
+                                    MyDacai.AnimationPlayFrame(2, 1 + 18, 1);          // 占用
+                                    flag2 = true;
+                                }
+                            }
+                            else if (JIAZI2_IN)
+                            {
+                                MyZhan[18].Zhan = 0;
+                                MyZhan[18].InUse = 0;
+                                if(flag2 == true)
+                                {
+                                    MyDacai.AnimationPlayFrame(2, 1 + 18, 0);
+                                    flag2 = false;
+                                }
+                            }                
+                                                                                                                                TempSW = FindChack(TempSW, MyProgRun[PTList[Tempi]].serial);
                             if (TempSW != 0xFF)
                             {
                                 MyZhan[TempSW].InUse = MyProgRun[PTList[Tempi]].serial; // 内部占用
@@ -8642,6 +8688,30 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                                     SHUIXI_JINSHUI(0); // 开水阀
                                     Water_OpenFlag = 1;
                                 }
+
+                                
+                                // 特殊处理：判断是否是出缸，需要检查硬件占用
+                                // 如果是17号出缸，检查出缸到位信号和架子占用
+                                if (TempSW == 17)
+                                {
+                                    // 出缸没到位
+                                    if (CHUGANG_IN)
+                                    {
+                                        break;
+                                    }
+                                }
+                                
+                                // 如果是18号出缸，检查出缸到位信号和架子占用
+                                if (TempSW == 18)
+                                {
+                                    // 出缸没到位
+                                    if (CHUGANG_IN)
+                                    {
+                                        break;
+                                    }
+                                }
+                                
+
                                 MyHand.HandNow = MyProgRun[PTList[Tempi]].nowGang; // 从这里拿走
                                                                                    // 第一步的话 在创建程序时赋值初始缸位
                                 MyHand.HandNext = TempSW;                          // 放这里去   在这里判断是否是叉子位置，如果是判断叉子是否在水平位置，
