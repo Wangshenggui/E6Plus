@@ -3,30 +3,30 @@
 
 void RunningScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 {
-    if (control_id == 1)  //程序界面
+    if (control_id == 1) // 程序界面
     {
         Pag_Num = 1;
     }
-    else if (control_id == 2)  //监控界面
+    else if (control_id == 2) // 监控界面
     {
         Pag_Num = 2;
     }
-    else if (control_id == 5)  //运行界面
+    else if (control_id == 5) // 运行界面
     {
         Pag_Num = 3;
     }
-    else if (control_id == 3)  //设置界面
+    else if (control_id == 3) // 设置界面
     {
         Pag_Num = 4;
     }
-    else if (control_id == 4)  //历史界面
+    else if (control_id == 4) // 历史界面
     {
         MyDacai.DataList_clear(5, 5);
-        MyFengWok.Read_History(13);   //读取第一页的历史记录 默认先读取13条信息
+        MyFengWok.Read_History(13); // 读取第一页的历史记录 默认先读取13条信息
         MyDacai.SetControlVisiable(5, 6, 0);
         Pag_Num = 5;
     }
-    else if (control_id >= 20 && control_id <= 33)    //撤销按键
+    else if (control_id >= 20 && control_id <= 33) // 撤销按键
     {
         Chexiao1 = control_id - 20;
         if (MyProgRun[Chexiao1].progNum > 0)
@@ -53,10 +53,9 @@ void RunningScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
             MyDacai.TempData[19] = 0xD3;
             MyDacai.TempData[20] = '!';
             MyDacai.TempData[21] = 0x00;
-            //切换到撤销染色提示框
-            MyDacai.SetTextValue(28, 4, MyDacai.TempData);//显示提示信息
-            MyDacai.SetScreen(28);  //切换到程序撤销界面
+            // 切换到撤销染色提示框
+            MyDacai.SetTextValue(28, 4, MyDacai.TempData); // 显示提示信息
+            MyDacai.SetScreen(28);                         // 切换到程序撤销界面
         }
     }
 }
-

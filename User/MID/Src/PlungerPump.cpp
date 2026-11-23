@@ -3,15 +3,15 @@
 #include "Auxiliary.h"
 #include "features.h"
 
-extern MOTO MOT[15];                  //15个电机
+extern MOTO MOT[15]; // 15个电机
 
-PlungerPump_Structure plungerPump_struct = 
-{
-    .volume = 0,
-    .state = PLUNGER_PUMP_STATE_IDLE,
-    .liquidType = LIQUID_TYPE_UNKNOWN,
-    .source = PPumpSourceXYLENE,
-    .dest = PPumpDestOutlet,
+PlungerPump_Structure plungerPump_struct =
+    {
+        .volume = 0,
+        .state = PLUNGER_PUMP_STATE_IDLE,
+        .liquidType = LIQUID_TYPE_UNKNOWN,
+        .source = PPumpSourceXYLENE,
+        .dest = PPumpDestOutlet,
 };
 
 /*
@@ -23,7 +23,6 @@ void PlungerPump_Init(PlungerPump_Structure *ppump)
 {
     // 关闭两个电磁阀
     Valve_Init();
-
 }
 
 /**
@@ -53,11 +52,11 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
 }
 
 /*
-    * @brief 柱塞泵排放
-    * @param ppump 柱塞泵结构体指针
-    * @param volume 排放量(uL)
-    * @return void
-*/
+ * @brief 柱塞泵排放
+ * @param ppump 柱塞泵结构体指针
+ * @param volume 排放量(uL)
+ * @return void
+ */
 void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
 {
     // 计算电机步数
@@ -152,43 +151,43 @@ void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
     ppump->state = state;
 }
 /*
-    * @brief 柱塞泵状态机
-    * @param ppump 柱塞泵结构体指针
-    * @return void
-*/
+ * @brief 柱塞泵状态机
+ * @param ppump 柱塞泵结构体指针
+ * @return void
+ */
 void PlungerPump_Fsm(PlungerPump_Structure *ppump)
 {
     switch (ppump->state)
     {
+    // 空闲状态，关闭两个电磁阀
+    case PLUNGER_PUMP_STATE_IDLE:
+    {
         // 空闲状态，关闭两个电磁阀
-        case PLUNGER_PUMP_STATE_IDLE:
-        {
-            // 空闲状态，关闭两个电磁阀
-            // Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
-            // Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
-        }
-        break;
+        // Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+        // Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+    }
+    break;
 
-        // 充胶中，等待电机动作完成
-        case PLUNGER_PUMP_STATE_FILLING:
+    // 充胶中，等待电机动作完成
+    case PLUNGER_PUMP_STATE_FILLING:
+    {
+        // 判断电机停止
+        if (!MOT[MOTOZSB].Get_States())
         {
-            // 判断电机停止
-            if (!MOT[MOTOZSB].Get_States())
-            {
-                ppump->state = PLUNGER_PUMP_STATE_FILLING_DONE;
-            }
+            ppump->state = PLUNGER_PUMP_STATE_FILLING_DONE;
         }
+    }
 
+    // 充胶完成，关闭两个电磁阀
+    case PLUNGER_PUMP_STATE_FILLING_DONE:
+    {
         // 充胶完成，关闭两个电磁阀
-        case PLUNGER_PUMP_STATE_FILLING_DONE:
-        {
-            // 充胶完成，关闭两个电磁阀
-            Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
-            Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
-            ppump->state = PLUNGER_PUMP_STATE_IDLE;
-        }
-        
-        default:
+        Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+        Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+        ppump->state = PLUNGER_PUMP_STATE_IDLE;
+    }
+
+    default:
         break;
     }
 }

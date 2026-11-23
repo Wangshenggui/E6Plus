@@ -3,16 +3,16 @@
 
 #include "stm32h7xx.h"
 
-//OUT12--PI11	点胶阀A
-#define PPUMP_VALVE_A_PORT      GPIOI
-#define PPUMP_VALVE_A_PIN		GPIO_PIN_11
-//OUT13--PF0	点胶阀B
-#define PPUMP_VALVE_B_PORT		GPIOF
-#define PPUMP_VALVE_B_PIN		GPIO_PIN_0
-
+// OUT12--PI11	点胶阀A
+#define PPUMP_VALVE_A_PORT GPIOI
+#define PPUMP_VALVE_A_PIN GPIO_PIN_11
+// OUT13--PF0	点胶阀B
+#define PPUMP_VALVE_B_PORT GPIOF
+#define PPUMP_VALVE_B_PIN GPIO_PIN_0
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 	/*VALVE ID枚举*/
@@ -20,14 +20,14 @@ extern "C" {
 	{
 		PPUMP_VALVE_A,
 		PPUMP_VALVE_B,
-		PPUMP_VALVE_COUNT           // 总数COUNT
+		PPUMP_VALVE_COUNT // 总数COUNT
 	} VALVE_ID;
 
 	/*VALVE极性枚举*/
 	typedef enum
 	{
-		VALVE_POLARITY_LOW,   // 低电平表示打开
-		VALVE_POLARITY_HIGH,  // 高电平表示打开
+		VALVE_POLARITY_LOW,	 // 低电平表示打开
+		VALVE_POLARITY_HIGH, // 高电平表示打开
 	} VALVE_POLARITY;
 
 	/*VALVE状态枚举*/
@@ -40,15 +40,15 @@ extern "C" {
 	// 阀门来源枚举
 	typedef enum
 	{
-		PPumpSourceXYLENE,   	// 选液体源 二甲苯
-		PPumpSourceRESIN,       // 选液体源 树胶
+		PPumpSourceXYLENE, // 选液体源 二甲苯
+		PPumpSourceRESIN,  // 选液体源 树胶
 	} PPumpSource;
-	
+
 	// 去向枚举
 	typedef enum
 	{
-		PPumpDestOutlet,   	// 出口
-		PPumpDestPump,       // 泵
+		PPumpDestOutlet, // 出口
+		PPumpDestPump,	 // 泵
 	} PPumpDestination;
 
 	/*valve初始化*/
@@ -63,4 +63,3 @@ extern "C" {
 #endif
 
 #endif
-

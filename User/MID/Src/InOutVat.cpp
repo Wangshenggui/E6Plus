@@ -5,67 +5,65 @@
 #include "features.h"
 #include "Interface.h"
 
-extern MOTO MOT[15];                  //15个电机
-extern DATA_Str MyData;          //电机配置结构体 喷胶等
-extern RST_Str MyRst;            //电机复位完成标志
-extern FengWork MyFengWok;      //封片机操作
-extern uint8_t  Fengpian_State;              //封片状态
+extern MOTO MOT[15];           // 15个电机
+extern DATA_Str MyData;        // 电机配置结构体 喷胶等
+extern RST_Str MyRst;          // 电机复位完成标志
+extern FengWork MyFengWok;     // 封片机操作
+extern uint8_t Fengpian_State; // 封片状态
 
 extern void TestRanse(void);
-
 
 /* 进出缸结构体 */
 struct InOutVat_Structure
 {
     IOV_STATE state;
-    bool vat_rack_flag;     // 进出缸架子检测标志位
-    bool has_rack_flag;     // 有架子标志位
+    bool vat_rack_flag; // 进出缸架子检测标志位
+    bool has_rack_flag; // 有架子标志位
 
-    uint8_t motor_index;    // 电机索引
-    s16 Out_End;            // 出位置
-    s16 rst_speed;          // 复位速度
-    s16 speed;              // 工作速度
-    
-    GPIO_TypeDef* GPIOx;        // 灯端口
-    uint16_t GPIO_Pin;          // 灯引脚
+    uint8_t motor_index; // 电机索引
+    s16 Out_End;         // 出位置
+    s16 rst_speed;       // 复位速度
+    s16 speed;           // 工作速度
+
+    GPIO_TypeDef *GPIOx; // 灯端口
+    uint16_t GPIO_Pin;   // 灯引脚
 };
 
-InOutVat_Structure invat_fsm = 
-{
-    IOV_STATE_IDLE, // 初始状态
-    false,  // 进出缸架子检测标志位
-    false,  // 有架子标志位
+InOutVat_Structure invat_fsm =
+    {
+        IOV_STATE_IDLE, // 初始状态
+        false,          // 进出缸架子检测标志位
+        false,          // 有架子标志位
 
-    MOTOJG, // 电机索引
-    1000,  // 出位置
-    50,  // 复位速度
-    20,  // 工作速度
+        MOTOJG, // 电机索引
+        1000,   // 出位置
+        50,     // 复位速度
+        20,     // 工作速度
 
-
-    GPIOE,  // 灯端口
-    GPIO_PIN_2, // 灯引脚
+        GPIOE,      // 灯端口
+        GPIO_PIN_2, // 灯引脚
 };
 
-InOutVat_Structure outvat_fsm = 
-{
-    IOV_STATE_IDLE, // 初始状态
-    false,  // 进出缸架子检测标志位
-    false,  // 有架子标志位
+InOutVat_Structure outvat_fsm =
+    {
+        IOV_STATE_IDLE, // 初始状态
+        false,          // 进出缸架子检测标志位
+        false,          // 有架子标志位
 
-    MOTOCG, // 电机索引
-    1000,  // 出位置
-    50,  // 复位速度
-    20,  // 工作速度
+        MOTOCG, // 电机索引
+        1000,   // 出位置
+        50,     // 复位速度
+        20,     // 工作速度
 
-    GPIOE,  // 灯端口
-    GPIO_PIN_3, // 灯引脚
+        GPIOE,      // 灯端口
+        GPIO_PIN_3, // 灯引脚
 };
 
-void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick);
+void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick);
 
 void InOutVat_Fsm(uint32_t tick)
 {
-    InVat_Fsm(&invat_fsm,  tick);
+    InVat_Fsm(&invat_fsm, tick);
     InVat_Fsm(&outvat_fsm, tick);
 }
 
@@ -102,138 +100,135 @@ static void light(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState
     HAL_GPIO_WritePin(GPIOx, GPIO_Pin, PinState);
 }
 
-void InVat_Fsm(InOutVat_Structure* fsm, uint32_t tick)
+void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick)
 {
-    switch(fsm->state)
+    switch (fsm->state)
     {
-        // 空闲
-        case(IOV_STATE_IDLE):
-        {
-            
-        }
-        break;
-        
-        // 启动
-        case(IOV_STATE_START):
-        {
-            // 获取速度和位置
-            if(fsm == &invat_fsm)
-            {
-                fsm->Out_End = MyData.JGEND;
-                fsm->rst_speed = MyData.JGRST;
-                fsm->speed = MyData.JGSPD;
-            }
-            else if(fsm == &outvat_fsm)
-            {
-                fsm->Out_End = MyData.CGEND;
-                fsm->rst_speed = MyData.CGRST;
-                fsm->speed = MyData.CGSPD;
-            }
-            // 点亮进缸灯
-            light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_RESET);
-            // 在里面
-            if (!MOT[fsm->motor_index].Rst_Read())
-            {
-                // 缸-出
-                MOT[fsm->motor_index].Ctrl_Set(fsm->Out_End,fsm->speed,3);
-                fsm->state = IOV_STATE_RUN;
-                // 从里面出来，不检测架子
-                fsm->vat_rack_flag = false;
-            }
-            else    // 在外面
-            {
-                // 缸-入，确保进缸到位
-                MOT[fsm->motor_index].Ctrl_Set(-0x7FFFFFFF,fsm->rst_speed,3);
-                fsm->state = IOV_STATE_RUN;
-                // 从外面进去，启动进缸架子检测
-                fsm->vat_rack_flag = true;
-            }
-        }
-        break;
+    // 空闲
+    case (IOV_STATE_IDLE):
+    {
+    }
+    break;
 
-        // 执行中
-        case(IOV_STATE_RUN):
+    // 启动
+    case (IOV_STATE_START):
+    {
+        // 获取速度和位置
+        if (fsm == &invat_fsm)
         {
-            if (!MOT[fsm->motor_index].Get_States())
-            {
-                fsm->state = IOV_STATE_STOP;
-            }
+            fsm->Out_End = MyData.JGEND;
+            fsm->rst_speed = MyData.JGRST;
+            fsm->speed = MyData.JGSPD;
         }
-        break;
-
-        // 停止
-        case(IOV_STATE_STOP):
+        else if (fsm == &outvat_fsm)
         {
-            light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_SET);
-            // 进缸，检测架子状态
-            if(fsm == &invat_fsm)
-            {
-                // 有架子
-                if (fsm->has_rack_flag == true)
-                {
-                    // 清空架子标志
-                    fsm->has_rack_flag = false;
-                    TestRanse();
-                }
-            }
-            else if(fsm == &outvat_fsm)
-            {
-                // 还没取走架子
-                if (!JIAZI1_IN)
-                {
-                    MyDacai.SetScreen(21);  // 切换到取架提示
-                    // 出缸在内
-                    if(!CHUGANG_IN)
-                    {
-                        // 弹出出缸
-                        SetOutVat_State(IOV_STATE_START);
-                    }
-                    break;
-                }
-                else
-                {
-                    if(!CHUGANG_IN)
-                    {
-                        MyDacai.SetScreen(2);  // 切换到监控界面
-                    }
-                    MyZhan[17].Zhan = 0;                    //占用清空
-                    MyZhan[17].InUse = 0;
-                    MyDacai.AnimationPlayFrame(2, 1 + 17, 0);   //背景清空
-                    MyDacai.SetTextValue(2, 57 + 17, (uint8_t*)"  ");   //文字清空	
-                }
-
-                // 还没取走架子
-                if (!JIAZI2_IN)
-                {
-                    MyDacai.SetScreen(21);  // 切换到取架提示
-                    // 出缸在内
-                    if(!CHUGANG_IN)
-                    {
-                        // 弹出出缸
-                        SetOutVat_State(IOV_STATE_START);
-                    }
-                    break;
-                }
-                else
-                {
-                    if(!CHUGANG_IN)
-                    {
-                        MyDacai.SetScreen(2);  // 切换到监控界面
-                    }
-                    MyZhan[18].Zhan = 0;                    //占用清空
-                    MyZhan[18].InUse = 0;
-                    MyDacai.AnimationPlayFrame(2, 1 + 18, 0);   //背景清空
-                    MyDacai.SetTextValue(2, 57 + 18, (uint8_t*)"  ");   //文字清空	
-                }
-            }
-            
-            // 关闭进缸架子检测
+            fsm->Out_End = MyData.CGEND;
+            fsm->rst_speed = MyData.CGRST;
+            fsm->speed = MyData.CGSPD;
+        }
+        // 点亮进缸灯
+        light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_RESET);
+        // 在里面
+        if (!MOT[fsm->motor_index].Rst_Read())
+        {
+            // 缸-出
+            MOT[fsm->motor_index].Ctrl_Set(fsm->Out_End, fsm->speed, 3);
+            fsm->state = IOV_STATE_RUN;
+            // 从里面出来，不检测架子
             fsm->vat_rack_flag = false;
-            // 空闲等待
-            fsm->state = IOV_STATE_IDLE;
         }
-        break;
+        else // 在外面
+        {
+            // 缸-入，确保进缸到位
+            MOT[fsm->motor_index].Ctrl_Set(-0x7FFFFFFF, fsm->rst_speed, 3);
+            fsm->state = IOV_STATE_RUN;
+            // 从外面进去，启动进缸架子检测
+            fsm->vat_rack_flag = true;
+        }
+    }
+    break;
+
+    // 执行中
+    case (IOV_STATE_RUN):
+    {
+        if (!MOT[fsm->motor_index].Get_States())
+        {
+            fsm->state = IOV_STATE_STOP;
+        }
+    }
+    break;
+
+    // 停止
+    case (IOV_STATE_STOP):
+    {
+        light(fsm->GPIOx, fsm->GPIO_Pin, GPIO_PIN_SET);
+        // 进缸，检测架子状态
+        if (fsm == &invat_fsm)
+        {
+            // 有架子
+            if (fsm->has_rack_flag == true)
+            {
+                // 清空架子标志
+                fsm->has_rack_flag = false;
+                TestRanse();
+            }
+        }
+        else if (fsm == &outvat_fsm)
+        {
+            // 还没取走架子
+            if (!JIAZI1_IN)
+            {
+                MyDacai.SetScreen(21); // 切换到取架提示
+                // 出缸在内
+                if (!CHUGANG_IN)
+                {
+                    // 弹出出缸
+                    SetOutVat_State(IOV_STATE_START);
+                }
+                break;
+            }
+            else
+            {
+                if (!CHUGANG_IN)
+                {
+                    MyDacai.SetScreen(2); // 切换到监控界面
+                }
+                MyZhan[17].Zhan = 0; // 占用清空
+                MyZhan[17].InUse = 0;
+                MyDacai.AnimationPlayFrame(2, 1 + 17, 0);          // 背景清空
+                MyDacai.SetTextValue(2, 57 + 17, (uint8_t *)"  "); // 文字清空
+            }
+
+            // 还没取走架子
+            if (!JIAZI2_IN)
+            {
+                MyDacai.SetScreen(21); // 切换到取架提示
+                // 出缸在内
+                if (!CHUGANG_IN)
+                {
+                    // 弹出出缸
+                    SetOutVat_State(IOV_STATE_START);
+                }
+                break;
+            }
+            else
+            {
+                if (!CHUGANG_IN)
+                {
+                    MyDacai.SetScreen(2); // 切换到监控界面
+                }
+                MyZhan[18].Zhan = 0; // 占用清空
+                MyZhan[18].InUse = 0;
+                MyDacai.AnimationPlayFrame(2, 1 + 18, 0);          // 背景清空
+                MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
+            }
+        }
+
+        // 关闭进缸架子检测
+        fsm->vat_rack_flag = false;
+        // 空闲等待
+        fsm->state = IOV_STATE_IDLE;
+    }
+    break;
     }
 }
-
-

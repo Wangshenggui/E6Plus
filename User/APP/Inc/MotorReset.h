@@ -5,7 +5,8 @@
 #include "MotorReset_fsm.h"
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 #include "features.h"
 
@@ -13,8 +14,6 @@ extern "C" {
 	void MotorRest_Init(void);
 	/* 运行电机复位状态机 */
 	void Motor_Rest_FSM_Run(uint32_t tick);
-
-
 
 #ifdef __cplusplus
 }

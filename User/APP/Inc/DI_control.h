@@ -5,12 +5,13 @@
 #include "DigitalInput.h"
 
 #ifdef __cplusplus
-extern "C"{
+extern "C"
+{
 #endif
 
-void app_di_fsm_init();
-void app_di_fsm_run(uint32_t tick);
-	
+    void app_di_fsm_init();
+    void app_di_fsm_run(uint32_t tick);
+
 #ifdef __cplusplus
 }
 #endif
