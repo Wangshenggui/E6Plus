@@ -12,7 +12,7 @@ extern "C"
 // 定义柱塞泵容积(uL)
 #define PLUNGER_PUMP_VOLUME 5000uL
 // 满行程电机步数(11.5圈)
-#define PLUNGER_PUMP_MAX_STEPS 11.5 * 20000
+#define PLUNGER_PUMP_MAX_STEPS 11.0 * 25000
 
     /* 柱塞泵状态枚举 */
     typedef enum
@@ -40,6 +40,8 @@ extern "C"
         Liquid_Type liquidType;  // 泵内液体
         PPumpSource source;      // 液体源
         PPumpDestination dest;   // 去向
+        uint8_t spraySpeed;         // 排出速度
+        uint8_t fillSpeed;         // 填充速度
     } PlungerPump_Structure;
     extern PlungerPump_Structure plungerPump_struct;
 

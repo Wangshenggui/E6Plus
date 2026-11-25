@@ -7,6 +7,7 @@
 #include "dacai.h"
 #include "RanseMsg.h"
 #include "FengpianMsg.h"
+#include "PlungerPump.h"
 
 #include "BootScreen.h"
 #include "ProgramScreen.h"
@@ -19,6 +20,7 @@
 #include "StepDetailScreen.h"
 #include "StepSettingScreen.h"
 #include "ReagentScreen.h"
+#include "PlungerPumpScreen.h"
 static BootScreen bootScreen;
 static ProgramScreen programScreen;
 static MonitorScreen monitorScreen;
@@ -30,6 +32,7 @@ static Root2Screen root2Screen;
 static StepDetailScreen stepDetailScreen;
 static StepSettingScreen stepSettingScreen;
 static ReagentScreen reagentScreen;
+static PlungerPumpScreen plungerPumpScreen;
 
 extern FengWork MyFengWok; // 封片机操作
 /*************************************************************
@@ -3270,6 +3273,11 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     break;
                 }
+                case 33: // 柱塞泵设置界面
+                {
+                    plungerPumpScreen.ButtonEvent_Handler(msg, control_id);
+                }
+                break;
                 default:
                     break;
                 }
@@ -3541,6 +3549,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                             MyData.PFGPRES = RunTemp;                     // 喷胶起始位
                         }
                         My_Dac.Set1(MyData.PFGPRES * 40); // 设定比例阀的电压
+                        plungerPump_struct.spraySpeed = MyData.PFGPRES; // 设置喷胶速度
                     }
                     else if (control_id == 9) // 系统压力 Kpa
                     {
@@ -4369,6 +4378,24 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         RunTemp = My_I2C.ReadTwoByte(Add_CGEND);      // 读
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         MyData.CGEND = RunTemp;                       //
+                    }
+                    break;
+                }
+                case 33: // 柱塞泵配置界面
+                {
+                    if (control_id == 5) // 出胶速度
+                    {
+                        My_I2C.WriteOneByte(Add_SPRAYSPEED, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(Add_SPRAYSPEED);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        plungerPump_struct.spraySpeed = RunTemp;                       //
+                    }
+                    else if (control_id == 13) // 抽胶速度
+                    {
+                        My_I2C.WriteOneByte(Add_FILLSPEED, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(Add_FILLSPEED);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        plungerPump_struct.fillSpeed = RunTemp;                       //
                     }
                     break;
                 }

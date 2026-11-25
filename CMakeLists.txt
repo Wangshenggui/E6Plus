@@ -66,6 +66,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/StepDetailScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/StepSettingScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/ReagentScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/GUI/Src/PlungerPumpScreen.cpp
     
     
     # BSP层

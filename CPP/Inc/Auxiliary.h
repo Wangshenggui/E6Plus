@@ -280,7 +280,7 @@ typedef struct
 
 	u8 PFGSTAT; // 喷胶起始位置
 	u8 FPGLTH;	// 喷胶长度
-	u8 PFGPRES; // 喷胶压力
+	u8 PFGPRES; // 喷胶压力，现在修改成柱塞泵，就是喷胶速度
 
 	u8 SYSPRES; // 系统气压
 	u8 PLAPRES; // 矫正系数
@@ -830,5 +830,10 @@ typedef struct
 #define Add_CGSPD 0x278 // 出缸工作速度
 // 2字节
 #define Add_CGEND 0x27A // 出缸-出位置
+
+// 1字节
+#define Add_SPRAYSPEED 0x27C // 出胶速度
+// 1字节
+#define Add_FILLSPEED 0x27D // 抽胶速度
 
 #endif

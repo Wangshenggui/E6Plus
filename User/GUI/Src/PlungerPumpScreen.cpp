@@ -1,0 +1,23 @@
+/* 柱塞泵设置弹窗 */
+#include "PlungerPumpScreen.h"
+#include "PlungerPump.h"
+
+void PlungerPumpScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
+{
+    if (control_id == 1) // 排出
+    {
+        PlungerPump_Dispense(&plungerPump_struct, 5000);
+    }
+    else if (control_id == 2) // 停止
+    {
+        PlungerPump_Stop(&plungerPump_struct);
+    }
+    else if (control_id == 3) // 抽胶
+    {
+        PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
+    }
+    else if (control_id == 4) // 抽二甲苯
+    {
+        PlungerPump_Fill(&plungerPump_struct, PPumpSourceXYLENE, 5000);
+    }
+}

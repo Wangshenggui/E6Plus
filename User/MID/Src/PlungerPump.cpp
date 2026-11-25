@@ -12,6 +12,9 @@ PlungerPump_Structure plungerPump_struct =
         .liquidType = LIQUID_TYPE_UNKNOWN,
         .source = PPumpSourceXYLENE,
         .dest = PPumpDestOutlet,
+        .spraySpeed = 0,
+        .fillSpeed = 0,
+
 };
 
 /*
@@ -48,7 +51,8 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(steps, 25, 8);
+    MOT[MOTOZSB].Speed(1, 300);
+    MOT[MOTOZSB].Ctrl_Set(steps, ppump->fillSpeed, 8);
 }
 
 /*
@@ -73,7 +77,8 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机排胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, 25, 8);
+    MOT[MOTOZSB].Speed(1, 50);
+    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 3);
 }
 
 /**
@@ -99,7 +104,7 @@ void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, 25, 8);
+    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->fillSpeed, 8);
 }
 
 /**
@@ -124,7 +129,7 @@ void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume)
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机回吸动作
-    MOT[MOTOZSB].Ctrl_Set(steps, 25, 8);
+    MOT[MOTOZSB].Ctrl_Set(steps, ppump->fillSpeed, 8);
 }
 
 /**

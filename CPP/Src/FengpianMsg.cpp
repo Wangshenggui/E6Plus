@@ -1260,6 +1260,7 @@ void FengWork::MotoChackTui(void)
     {
         TPNUM = 0;                                           // 清空	重新计数
         My_Dac.Set1((MyData.PFGPRES + PJBC[TPNUM]) * 40);    // 设定比例阀的电压(当前压力加上喷胶补偿)
+        plungerPump_struct.spraySpeed = MyData.PFGPRES; // 设置喷胶速度
         MOT[MOTOSJ].Ctrl_Set(MyData.SJWRK, MyData.SJSPD, 3); // 升降到工作位
         MyWork.FLG_WRK_TPS++;                                // 下一步
         break;

@@ -315,7 +315,7 @@ public:
 	u8 AskMTAngleSuFlag; // 脉塔角度查询成功标志
 	u16 MTStateFlag;	 // 脉塔状态标志
 
-	uint16_t old_positon; // 运动前位置
+	uint32_t old_positon; // 运动前位置
 	uint16_t old_code;	  // 运动前编码数
 	uint8_t ChackRstFlag; // 检测复位模式
 	uint8_t ChackEndFlag; // 检测终点模式
@@ -333,7 +333,7 @@ public:
 	void Ctrl_Set(int32_t step, uint16_t speed, uint8_t decel); // 设置电机步数 速度 减速比 并开始运动
 	void mSpeed_Ctrl(void);										// 速度算法
 	uint8_t Get_States(void);									// 获取电机运行状态 判断是否停止
-	uint16_t Get_Position(void);								// 获取电机位置
+	uint32_t Get_Position(void);								// 获取电机位置
 	void Set_Position(uint32_t pos);							// 设置电机位置
 	int32_t Get_LeftSteps(void);								// 获取电机剩余步数
 	void Moto_Pause(uint16_t setstep);							// 电机暂停

@@ -235,7 +235,7 @@ int main(void)
     HAL_Init();                         /* 初始化HAL库 */
     sys_stm32_clock_init(160, 5, 2, 4); /* 设置时钟, 400Mhz */
     delay_init(400);                    /* 延时初始化 */
-                                        //  USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
+                                         USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
     Dacai_uart2.Begin(2, 115200);       // 串口2已改为备用，原屏幕功能移至串口1
     My485_uart3.Begin(3, 115200);       // 485 串口3通讯   网络模块
     My232_uart4.Begin(4, 9600);         // 232 串口4通讯
@@ -252,7 +252,7 @@ int main(void)
     My_Flash.Begin();            // FLASH 初始化
     My_LED.Begin(0);             // LED
     My_BEEP.Begin(10);           // BEEP
-    MyDacai.begin(&Dacai_uart2); // 大彩屏，使用串口1（USART1）
+    MyDacai.begin(&USBTTL_uart1); // 大彩屏，使用串口1（USART1）
     if (My_I2C.Check())
     {
         My_LED.Blink(20, 50);
@@ -366,6 +366,19 @@ int main(void)
             Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
             Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
         }
+
+        static uint32_t tick_1s = 0;
+        if (HAL_GetTick() - tick_1s >= 1000)
+        {
+            tick_1s = HAL_GetTick();
+
+            static char buf[100];
+            sprintf(buf, "步数：%d, 余量：%d ml", 
+                MOT[MOTOZSB].Get_Position(), 
+                (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 20000)));
+            MyDacai.SetProgressValue(2, 95, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 20000)));
+        }
+
 
         // 运行数字输入状态机，检测按键和光电门
         app_di_fsm_run(tick);
@@ -787,33 +800,33 @@ extern "C"
     // 串口1中断服务函数    大彩屏串口232通讯
     void USART1_IRQHandler(void)
     {
-        //         uint32_t temp;
-        // if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_IDLE) != RESET)
-        // {
-        //     __HAL_UART_CLEAR_IDLEFLAG(&g_uart1_handle);            //清除标志位
-        //     len2 = 200 - (&g_uart1_handle)->RxXferCount;               //获取接收的数据大小
-        //     if (len2 > 0)
-        //     {
-        //         for (uint8_t i = 0;i < len2;i++)
-        //         {
-        //             MyDacai.queue_push(g_rx1_buffer[i]);
-        //         }
-        //     }
-        //     memset(g_rx1_buffer, 0, 200);
-        //     len2 = 0;
-        //     temp = (&g_uart1_handle)->Instance->ISR;  //清除状态寄存器SR,读取SR寄存器可以实现清除SR寄存器的功能
-        //     temp = (&g_uart1_handle)->Instance->RDR; //读取数据寄存器中的数据
-        //     HAL_UART_AbortReceive(&g_uart1_handle);                          /* 传输完成以后关闭串口DMA */
-        //     HAL_UART_Receive_IT(&g_uart1_handle, (uint8_t*)g_rx1_buffer, 80);
-        // }
-        // else if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_ORE) != RESET)
-        // {
-        //     __HAL_UART_CLEAR_IT(&g_uart1_handle, UART_FLAG_ORE);
-        // }
-        // else
-        // {
-        //     HAL_UART_IRQHandler(&g_uart1_handle);
-        // }
+                uint32_t temp;
+        if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_IDLE) != RESET)
+        {
+            __HAL_UART_CLEAR_IDLEFLAG(&g_uart1_handle);            //清除标志位
+            len2 = 200 - (&g_uart1_handle)->RxXferCount;               //获取接收的数据大小
+            if (len2 > 0)
+            {
+                for (uint8_t i = 0;i < len2;i++)
+                {
+                    MyDacai.queue_push(g_rx1_buffer[i]);
+                }
+            }
+            memset(g_rx1_buffer, 0, 200);
+            len2 = 0;
+            temp = (&g_uart1_handle)->Instance->ISR;  //清除状态寄存器SR,读取SR寄存器可以实现清除SR寄存器的功能
+            temp = (&g_uart1_handle)->Instance->RDR; //读取数据寄存器中的数据
+            HAL_UART_AbortReceive(&g_uart1_handle);                          /* 传输完成以后关闭串口DMA */
+            HAL_UART_Receive_IT(&g_uart1_handle, (uint8_t*)g_rx1_buffer, 80);
+        }
+        else if (__HAL_UART_GET_FLAG(&g_uart1_handle, UART_FLAG_ORE) != RESET)
+        {
+            __HAL_UART_CLEAR_IT(&g_uart1_handle, UART_FLAG_ORE);
+        }
+        else
+        {
+            HAL_UART_IRQHandler(&g_uart1_handle);
+        }
     }
     // 串口2中断服务函数   USB转TTL通讯CH340（原屏幕串口）
     void USART2_IRQHandler(void)

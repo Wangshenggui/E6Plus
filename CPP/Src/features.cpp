@@ -633,7 +633,7 @@ void MOTO::Set_States(uint8_t state)
 	run_state = state;
 }
 
-uint16_t MOTO::Get_Position(void) // 获取当前步数
+uint32_t MOTO::Get_Position(void) // 获取当前步数
 {
 	return now_position;
 }
