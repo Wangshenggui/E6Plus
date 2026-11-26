@@ -634,151 +634,34 @@ int main(void)
                     Penjiao_timeAdd = MyData.TPTimeUP;
                 }
             }
-            // 试剂加热控制
-            // 加热条件浮子要有信号  加热输入有信号  是否需要加热
-            if (MyData.Kaogang_Heat) // 如果染色流程需要烤缸，则标志位置1
+            // 如果试剂加热打开
+            if (MyData.Reag1_Heat)
             {
-                if (!JINGANG_IN)
+                static bool flag = false;
+                delay_ms(100);
+                // 判断水位
+                if(!SJ_FUZI_IN)
                 {
-                    //  Kaogang(1);
+                    // if(flag == false)
+                    {
+                        flag = true;
+                        My485_uart6.SetTemp(1, 23 * 10);
+                    }
+                    // 关闭试剂进水阀
+                    SHIJI_JINSHUI(1);
                 }
-                else
+                else    // 水位不够
                 {
-                    //  Kaogang(0);
+                    // if(flag == true)
+                    {
+                        flag = false;
+                        My485_uart6.SetTemp(1, 0);
+                    }
+                    // 打开试剂进水阀
+                    SHIJI_JINSHUI(0);
                 }
             }
-            else // 烤缸关的时候延时10s关风扇
-            {
-                FengCount10S > 0 ? FengCount10S-- : 0;
-                if (FengCount10S == 0)
-                {
-                    //  KGFengsan(1);//关风扇
-                    //  KGFengsan1(1);
-                }
-            }
-            // 试剂加热控制
-            // 加热条件浮子要有信号  加热输入有信号  是否需要加热
-            if ((!SJ_FUZI_IN) && (MyData.Reag1_Heat))
-            {
-                if (Heat1_Warn_flag == 1)
-                {
-                    MyDacai.SetTextValue(18, 2, (uint8_t *)"染色信息");
-                    WarningFlag = WarningFlag & 0x02; // 将错误消除
-                    Beng1CloseDelay = 5;
-                    Heat1_Warn_flag = 2;
-                    if (Modify_flag == 0) // 没有任务
-                    {
-                        My485_uart6.Light(0x03); // 蓝灯
-                    }
-                    else
-                    {
-                        My485_uart6.Light(0x02); // 绿灯
-                    }
-                }
-                else
-                {
-                    if (Beng1CloseDelay == 0)
-                    {
-                        BengRightM20(1); // 右侧补液关闭刹车刹车---M20(1)M21(1)
-                        BengRightM21(1); // 关闭注水泵
-                    }
-                }
-                if (!SJ_FUZI_IN)
-                {
-                    //  ReagHeat1(1);
-                }
-                else
-                {
-                    //  ReagHeat1(0);
-                }
-            }
-            else if (MyData.Reag1_Heat) // 如果加热打开了 又没水了得提示一下
-            {
-                if (SJ_FUZI_IN) // 缺水了要提示一下  先关了加热
-                {
-                    Heat1_Warn_flag = 1;
-                    Beng1CountS++;
-                    BengRightM20(1); // 右侧泵正转补水 正转---M20(1)M21(0)
-                    BengRightM21(0); // 打开注水泵
-                    //  ReagHeat1(0);
-                    if (Beng1CountS > 90) // 加水大于5分钟
-                    {
-                        Beng1CountS = 0;
-                        SoundC = MyFlag.WARNTIME;
-                        WarningFlag = WarningFlag | 0x01;
-                        MyDacai.SetTextValue(18, 2, (uint8_t *)"加热水位低,泵故障！");
-                        MyDacai.SetScreen(18); // 提示界面
-                        MyData.Reag1_Heat = 0;
-                        //  ReagHeat1(0);
-                        BengRightM20(1); // 关闭进注水泵刹车 刹车---M20(1)M21(1)
-                        BengRightM21(1);
-                        My_I2C.WriteOneByte(Add_Reag1_Heat, 0); // 写
-                        MyDacai.AnimationPlayFrame(18, 5, 0);
-                        MyDacai.AnimationPlayFrame(18, 6, 1);
-                    }
-                }
-            }
-            // 加热条件浮子要有信号  加热输入有信号  是否需要加热
-            if ((!JIAGANG_IN) && (MyData.Reag2_Heat))
-            {
-                if (Heat2_Warn_flag == 1)
-                {
-                    MyDacai.SetTextValue(18, 2, (uint8_t *)"染色信息");
-                    WarningFlag = WarningFlag & 0x02; // 将错误消除
-                    Beng2CloseDelay = 5;
-                    Heat2_Warn_flag = 2;  // 左侧补液关闭刹车刹车---M10(1)M11(1)
-                    if (Modify_flag == 0) // 没有任务
-                    {
-                        My485_uart6.Light(0x03); // 蓝灯
-                    }
-                    else
-                    {
-                        My485_uart6.Light(0x02); // 绿灯
-                    }
-                }
-                else
-                {
-                    if (Beng2CloseDelay == 0)
-                    {
-                        BengLeftM10(1);
-                        BengLeftM11(1); // 关闭注水泵
-                    }
-                }
-                //  if (!Rg2_HeatIN)
-                //  {
-                //      ReagHeat2(1);
-                //  }
-                //  else
-                //  {
-                //      ReagHeat2(0);
-                //  }
-            }
-            else if (MyData.Reag2_Heat) // 如果说加热打开了 但是试剂2没水了
-            {
-                if (JIAGANG_IN) // 没水了
-                {
-                    Beng2CountS++;
-                    Heat2_Warn_flag = 1;
-                    BengLeftM10(1); // 左侧泵正转补水 正转---M10(1)M11(0)
-                    BengLeftM11(0); // 打开注水泵
-                    //  ReagHeat2(0);
-                    if (Beng2CountS > 90) // 泵开3分钟
-                    {
-                        Beng2CountS = 0;
-                        SoundC = MyFlag.WARNTIME;
-                        WarningFlag = WarningFlag | 0x01;
-                        MyDacai.SetTextValue(18, 2, (uint8_t *)"加热水位低,泵故障！");
-                        MyDacai.SetScreen(18); // 提示界面
-                        MyData.Reag2_Heat = 0;
-                        //  ReagHeat2(0);
-                        BengLeftM10(1); // 关闭注水泵刹车 刹车---M10(1)M11(1)
-                        BengLeftM11(1);
-                        My_I2C.WriteOneByte(Add_Reag2_Heat, 0); // 写
-                        MyDacai.AnimationPlayFrame(18, 7, 0);
-                        MyDacai.AnimationPlayFrame(18, 64, 1);
-                    }
-                }
-            }
+            
             // 5S查询温度
             Count5S++;
             if (Count5S == 5)
@@ -1027,6 +910,13 @@ extern "C"
         {
         case GPIO_PIN_5:
         {
+            // 保存柱塞泵余量
+            uint32_t temp = MOT[MOTOZSB].Get_Position();
+            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 0, (uint8_t)(temp >> 0));
+            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 1, (uint8_t)(temp >> 8));
+            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 2, (uint8_t)(temp >> 16));
+            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 3, (uint8_t)(temp >> 24));
+
             // 判断是否是非正常断电
             if (Power_Pro_Num) // 有运行的程序
             {
@@ -1386,10 +1276,6 @@ void Cmd485Process(void)
                 {
                     MyDacai.SetTextValue(18, 35, (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10);
                 }
-                if (Reg_ContrlNum == 2) // 试剂2设置的温度
-                {
-                    MyDacai.SetTextValue(18, 36, (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10);
-                }
                 if (Reg_ContrlNum == 3) // 烤缸温度误差SC
                 {
                     int16_t temp = My485Cmd.Data[0] << 8 | My485Cmd.Data[1];
@@ -1400,38 +1286,11 @@ void Cmd485Process(void)
                     int16_t temp = My485Cmd.Data[0] << 8 | My485Cmd.Data[1];
                     MyDacai.SetTextValue(13, 27, temp / 10);
                 }
-                if (Reg_ContrlNum == 5) // 试剂2温度误差SC
-                {
-                    int16_t temp = My485Cmd.Data[0] << 8 | My485Cmd.Data[1];
-                    MyDacai.SetTextValue(13, 28, temp / 10);
-                }
-                break;
-            }
-            case 0x06:
-            {
                 break;
             }
             default:
                 break;
             }
-            break;
-        }
-        case 0x02: // 前端废气模块1   0x94
-        {
-            //			 if(fq1!=My485Cmd.Data[0])
-            //				{
-            //          fq1=My485Cmd.Data[0];
-            //					My_Uart3.FPBackRegData(0x94,My485Cmd.Data[0]);
-            //				}
-            break;
-        }
-        case 0x03: // 后端废气模块2  0x95
-        {
-            //			 if(fq2!=My485Cmd.Data[0])
-            //				{
-            //          fq2=My485Cmd.Data[0];
-            //					My_Uart3.FPBackRegData(0x95,My485Cmd.Data[0]);
-            //				}
             break;
         }
         default:
@@ -1842,6 +1701,26 @@ void OpenShowData(void)
                                                   //    MyDacai.SetTextValue(11, 7, MyData.H_CZHA_DIS);//
                                                   //    MyData.CZEND = My_I2C.ReadTwoByte(Add_CZEND);//叉子水平位置
                                                   //    MyDacai.SetTextValue(11, 11, MyData.CZEND);//
+    // 柱塞泵
+    plungerPump_struct.spraySpeed = My_I2C.ReadOneByte(Add_SPRAYSPEED); // 柱塞泵喷胶速度
+    plungerPump_struct.fillSpeed = My_I2C.ReadOneByte(Add_FILLSPEED);     // 柱塞泵吸胶速度
+    MyDacai.SetTextValue(33, 5, plungerPump_struct.spraySpeed);
+    MyDacai.SetTextValue(33, 13, plungerPump_struct.fillSpeed);
+
+    uint8_t temp_buf[4];
+
+    temp_buf[0] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 0);
+    temp_buf[1] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 1);
+    temp_buf[2] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 2);
+    temp_buf[3] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 3);
+
+    // 小端拼装（与写入顺序一致）
+    uint32_t temp = ((uint32_t)temp_buf[0] << 0)
+                | ((uint32_t)temp_buf[1] << 8)
+                | ((uint32_t)temp_buf[2] << 16)
+                | ((uint32_t)temp_buf[3] << 24);
+    MOT[MOTOZSB].Set_Position(temp);
+
     // 小车电机
     MyData.CARRST = My_I2C.ReadOneByte(Add_CARRST); // 小车电机复位速度
     MyDacai.SetTextValue(11, 18, MyData.CARRST);    //

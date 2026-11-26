@@ -9609,14 +9609,14 @@ void RanseMsg::RanseIN_Test(void)
         delay_ms(200);
         // 试剂1水阀浮子
         delay_ms(100);   // 延时10ms判断状态
-        if (!SJ_FUZI_IN) // 试剂1浮球
-        {
-            MyDacai.AnimationPlayFrame(12, 29, 1);
-        }
-        else
-        {
-            MyDacai.AnimationPlayFrame(12, 29, 0);
-        }
+        // if (!SJ_FUZI_IN) // 试剂1浮球
+        // {
+        //     MyDacai.AnimationPlayFrame(12, 29, 1);
+        // }
+        // else
+        // {
+        //     MyDacai.AnimationPlayFrame(12, 29, 0);
+        // }
         // 试剂2水阀浮子
         delay_ms(100);   // 延时10ms判断状态
         if (!JIAGANG_IN) // 试剂2浮球

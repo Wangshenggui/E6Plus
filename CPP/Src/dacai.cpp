@@ -2804,10 +2804,20 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         MyFlag.PRONUM = MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1]; // 第几扇区的程序
                         MyRanseMsg.Creat_Ranse(MyFlag.PRONUM);
                     }
-                    else if (control_id == 34) // 试剂加热关
+                    else if (control_id == 34) // 试剂加热开
                     {
                         Reg_ContrlNum = 0;
-                        My485_uart6.FindSetData(0, 1);
+                        MyData.Reag1_Heat = 1;
+                        My_I2C.WriteOneByte(Add_Reag1_Heat, 1); // 写
+                    }
+                    else if (control_id == 7) // 试剂加热关
+                    {
+                        // 关闭试剂进水阀
+                        SHIJI_JINSHUI(1);
+                        MyData.Reag1_Heat = 0;
+                        My_I2C.WriteOneByte(Add_Reag1_Heat, 0); // 写
+                        // 将烤试剂温度设置0
+                        My485_uart6.SetTemp(1, 0);
                     }
                     else if (control_id == 37) // 试剂1温度
                     {
@@ -2861,19 +2871,6 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                             }
                         }
                     }
-                    else if (control_id == 41) // 烤缸加热开
-                    {
-                        // KGFengsan(0);     //开风扇
-                        // KGFengsan1(0);     //开风扇
-                        MyData.Kaogang_Heat = 1;
-                        My_I2C.WriteOneByte(Add_Kaogang_Heat, 1); // 写
-                    }
-                    else if (control_id == 40) // 烤缸加热关
-                    {
-                        MyData.Kaogang_Heat = 0;
-                        FengCount10S = 10;                        // 烤缸关了之后10s计时
-                        My_I2C.WriteOneByte(Add_Kaogang_Heat, 0); // 写
-                    }
                     else if (control_id == 65) // 烤缸加热开
                     {
                         MyData.Kaogang_Heat = 1;
@@ -2888,42 +2885,9 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         // 将烤缸温度设置0
                         My485_uart6.SetTemp(0, 0);
                     }
-                    else if (control_id == 66) // 试剂2加热开
-                    {
-                        MyData.Reag2_Heat = 1;
-                        My_I2C.WriteOneByte(Add_Reag2_Heat, 1); // 写
-                    }
-                    else if (control_id == 68) // 试剂2加热关
-                    {
-                        Beng2CountS = 0;
-                        MyData.Reag2_Heat = 0;
-                        // 显示灰色
-                        //  ReagHeat2(0);
-                        BengLeftM10(1); // 关闭注水泵刹车 刹车---M10(1)M11(1)
-                        BengLeftM11(1);
-                        My_I2C.WriteOneByte(Add_Reag2_Heat, 0); // 写
-                    }
                     else if (control_id == 69) // 单独封片
                     {
                         MyRanseMsg.Creat_Ranse(21);
-                        // if ((!CarRanZhan) && (!Feng_Paused))            //只有没架子才行  切染色机没有分配
-                        // {
-                        //     // MyFengWok.HandFengFlag = 1;
-                        //     // MyRanseMsg.CZtest = 1;
-                        //     // FengOnlyFlag = 1;                      //单独封片标志1
-                        //     // MyDacai.AnimationPlayFrame(2, 1, 1);      //显示占用的缸位
-                        //     // MyDacai.SetScreen(2);//返回监控界面
-                        //     // CarRanZhan = 1;
-
-                        //     // // 创建单独封片的染色任务
-                        //     // CarZhan = 1;                    // 小车被占用
-                        //     // MyFlag.PRONUM = 21;             // 设置程序编号为21（用于显示名称）
-                        //     // MyProgRun[0].progNum = 21;      // 使用第21个程序编号（实际是MyProg[20]）
-                        //     // MyProgRun[0].ChaoShi = 0;       // 超时清零
-                        //     // MyProgRun[0].paused = 0;        // 不暂停
-                        //     // MyProgRun[0].nowGang = 0xFF;    // 当前缸位初始化
-                        //     // MyRanseMsg.Creat_Ranse(21);     // 传入21，函数内部会访问MyProg[20]
-                        // }
                     }
                     break;
                 }
@@ -4165,7 +4129,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         My_I2C.WriteOneByte(Add_Reag1_Heat, RunTemp); // 写
                         RunTemp = My_I2C.ReadOneByte(Add_Reag1_Heat); // 读
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.Reag1T = RunTemp;                      // 烤缸温度
+                        MyData.Reag1T = RunTemp;                      // 试剂温度
                     }
                     else if (control_id == 35) // 试剂1温度
                     {
