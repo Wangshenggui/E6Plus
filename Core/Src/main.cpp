@@ -29,6 +29,9 @@ extern "C"
 #include "DI_control.h"
 #include "MotorReset.h"
 #include "InOutVat.h"
+#include "TempControl.h"
+
+uint8_t Reag1_Temp = 1;
 
 //////////////////C++对象实例化/////////////////////////////
 Uart USBTTL_uart1;
@@ -634,32 +637,44 @@ int main(void)
                     Penjiao_timeAdd = MyData.TPTimeUP;
                 }
             }
+
+            
             // 如果试剂加热打开
             if (MyData.Reag1_Heat)
             {
-                static bool flag = false;
-                delay_ms(100);
                 // 判断水位
                 if(!SJ_FUZI_IN)
                 {
-                    // if(flag == false)
+                    Reg_ContrlNum = 1;
+                    My485_uart6.FindSetData(1, 1);
+                    delay_ms(100);
+                    if(Reag1_Temp != MyData.Reag1T)
                     {
-                        flag = true;
-                        My485_uart6.SetTemp(1, 23 * 10);
+                        delay_ms(500);
+                        My485_uart6.SetTemp(1, MyData.Reag1T * 10);
                     }
                     // 关闭试剂进水阀
                     SHIJI_JINSHUI(1);
                 }
                 else    // 水位不够
                 {
-                    // if(flag == true)
+                    Reg_ContrlNum = 1;
+                    My485_uart6.FindSetData(1, 1);
+                    delay_ms(100);
+                    if(Reag1_Temp != 0)
                     {
-                        flag = false;
+                        delay_ms(500);
                         My485_uart6.SetTemp(1, 0);
                     }
                     // 打开试剂进水阀
                     SHIJI_JINSHUI(0);
                 }
+            }
+            // 判断水位
+            if(!SJ_FUZI_IN)
+            {
+                // 关闭试剂进水阀
+                SHIJI_JINSHUI(1);
             }
             
             // 5S查询温度
@@ -667,7 +682,7 @@ int main(void)
             if (Count5S == 5)
             {
                 Count5S = 0;
-                My485_uart6.FindTemp(0, 3); // 查询三路温度
+                // My485_uart6.FindTemp(0, 3); // 查询2路温度
             }
             Beng1CloseDelay > 0 ? Beng1CloseDelay-- : 0;
             Beng2CloseDelay > 0 ? Beng2CloseDelay-- : 0;
@@ -1272,16 +1287,17 @@ void Cmd485Process(void)
                 {
                     MyDacai.SetTextValue(18, 3, (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10);
                 }
-                if (Reg_ContrlNum == 1) // 试剂1设置的温度
+                if (Reg_ContrlNum == 1) // 试剂设置的温度
                 {
-                    MyDacai.SetTextValue(18, 35, (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10);
+                    Reag1_Temp = (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10;
+                    MyDacai.SetTextValue(18, 4, (My485Cmd.Data[0] << 8 | My485Cmd.Data[1]) / 10);
                 }
                 if (Reg_ContrlNum == 3) // 烤缸温度误差SC
                 {
                     int16_t temp = My485Cmd.Data[0] << 8 | My485Cmd.Data[1];
                     MyDacai.SetTextValue(13, 12, temp / 10);
                 }
-                if (Reg_ContrlNum == 4) // 试剂1温度误差SC
+                if (Reg_ContrlNum == 4) // 试剂温度误差SC
                 {
                     int16_t temp = My485Cmd.Data[0] << 8 | My485Cmd.Data[1];
                     MyDacai.SetTextValue(13, 27, temp / 10);

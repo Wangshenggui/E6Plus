@@ -34,6 +34,8 @@ static StepSettingScreen stepSettingScreen;
 static ReagentScreen reagentScreen;
 static PlungerPumpScreen plungerPumpScreen;
 
+extern uint8_t Reag1_Temp;
+
 extern FengWork MyFengWok; // 封片机操作
 /*************************************************************
  *
@@ -2808,6 +2810,8 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     {
                         Reg_ContrlNum = 0;
                         MyData.Reag1_Heat = 1;
+                        Reag1_Temp = 1;
+                        MyData.Reag1T = My_I2C.ReadOneByte(Add_Reag1T);
                         My_I2C.WriteOneByte(Add_Reag1_Heat, 1); // 写
                     }
                     else if (control_id == 7) // 试剂加热关
@@ -2815,19 +2819,20 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         // 关闭试剂进水阀
                         SHIJI_JINSHUI(1);
                         MyData.Reag1_Heat = 0;
+                        MyData.Reag1T = 0;
                         My_I2C.WriteOneByte(Add_Reag1_Heat, 0); // 写
                         // 将烤试剂温度设置0
                         My485_uart6.SetTemp(1, 0);
                     }
-                    else if (control_id == 37) // 试剂1温度
+                    else if (control_id == 37) // 烤缸温度
+                    {
+                        Reg_ContrlNum = 0;
+                        My485_uart6.FindSetData(0, 1);
+                    }
+                    else if (control_id == 38) // 试剂温度
                     {
                         Reg_ContrlNum = 1;
                         My485_uart6.FindSetData(1, 1);
-                    }
-                    else if (control_id == 38) // 试剂2温度
-                    {
-                        Reg_ContrlNum = 2;
-                        My485_uart6.FindSetData(2, 1);
                     }
                     else if (control_id == 63) // 右翻页
                     {
@@ -4126,26 +4131,10 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 4) // 试剂温度
                     {
-                        My_I2C.WriteOneByte(Add_Reag1_Heat, RunTemp); // 写
-                        RunTemp = My_I2C.ReadOneByte(Add_Reag1_Heat); // 读
+                        My_I2C.WriteOneByte(Add_Reag1T, RunTemp); // 写
+                        RunTemp = My_I2C.ReadOneByte(Add_Reag1T); // 读
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         MyData.Reag1T = RunTemp;                      // 试剂温度
-                    }
-                    else if (control_id == 35) // 试剂1温度
-                    {
-                        My_I2C.WriteOneByte(Add_Reag1T, RunTemp);     // 写
-                        RunTemp = My_I2C.ReadOneByte(Add_Reag1T);     // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.Reag1T = RunTemp;                      // 试剂1温度
-                        My485_uart6.SetTemp(1, MyData.Reag1T * 10);
-                    }
-                    else if (control_id == 36) // 试剂2温度
-                    {
-                        My_I2C.WriteOneByte(Add_Reag2T, RunTemp);     // 写
-                        RunTemp = My_I2C.ReadOneByte(Add_Reag2T);     // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.Reag2T = RunTemp;                      // 试剂2温度
-                        My485_uart6.SetTemp(2, MyData.Reag2T * 10);
                     }
                     break;
                 }

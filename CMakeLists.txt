@@ -83,6 +83,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # APP层
     ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Src/DI_control.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Src/MotorReset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/User/APP/Src/TempControl.cpp
 )
 
 # Add include paths
