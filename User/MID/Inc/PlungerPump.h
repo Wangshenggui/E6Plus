@@ -15,7 +15,7 @@ extern "C"
 #define PLUNGER_PUMP_MAX_STEPS (11.0 * 25000)
 
 // 自动充胶预警值(uL)
-#define PLUNGER_PUMP_WARN (1000uL)
+#define PLUNGER_PUMP_WARN_VALUE (1000uL)
 
 /*
 0:未知
@@ -23,6 +23,7 @@ extern "C"
 2:树胶
 */
 extern uint8_t LiquidType;
+extern uint8_t CleanCount;
 
     /* 柱塞泵状态枚举 */
     typedef enum
@@ -33,6 +34,7 @@ extern uint8_t LiquidType;
         PLUNGER_PUMP_STATE_RECOVERY,        // 回收胶
         PLUNGER_PUMP_STATE_DISPENSING,      // 排出
         PLUNGER_PUMP_STATE_STOP,            // 停止
+        PLUNGER_PUMP_STATE_CLEAN,           // 清洗
     } PlungerPump_State;
 
     /* 柱塞泵管内液体标志枚举 */
@@ -48,6 +50,7 @@ extern uint8_t LiquidType;
     {
         uint32_t volume;         // 泵内液体体积(uL)
         PlungerPump_State state; // 泵动作状态
+        PlungerPump_State lase_state; // 上一次泵动作状态
         Liquid_Type liquidType;  // 泵内液体
         PPumpSource source;      // 液体源
         PPumpDestination dest;   // 去向
@@ -58,6 +61,9 @@ extern uint8_t LiquidType;
         uint8_t init_state;      // 初始化子状态机
         uint8_t fill_state;      // 填充子状态机
         uint8_t recovery_state;     // 回收子状态机
+        uint8_t clean_state;     // 清洗子状态机
+        uint8_t clean_count;    // 清洗次数
+        uint8_t dispensing_state;    // 排出子状态机
     } PlungerPump_Structure;
     extern PlungerPump_Structure plungerPump_struct;
 

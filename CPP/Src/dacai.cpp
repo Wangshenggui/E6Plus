@@ -2842,6 +2842,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         Reag1_Temp = 1;
                         MyData.Reag1T = My_I2C.ReadOneByte(Add_Reag1T);
                         My_I2C.WriteOneByte(Add_Reag1_Heat, 1); // 写
+                        My485_uart6.SetTemp(1, 1);
                     }
                     else if (control_id == 7) // 试剂加热关
                     {
@@ -4378,6 +4379,13 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         RunTemp = My_I2C.ReadOneByte(Add_FILLSPEED);      // 读
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         plungerPump_struct.fillSpeed = RunTemp;                       //
+                    }
+                    else if (control_id == 20) // 清洗次数
+                    {
+                        My_I2C.WriteOneByte(ADDR_PP_CLEAN_COUNT, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(ADDR_PP_CLEAN_COUNT);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        CleanCount = RunTemp;                       //
                     }
                     break;
                 }

@@ -837,5 +837,7 @@ typedef struct
 #define Add_FILLSPEED 0x27D // 抽胶速度
 // 1字节
 #define ADDR_PP_LIQUID_TYPE 0x27E // 柱塞泵内液体类型
+// 1字节
+#define ADDR_PP_CLEAN_COUNT 0x27F // 清洗次数
 
 #endif

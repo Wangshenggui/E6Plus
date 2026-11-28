@@ -385,6 +385,8 @@ int main(void)
         app_di_fsm_run(tick);
         // 运行进出缸程序状态机
         InOutVat_Fsm(tick);
+        // 试剂加热状态机
+        Reagent_Fsm(&ReagentControl_Struct, tick);
 
         //  if (BP_FAN_EnFlag)    //玻片吹风打开才可以吹风
         //  {
@@ -612,14 +614,14 @@ int main(void)
                 }
             }
             Warn_Sound();
-            if (Modify_flag == 0) // 没有任务
-            {
-                My485_uart6.Light(0x03); // 蓝灯
-            }
-            else
-            {
-                My485_uart6.Light(0x02); // 绿灯
-            }
+            // if (Modify_flag == 0) // 没有任务
+            // {
+            //     My485_uart6.Light(0x03); // 蓝灯
+            // }
+            // else
+            // {
+            //     My485_uart6.Light(0x02); // 绿灯
+            // }
             //		}
             IN_KEY_Control();
             MyFengWok.FengpianIN_Test();
@@ -637,37 +639,37 @@ int main(void)
             }
 
             
-            // 如果试剂加热打开
-            if (MyData.Reag1_Heat)
-            {
-                // 判断水位
-                if(!SJ_FUZI_IN)
-                {
-                    Reg_ContrlNum = 1;
-                    My485_uart6.FindSetData(1, 1);
-                    delay_ms(100);
-                    if(Reag1_Temp != MyData.Reag1T)
-                    {
-                        delay_ms(500);
-                        My485_uart6.SetTemp(1, MyData.Reag1T * 10);
-                    }
-                    // 关闭试剂进水阀
-                    SHIJI_JINSHUI(1);
-                }
-                else    // 水位不够
-                {
-                    Reg_ContrlNum = 1;
-                    My485_uart6.FindSetData(1, 1);
-                    delay_ms(100);
-                    if(Reag1_Temp != 0)
-                    {
-                        delay_ms(500);
-                        My485_uart6.SetTemp(1, 0);
-                    }
-                    // 打开试剂进水阀
-                    SHIJI_JINSHUI(0);
-                }
-            }
+            // // 如果试剂加热打开
+            // if (MyData.Reag1_Heat)
+            // {
+            //     // 判断水位
+            //     if(!SJ_FUZI_IN)
+            //     {
+            //         // Reg_ContrlNum = 1;
+            //         // My485_uart6.FindSetData(1, 1);
+            //         // delay_ms(100);
+            //         // if(Reag1_Temp != MyData.Reag1T)
+            //         // {
+            //         //     delay_ms(500);
+            //             My485_uart6.SetTemp(1, MyData.Reag1T * 10);
+            //         // }
+            //         // 关闭试剂进水阀
+            //         SHIJI_JINSHUI(1);
+            //     }
+            //     else    // 水位不够
+            //     {
+            //         // Reg_ContrlNum = 1;
+            //         // My485_uart6.FindSetData(1, 1);
+            //         // delay_ms(100);
+            //         // if(Reag1_Temp != 0)
+            //         // {
+            //             // delay_ms(500);
+            //             My485_uart6.SetTemp(1, 0);
+            //         // }
+            //         // 打开试剂进水阀
+            //         SHIJI_JINSHUI(0);
+            //     }
+            // }
             // 判断水位
             if(!SJ_FUZI_IN)
             {
@@ -1712,6 +1714,7 @@ void OpenShowData(void)
     plungerPump_struct.spraySpeed = My_I2C.ReadOneByte(Add_SPRAYSPEED); // 柱塞泵喷胶速度
     plungerPump_struct.fillSpeed = My_I2C.ReadOneByte(Add_FILLSPEED);     // 柱塞泵吸胶速度
     LiquidType = My_I2C.ReadOneByte(ADDR_PP_LIQUID_TYPE);
+    CleanCount = My_I2C.ReadOneByte(ADDR_PP_CLEAN_COUNT);
     // if(LiquidType == 1)
     // {
     //     plungerPump_struct.liquidType
@@ -1720,6 +1723,7 @@ void OpenShowData(void)
 
     MyDacai.SetTextValue(33, 5, plungerPump_struct.spraySpeed);
     MyDacai.SetTextValue(33, 13, plungerPump_struct.fillSpeed);
+    MyDacai.SetTextValue(33, 20, CleanCount);
 
     // 小车电机
     MyData.CARRST = My_I2C.ReadOneByte(Add_CARRST); // 小车电机复位速度

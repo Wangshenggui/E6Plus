@@ -9505,6 +9505,7 @@ void RanseMsg::Creat_Ranse(uint8_t Ran_num)
                     JINGANG_DENG(1);         // Start按键灯灭
                     Modify_flag = 1;         // 表示有程序创建
                     Power_Pro_Num = 1;
+                    Ranse_Count_Num++; // 染色执行计数
                     break;
                 }
             }
