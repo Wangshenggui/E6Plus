@@ -1441,6 +1441,35 @@ void DACAI::SetProgressValue(uint16_t screen_id, uint16_t control_id, uint32_t v
     UseUart->Write(tx_buff, longth); // 发送数据
 }
 /*!
+ *  \brief      设置圆形进度值
+** Descriptions    : 设置圆形进度条
+** input parameters:  screen_id:  画面ID
+**                    control_id: 控件ID
+**                    start     : 起始角度
+**                    end       : 终止角度
+** output parameters  : 无
+** Returned value     : 无
+ */
+ void DACAI::Set_AngleProgress(uint16_t screen_id, uint16_t control_id, uint16_t start, uint16_t end)
+ {
+     longth = 0;
+     tx_buff[longth++] = CMD_HEAD;
+     tx_buff[longth++] = 0xB1;
+     tx_buff[longth++] = 0x10;
+     tx_buff[longth++] = (uint8_t)((screen_id >> 8) & 0x00ff);
+     tx_buff[longth++] = (uint8_t)(screen_id & 0x00ff);
+
+     tx_buff[longth++] = (uint8_t)((control_id >> 8) & 0x00ff);
+     tx_buff[longth++] = (uint8_t)(control_id & 0x00ff);
+
+     tx_buff[longth++] = (uint8_t)((start >> 8) & 0x000000FF);
+     tx_buff[longth++] = (uint8_t)(start & 0x000000FF);
+
+     tx_buff[longth++] = (uint8_t)((end >> 8) & 0x000000FF);
+     tx_buff[longth++] = (uint8_t)(end & 0x000000FF);
+     UseUart->Write(tx_buff, longth); // 发送数据
+ }
+/*!
  *  \brief     设置仪表值
  *  \param  screen_id 画面ID
  *  \param  control_id 控件ID

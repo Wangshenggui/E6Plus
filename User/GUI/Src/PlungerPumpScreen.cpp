@@ -10,14 +10,18 @@ void PlungerPumpScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 2) // 停止
     {
-        PlungerPump_Stop(&plungerPump_struct);
+        PlungerPump_SetState(&plungerPump_struct, PLUNGER_PUMP_STATE_STOP);
     }
     else if (control_id == 3) // 抽胶
     {
-        PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
+        PlungerPump_SetState(&plungerPump_struct, PLUNGER_PUMP_STATE_FILLING);
     }
     else if (control_id == 4) // 抽二甲苯
     {
         PlungerPump_Fill(&plungerPump_struct, PPumpSourceXYLENE, 5000);
+    }
+    else if (control_id == 16) // 回收到胶瓶
+    {
+        PlungerPump_SetState(&plungerPump_struct, PLUNGER_PUMP_STATE_RECOVERY);
     }
 }

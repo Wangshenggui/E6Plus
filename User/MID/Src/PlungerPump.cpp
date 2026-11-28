@@ -3,17 +3,30 @@
 #include "Auxiliary.h"
 #include "features.h"
 
+#include "main.h"
+
+/*
+0:未知
+1:二甲苯
+2:树胶
+*/
+uint8_t LiquidType = 0;
+
 extern MOTO MOT[15]; // 15个电机
 
 PlungerPump_Structure plungerPump_struct =
     {
         .volume = 0,
-        .state = PLUNGER_PUMP_STATE_IDLE,
+        .state = PLUNGER_PUMP_STATE_INIT,  // 开机进入初始化状态
         .liquidType = LIQUID_TYPE_UNKNOWN,
         .source = PPumpSourceXYLENE,
         .dest = PPumpDestOutlet,
+        .autofill = 0,                  // 开机初始化不启动自动充胶
         .spraySpeed = 0,
         .fillSpeed = 0,
+        .init_state = 0,
+        .fill_state = 0,
+        .recovery_state = 0,
 
 };
 
@@ -40,10 +53,17 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
     // 计算电机步数
     uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
 
-    // 设置泵状态为充胶中
-    ppump->state = PLUNGER_PUMP_STATE_FILLING;
     // 设置泵内液体类型为未知
     ppump->liquidType = LIQUID_TYPE_UNKNOWN;
+    // 二甲苯
+    if(source == PPumpSourceXYLENE)
+    {
+        My_I2C.WriteOneByte(ADDR_PP_LIQUID_TYPE, 1); // 写
+    }
+    else
+    {
+        My_I2C.WriteOneByte(ADDR_PP_LIQUID_TYPE, 2); // 写
+    }
     // 设置液体源
     ppump->source = source;
     // 设置去向为柱塞泵
@@ -66,8 +86,6 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     // 计算电机步数
     uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
 
-    // 设置泵状态为排胶中
-    ppump->state = PLUNGER_PUMP_STATE_DISPENSING;
     // 设置泵内液体类型为未知
     ppump->liquidType = LIQUID_TYPE_UNKNOWN;
     // 设置液体源为柱塞泵
@@ -93,8 +111,6 @@ void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint
     // 计算电机步数
     uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
 
-    // 设置泵状态为充胶中
-    ppump->state = PLUNGER_PUMP_STATE_FILLING;
     // 设置泵内液体类型为未知
     ppump->liquidType = LIQUID_TYPE_UNKNOWN;
     // 设置液体源
@@ -104,7 +120,7 @@ void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->fillSpeed, 8);
+    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 8);
 }
 
 /**
@@ -118,8 +134,6 @@ void PlungerPump_SuckBack(PlungerPump_Structure *ppump, uint32_t volume)
     // 计算电机步数
     uint32_t steps = (volume * PLUNGER_PUMP_MAX_STEPS) / PLUNGER_PUMP_VOLUME;
 
-    // 设置泵状态为排胶中
-    ppump->state = PLUNGER_PUMP_STATE_DISPENSING;
     // 设置泵内液体类型为未知
     ppump->liquidType = LIQUID_TYPE_UNKNOWN;
     // 设置液体源为柱塞泵
@@ -141,8 +155,9 @@ void PlungerPump_Stop(PlungerPump_Structure *ppump)
 {
     // 停止电机动作
     MOT[MOTOZSB].Set_States(STOP);
-    // 设置泵状态为空闲
-    ppump->state = PLUNGER_PUMP_STATE_IDLE;
+    // 关闭两个电磁阀
+    Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+    Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
 }
 
 /**
@@ -154,6 +169,9 @@ void PlungerPump_Stop(PlungerPump_Structure *ppump)
 void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
 {
     ppump->state = state;
+    ppump->init_state = 0;
+    ppump->fill_state = 0;
+    ppump->recovery_state = 0;
 }
 /*
  * @brief 柱塞泵状态机
@@ -164,33 +182,151 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
 {
     switch (ppump->state)
     {
+    // 初始化状态
+    case PLUNGER_PUMP_STATE_INIT:
+    {
+        switch (ppump->init_state)
+        {
+        case 0:
+        {
+            // 柱塞泵复位
+            // 树胶
+            if(LiquidType == 2)
+            {
+                // 回收
+                PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
+            }
+            // 二甲苯
+            else if(LiquidType == 1)
+            {
+                // 排出
+                PlungerPump_Dispense(&plungerPump_struct, 5000uL);
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"排出二甲苯");
+            }
+            ppump->init_state++;
+            break;
+        }
+        case 1:
+        {
+            // 复位完成，开始填充
+            if (!MOT[MOTOZSB].Get_States())
+            {
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
+                // 充胶
+                PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
+                ppump->init_state++;
+            }
+            break;
+        }
+        case 2:
+        {
+            // 充胶完成
+            if (!MOT[MOTOZSB].Get_States())
+            {
+                ppump->init_state = 0;
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
+                ppump->state = PLUNGER_PUMP_STATE_IDLE;
+                ppump->autofill = 1;    // 启动自动充胶
+            }
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
+
     // 空闲状态，关闭两个电磁阀
     case PLUNGER_PUMP_STATE_IDLE:
     {
-        // 空闲状态，关闭两个电磁阀
-        // Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
-        // Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+        if (!MOT[MOTOZSB].Get_States())
+        {
+            // 关闭两个电磁阀
+            Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
+            Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+        }
+
+        ppump->volume = (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME) / PLUNGER_PUMP_MAX_STEPS);
+        // 余量不足，需要充胶
+        if ((ppump->volume <= PLUNGER_PUMP_WARN) && (ppump->autofill != 0))
+        {
+            // 切换到充胶状态
+            PlungerPump_SetState(&plungerPump_struct, PLUNGER_PUMP_STATE_FILLING);
+        }
     }
     break;
 
-    // 充胶中，等待电机动作完成
+    // 填充状态
     case PLUNGER_PUMP_STATE_FILLING:
     {
-        // 判断电机停止
-        if (!MOT[MOTOZSB].Get_States())
+        switch (ppump->fill_state)
         {
-            ppump->state = PLUNGER_PUMP_STATE_FILLING_DONE;
+            case(0):
+            {
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
+                // 开始填充
+                PlungerPump_Fill(&plungerPump_struct,
+                    PPumpSourceRESIN,
+                    PLUNGER_PUMP_VOLUME 
+                    - (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME)
+                                     / PLUNGER_PUMP_MAX_STEPS));
+                ppump->fill_state++;
+            }
+            break;
+            case(1):
+            {
+                // 填充完成
+                if (!MOT[MOTOZSB].Get_States())
+                {
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
+                    // 回到空闲
+                    ppump->state = PLUNGER_PUMP_STATE_IDLE;
+                    ppump->fill_state = 0;
+                }
+            }
+            break;
         }
     }
+    break;
 
-    // 充胶完成，关闭两个电磁阀
-    case PLUNGER_PUMP_STATE_FILLING_DONE:
+    // 回收
+    case(PLUNGER_PUMP_STATE_RECOVERY):
     {
-        // 充胶完成，关闭两个电磁阀
-        Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
-        Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
+        switch (ppump->fill_state)
+        {
+            case(0):
+            {
+                MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
+                // 回收
+                PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
+                ppump->fill_state++;
+            }
+            break;
+            case(1):
+            {
+                // 回收结束
+                if (!MOT[MOTOZSB].Get_States())
+                {
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
+                    ppump->fill_state = 0;
+                    // 回到空闲
+                    ppump->state = PLUNGER_PUMP_STATE_IDLE;
+                }
+            }
+            break;
+        }
+    }
+    break;
+
+    // 停止
+    case(PLUNGER_PUMP_STATE_STOP):
+    {
+        PlungerPump_Stop(&plungerPump_struct);
+        // 回到空闲
         ppump->state = PLUNGER_PUMP_STATE_IDLE;
     }
+    break;
 
     default:
         break;

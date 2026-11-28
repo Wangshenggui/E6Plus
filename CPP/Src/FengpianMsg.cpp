@@ -580,7 +580,8 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
         if (MOT[MOTOCar].Get_State() == STOP)
         {
-            MOT[MOTOCar].Ctrl_Set(-3500, 280, 3); // 小车回到叉子位置
+            // 280
+            MOT[MOTOCar].Ctrl_Set(-3500, MyData.CARSPD, 3); // 小车回到叉子位置
             MyWork.FLG_WRK_CCD = 3;
         }
     }
@@ -590,12 +591,12 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
         if (!MOT[MOTOCar].Rst_Read()) // 小车入有信号 先查询叉子状态
         {
             // 架子上没有片子，直接跳转到小车到位后的状态
-            if (PianZi_Count <= 2)
-            {
-                MyWork.FLG_WRK_CCD = 12;   // 跳转到case 12，让小车完成到位处理
-                MyWork.FLG_WRK_DJZ = 0xA0; // 点胶针返回到浸针位置
-                return;                    // 退出本次处理
-            }
+            // if (PianZi_Count <= 2)
+            // {
+            //     MyWork.FLG_WRK_CCD = 12;   // 跳转到case 12，让小车完成到位处理
+            //     MyWork.FLG_WRK_DJZ = 0xA0; // 点胶针返回到浸针位置
+            //     return;                    // 退出本次处理
+            // }
 
             // 异常情况，_tick向前移动一位，第一位丢弃
             if (PianZi_Count > 12 || _tick[0] < 1000)
@@ -609,53 +610,68 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
             uint16_t tolerance = 1600;
             for (uint8_t i = 0; i < 10; i++)
             {
-                PianZi_Position[i] = false;
+                PianZi_Position[i] = true;
             }
-            for (uint8_t i = 0; i < PianZi_Count; i++)
-            {
-                if (_tick[i] > 7275 - tolerance && _tick[i] < 7275 + tolerance)
-                {
-                    PianZi_Position[0] = true;
-                }
-                else if (_tick[i] > 11530 - tolerance && _tick[i] < 11530 + tolerance)
-                {
-                    PianZi_Position[1] = true;
-                }
-                else if (_tick[i] > 15193 - tolerance && _tick[i] < 15193 + tolerance)
-                {
-                    PianZi_Position[2] = true;
-                }
-                else if (_tick[i] > 18855 - tolerance && _tick[i] < 18855 + tolerance)
-                {
-                    PianZi_Position[3] = true;
-                }
-                else if (_tick[i] > 21465 - tolerance && _tick[i] < 21465 + tolerance)
-                {
-                    PianZi_Position[4] = true;
-                }
-                else if (_tick[i] > 26043 - tolerance && _tick[i] < 26043 + tolerance)
-                {
-                    PianZi_Position[5] = true;
-                }
-                else if (_tick[i] > 29970 - tolerance && _tick[i] < 29970 + tolerance)
-                {
-                    PianZi_Position[6] = true;
-                }
-                else if (_tick[i] > 34280 - tolerance && _tick[i] < 34280 + tolerance)
-                {
-                    PianZi_Position[7] = true;
-                }
-                else if (_tick[i] > 37400 - tolerance && _tick[i] < 37400 + tolerance)
-                {
-                    PianZi_Position[8] = true;
-                }
-                else if (_tick[i] > 40832 - tolerance && _tick[i] < 40832 + tolerance)
-                {
-                    PianZi_Position[9] = true;
-                }
-            }
+            // for (uint8_t i = 0; i < PianZi_Count; i++)
+            // {
+            //     if (_tick[i] > 7275 - tolerance && _tick[i] < 7275 + tolerance)
+            //     {
+            //         PianZi_Position[0] = true;
+            //     }
+            //     else if (_tick[i] > 11530 - tolerance && _tick[i] < 11530 + tolerance)
+            //     {
+            //         PianZi_Position[1] = true;
+            //     }
+            //     else if (_tick[i] > 15193 - tolerance && _tick[i] < 15193 + tolerance)
+            //     {
+            //         PianZi_Position[2] = true;
+            //     }
+            //     else if (_tick[i] > 18855 - tolerance && _tick[i] < 18855 + tolerance)
+            //     {
+            //         PianZi_Position[3] = true;
+            //     }
+            //     else if (_tick[i] > 21465 - tolerance && _tick[i] < 21465 + tolerance)
+            //     {
+            //         PianZi_Position[4] = true;
+            //     }
+            //     else if (_tick[i] > 26043 - tolerance && _tick[i] < 26043 + tolerance)
+            //     {
+            //         PianZi_Position[5] = true;
+            //     }
+            //     else if (_tick[i] > 29970 - tolerance && _tick[i] < 29970 + tolerance)
+            //     {
+            //         PianZi_Position[6] = true;
+            //     }
+            //     else if (_tick[i] > 34280 - tolerance && _tick[i] < 34280 + tolerance)
+            //     {
+            //         PianZi_Position[7] = true;
+            //     }
+            //     else if (_tick[i] > 37400 - tolerance && _tick[i] < 37400 + tolerance)
+            //     {
+            //         PianZi_Position[8] = true;
+            //     }
+            //     else if (_tick[i] > 40832 - tolerance && _tick[i] < 40832 + tolerance)
+            //     {
+            //         PianZi_Position[9] = true;
+            //     }
+            // }
             // PianZi_Position[0] =
 
+            // 需要等待柱塞泵初始化完成
+            if(plungerPump_struct.state == PLUNGER_PUMP_STATE_INIT)
+            {
+                return;
+            }
+            plungerPump_struct.volume = (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME) / PLUNGER_PUMP_MAX_STEPS);
+            // 余量不足
+            if(plungerPump_struct.volume < PLUNGER_PUMP_WARN)
+            {
+                plungerPump_struct.autofill = 1;
+                return;
+            }
+
+            // 不允许自动充胶
+            plungerPump_struct.autofill = 0;
             // 有片子了，现在启动点胶针到废液位置
             MyWork.FLG_WRK_DJZ = 11; // 点胶针到废液位置
 
@@ -856,6 +872,8 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
                     }
                 }
 
+                // 开启自动充胶
+                plungerPump_struct.autofill = 1;
                 MyWork.FLG_WRK_CCD = 0xA0; // 下一步
             }
             else

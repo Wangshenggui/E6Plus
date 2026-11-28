@@ -42,8 +42,6 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 128) // 封片开始暂停
     {
-        // 回吸
-        // PlungerPump_Stop(&plungerPump_struct);
         if (msg->param[1] == 0)
         {
             Feng_Paused = 3;
@@ -207,21 +205,5 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
                 }
             }
         }
-    }
-
-    else if (control_id == 96)
-    {
-        // 吸胶
-        PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
-    }
-    else if (control_id == 97)
-    {
-        // 复位，排出
-        PlungerPump_Dispense(&plungerPump_struct, 5000);
-    }
-    else if (control_id == 98)
-    {
-        // 停止
-        PlungerPump_Stop(&plungerPump_struct);
     }
 }

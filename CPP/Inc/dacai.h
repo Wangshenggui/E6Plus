@@ -626,6 +626,8 @@ extern "C"
 		 */
 		void BatchSetProgressValue(uint16_t control_id, uint32_t value);
 
+		void Set_AngleProgress(uint16_t screen_id, uint16_t control_id, uint16_t start, uint16_t end);
+
 		/*!
 		 *  \brief     批量更新滑动条控件
 		 *  \param  control_id 控件ID

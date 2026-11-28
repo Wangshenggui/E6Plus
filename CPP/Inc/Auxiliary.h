@@ -835,7 +835,7 @@ typedef struct
 #define Add_SPRAYSPEED 0x27C // 出胶速度
 // 1字节
 #define Add_FILLSPEED 0x27D // 抽胶速度
-// 4字节
-#define ADDR_PP_MARGIN 0x27E // 柱塞泵余量
+// 1字节
+#define ADDR_PP_LIQUID_TYPE 0x27E // 柱塞泵内液体类型
 
 #endif

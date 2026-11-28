@@ -355,6 +355,7 @@ int main(void)
             MyDacai.SetTextValue(18, 2, (uint8_t *)"染色信息！"); // 显示运行信息
         }
     }
+
     while (1)
     {
         InfoShowCtrl();
@@ -364,11 +365,7 @@ int main(void)
 
         uint32_t tick = HAL_GetTick();
 
-        if (!MOT[MOTOZSB].Get_States())
-        {
-            Valve_SetState(PPUMP_VALVE_A, VALVE_STATE_OFF);
-            Valve_SetState(PPUMP_VALVE_B, VALVE_STATE_OFF);
-        }
+        PlungerPump_Fsm(&plungerPump_struct);
 
         static uint32_t tick_1s = 0;
         if (HAL_GetTick() - tick_1s >= 1000)
@@ -378,8 +375,9 @@ int main(void)
             static char buf[100];
             sprintf(buf, "步数：%d, 余量：%d ml", 
                 MOT[MOTOZSB].Get_Position(), 
-                (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 20000)));
-            MyDacai.SetProgressValue(2, 95, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 20000)));
+                (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
+            MyDacai.SetProgressValue(2, 95, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
+            MyDacai.SetProgressValue(33, 7, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
         }
 
 
@@ -925,13 +923,6 @@ extern "C"
         {
         case GPIO_PIN_5:
         {
-            // 保存柱塞泵余量
-            uint32_t temp = MOT[MOTOZSB].Get_Position();
-            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 0, (uint8_t)(temp >> 0));
-            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 1, (uint8_t)(temp >> 8));
-            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 2, (uint8_t)(temp >> 16));
-            My_I2C.WriteOneByte(ADDR_PP_MARGIN + 3, (uint8_t)(temp >> 24));
-
             // 判断是否是非正常断电
             if (Power_Pro_Num) // 有运行的程序
             {
@@ -1720,22 +1711,15 @@ void OpenShowData(void)
     // 柱塞泵
     plungerPump_struct.spraySpeed = My_I2C.ReadOneByte(Add_SPRAYSPEED); // 柱塞泵喷胶速度
     plungerPump_struct.fillSpeed = My_I2C.ReadOneByte(Add_FILLSPEED);     // 柱塞泵吸胶速度
+    LiquidType = My_I2C.ReadOneByte(ADDR_PP_LIQUID_TYPE);
+    // if(LiquidType == 1)
+    // {
+    //     plungerPump_struct.liquidType
+    // }
+    // plungerPump_struct.liquidType = (Liquid_Type)LiquidType;
+
     MyDacai.SetTextValue(33, 5, plungerPump_struct.spraySpeed);
     MyDacai.SetTextValue(33, 13, plungerPump_struct.fillSpeed);
-
-    uint8_t temp_buf[4];
-
-    temp_buf[0] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 0);
-    temp_buf[1] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 1);
-    temp_buf[2] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 2);
-    temp_buf[3] = My_I2C.ReadOneByte(ADDR_PP_MARGIN + 3);
-
-    // 小端拼装（与写入顺序一致）
-    uint32_t temp = ((uint32_t)temp_buf[0] << 0)
-                | ((uint32_t)temp_buf[1] << 8)
-                | ((uint32_t)temp_buf[2] << 16)
-                | ((uint32_t)temp_buf[3] << 24);
-    MOT[MOTOZSB].Set_Position(temp);
 
     // 小车电机
     MyData.CARRST = My_I2C.ReadOneByte(Add_CARRST); // 小车电机复位速度
@@ -1894,28 +1878,15 @@ void OpenShowData(void)
     MyData.Reag1_Heat = My_I2C.ReadOneByte(Add_Reag1_Heat); // 试剂1加热标志位
     if (MyData.Reag1_Heat)                                  // 开启试剂1加热
     {
-        MyDacai.AnimationPlayFrame(18, 5, 1);
-        MyDacai.AnimationPlayFrame(18, 6, 0);
+        MyDacai.AnimationPlayFrame(18, 35, 1);
+        MyDacai.AnimationPlayFrame(18, 36, 0);
     }
     else
     {
         // 显示灰色
         //  ReagHeat1(0);
-        MyDacai.AnimationPlayFrame(18, 5, 0);
-        MyDacai.AnimationPlayFrame(18, 6, 1);
-    }
-    MyData.Reag2_Heat = My_I2C.ReadOneByte(Add_Reag2_Heat); // 试剂2加热标志位
-    if (MyData.Reag2_Heat)                                  // 开启试剂2加热
-    {
-        MyDacai.AnimationPlayFrame(18, 7, 1);
-        MyDacai.AnimationPlayFrame(18, 64, 0);
-    }
-    else
-    {
-        // 显示灰色
-        //  ReagHeat2(0);
-        MyDacai.AnimationPlayFrame(18, 7, 0);
-        MyDacai.AnimationPlayFrame(18, 64, 1);
+        MyDacai.AnimationPlayFrame(18, 35, 0);
+        MyDacai.AnimationPlayFrame(18, 36, 1);
     }
     // 智能封片喷胶压力
     for (u8 i = 0; i < 10; i++)

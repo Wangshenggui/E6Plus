@@ -10,18 +10,29 @@ extern "C"
 #endif
 
 // 定义柱塞泵容积(uL)
-#define PLUNGER_PUMP_VOLUME 5000uL
+#define PLUNGER_PUMP_VOLUME (5000uL)
 // 满行程电机步数(11.5圈)
-#define PLUNGER_PUMP_MAX_STEPS 11.0 * 25000
+#define PLUNGER_PUMP_MAX_STEPS (11.0 * 25000)
+
+// 自动充胶预警值(uL)
+#define PLUNGER_PUMP_WARN (1000uL)
+
+/*
+0:未知
+1:二甲苯
+2:树胶
+*/
+extern uint8_t LiquidType;
 
     /* 柱塞泵状态枚举 */
     typedef enum
     {
         PLUNGER_PUMP_STATE_IDLE,            // 空闲
-        PLUNGER_PUMP_STATE_FILLING,         // 充胶中
-        PLUNGER_PUMP_STATE_FILLING_DONE,    // 充胶完成
-        PLUNGER_PUMP_STATE_DISPENSING,      // 排胶中
-        PLUNGER_PUMP_STATE_DISPENSING_DONE, // 排胶完成
+        PLUNGER_PUMP_STATE_INIT,            // 初始化
+        PLUNGER_PUMP_STATE_FILLING,         // 填充
+        PLUNGER_PUMP_STATE_RECOVERY,        // 回收胶
+        PLUNGER_PUMP_STATE_DISPENSING,      // 排出
+        PLUNGER_PUMP_STATE_STOP,            // 停止
     } PlungerPump_State;
 
     /* 柱塞泵管内液体标志枚举 */
@@ -40,8 +51,13 @@ extern "C"
         Liquid_Type liquidType;  // 泵内液体
         PPumpSource source;      // 液体源
         PPumpDestination dest;   // 去向
-        uint8_t spraySpeed;         // 排出速度
-        uint8_t fillSpeed;         // 填充速度
+        uint8_t autofill;           // 自动充胶
+        uint8_t spraySpeed;      // 排出速度
+        uint8_t fillSpeed;       // 填充速度
+
+        uint8_t init_state;      // 初始化子状态机
+        uint8_t fill_state;      // 填充子状态机
+        uint8_t recovery_state;     // 回收子状态机
     } PlungerPump_Structure;
     extern PlungerPump_Structure plungerPump_struct;
 
@@ -60,6 +76,8 @@ extern "C"
 
     // 设置柱塞泵状态
     void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state);
+    // 柱塞泵状态机
+    void PlungerPump_Fsm(PlungerPump_Structure *ppump);
 
 #ifdef __cplusplus
 }
