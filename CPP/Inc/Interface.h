@@ -536,7 +536,7 @@ extern "C"
 	} while (0) // M24C21---PG14  右泵M21
 /***********************************输入引脚**************************************************/
 #define SJ_FUZI_IN !HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_4)	   // IN1---PD4 试剂浮子
-#define SX_FUZI_IN HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_3)	   // IN2---PD3 水箱浮子
+#define SX_FUZI_IN !HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_3)	   // IN2---PD3 水箱浮子
 #define SHUILIU_IN HAL_GPIO_ReadPin(GPIOD, GPIO_PIN_2)	   // IN3---PD2 水流检测
 #define JINGANG_IN HAL_GPIO_ReadPin(GPIOI, GPIO_PIN_2)	   // IN4---PI2 进缸到位
 #define CHUGANG_IN HAL_GPIO_ReadPin(GPIOI, GPIO_PIN_1)	   // IN5---PI1 出缸到位

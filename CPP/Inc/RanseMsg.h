@@ -160,6 +160,7 @@ extern "C"
 	extern uint8_t CarZhan;				  // 小车占用
 	extern uint8_t CarRanZhan;			  // 小车被染色占用，单独封片不能用
 	extern uint8_t FengOnlyFlag;		  // 单独封片标志位
+	extern uint8_t FengTaskFlag;	// 单封片任务标志
 	extern Uart My485_uart3;			  // 485串口3  网络模块接口
 	extern Uart My485_uart6;			  // 485通信温控器模块
 	extern uint16_t Produc_N;			  // 设备的设备编号
@@ -171,7 +172,7 @@ extern "C"
 	extern u8 WarnMoto;						 // 报警电机
 	extern uint8_t Roor1_Flag;				 // 进封片调试界面的标志位
 	extern u8 XYZMOTOEFlag;					 // XYZ电机故障标志位
-	extern volatile uint8_t Ranse_Count_Num; // 染色执行计数
+	// extern volatile uint8_t Ranse_Count_Num; // 染色执行计数
 #ifdef __cplusplus
 }
 #endif

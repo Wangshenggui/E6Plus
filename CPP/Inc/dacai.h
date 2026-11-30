@@ -66,6 +66,7 @@ extern "C"
 	extern uint8_t Modify_flag;
 	extern uint8_t CarRanZhan;	 // 小车被染色占用，单独封片不能用
 	extern uint8_t FengOnlyFlag; // 单独封片标志位
+	extern uint8_t FengTaskFlag;	// 单封片任务标志
 	extern uint16_t RunPage;	 // 显示运行页面
 	extern uint8_t ChangUserEn;	 // 修改用户名和设备号使能标志位，不能随便人能设置
 	extern uint16_t Produc_WLUser;

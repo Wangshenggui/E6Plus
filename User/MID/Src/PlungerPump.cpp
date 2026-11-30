@@ -204,7 +204,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 // 回收
                 PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"回收...");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
             }
             // 二甲苯
             else if(LiquidType == 1)
@@ -212,7 +212,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 // 排出
                 PlungerPump_Dispense(&plungerPump_struct, 6000uL);
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"排出二甲苯");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"排出二甲苯");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"排出二甲苯");
             }
             ppump->init_state++;
             break;
@@ -223,7 +223,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             if (!MOT[MOTOZSB].Get_States())
             {
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"充胶中...");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"充胶中...");
                 // 充胶
                 PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
                 ppump->init_state++;
@@ -237,7 +237,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             {
                 ppump->init_state = 0;
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"就绪");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"就绪");
                 ppump->state = PLUNGER_PUMP_STATE_IDLE;
                 ppump->autofill = 1;    // 启动自动充胶
             }
@@ -279,7 +279,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             case(0):
             {
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"充胶中...");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"充胶中...");
                 // 开始填充
                 PlungerPump_Fill(&plungerPump_struct,
                     PPumpSourceRESIN,
@@ -295,7 +295,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 if (!MOT[MOTOZSB].Get_States())
                 {
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"就绪");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"就绪");
                     // 清洗之后需要手动填充才能自动填充
                     ppump->lase_state = ppump->state;
                     // 回到空闲
@@ -316,7 +316,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             case(0):
             {
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"回收...");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
                 // 回收
                 PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
                 ppump->fill_state++;
@@ -328,7 +328,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 if (!MOT[MOTOZSB].Get_States())
                 {
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"就绪");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"就绪");
                     ppump->fill_state = 0;
                     // 回到空闲
                     ppump->state = PLUNGER_PUMP_STATE_IDLE;
@@ -347,7 +347,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             case(0):
             {
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"排出...");
-                MyDacai.SetTextValue(33, 17, (uint8_t *)"排出...");
+                MyDacai.SetTextValue(32, 17, (uint8_t *)"排出...");
                 // 排出
                 PlungerPump_Dispense(&plungerPump_struct, 6000);
                 // 不允许自动充胶
@@ -365,7 +365,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                     ppump->dispensing_state = 0;
 
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"已排空");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"已排空");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"已排空");
                     // 回到空闲
                     ppump->state = PLUNGER_PUMP_STATE_IDLE;
                 }
@@ -397,7 +397,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                     // 回收
                     PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"回收...");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
                 }
                 // 二甲苯
                 else if(LiquidType == 1)
@@ -405,7 +405,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                     // 排出
                     PlungerPump_Dispense(&plungerPump_struct, 6000uL);
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"排二甲苯");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"排二甲苯");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排二甲苯");
                 }
                 ppump->clean_state++;
             }
@@ -416,7 +416,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 if (!MOT[MOTOZSB].Get_States())
                 {
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"充二甲苯...");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"充二甲苯...");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"充二甲苯...");
                     // 充二甲苯
                     PlungerPump_Fill(&plungerPump_struct, PPumpSourceXYLENE, 5000);
                     ppump->clean_state++;
@@ -429,7 +429,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 if (!MOT[MOTOZSB].Get_States())
                 {
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"排出...");
-                    MyDacai.SetTextValue(33, 17, (uint8_t *)"排出...");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排出...");
                     PlungerPump_Dispense(&plungerPump_struct, 6000uL);
                     ppump->clean_state++;
                     // 清洗次数加1
@@ -445,7 +445,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                     if (ppump->clean_count >= CleanCount)  // 清洗次数够了
                     {
                         MyDacai.SetTextValue(2, 96, (uint8_t *)"清洗完成");
-                        MyDacai.SetTextValue(33, 17, (uint8_t *)"清洗完成");
+                        MyDacai.SetTextValue(32, 17, (uint8_t *)"清洗完成");
                         // 标记，清洗过后，不要自动填充
                         ppump->lase_state = ppump->state;
                         ppump->state = PLUNGER_PUMP_STATE_IDLE;

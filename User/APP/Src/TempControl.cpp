@@ -18,13 +18,19 @@ ReagentControl_Structure ReagentControl_Struct =
 
 void Reagent_Fsm(ReagentControl_Structure *ctrl, uint32_t tick)
 {
+    // 判断水位
+    if(!SJ_FUZI_IN)
+    {
+        // 关闭试剂进水阀
+        SHIJI_JINSHUI(1);
+    }
     switch (ctrl->state)
     {
         // 空闲状态
         case(REAGENT_STATE_IDLE):
         {
-            // 如果试剂加热打开
-            if (MyData.Reag1_Heat)
+            // 如果试剂加热打开，且抽水关闭，打开抽水，那么关闭自动补水
+            if (MyData.Reag1_Heat && (MyData.Reag1_PumpFill == 0))
             {
                 // 水位达到
                 if(!SJ_FUZI_IN)
@@ -37,6 +43,8 @@ void Reagent_Fsm(ReagentControl_Structure *ctrl, uint32_t tick)
                 }
                 else
                 {
+                    // 打开试剂进水阀
+                    SHIJI_JINSHUI(0);
                     if(Reag1_Temp != 0)
                     {
                         ctrl->state = REAGENT_STATE_HEAT_OFF;

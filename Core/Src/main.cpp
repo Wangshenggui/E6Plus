@@ -142,6 +142,7 @@ uint16_t Ran_Run;
 uint16_t Rset_Flag;
 uint16_t MachError;
 uint8_t FengOnlyFlag;
+uint8_t FengTaskFlag;
 uint16_t Produc_N;
 uint16_t Produc_WLUser;
 uint8_t ChangUserEn;
@@ -162,7 +163,7 @@ uint16_t FJPenEndDelay;
 uint16_t FJPenDelay;
 uint16_t MTJDZH;
 int32_t LSCode;
-volatile uint8_t Ranse_Count_Num;
+// volatile uint8_t Ranse_Count_Num;
 uint8_t Test_Start;
 
 // 数片子计数
@@ -377,7 +378,7 @@ int main(void)
                 MOT[MOTOZSB].Get_Position(), 
                 (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
             MyDacai.SetProgressValue(2, 95, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
-            MyDacai.SetProgressValue(33, 7, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
+            MyDacai.SetProgressValue(32, 7, (uint32_t)((5000 * MOT[MOTOZSB].Get_Position()) / (11.0 * 25000)));
         }
 
 
@@ -637,52 +638,13 @@ int main(void)
                     Penjiao_timeAdd = MyData.TPTimeUP;
                 }
             }
-
-            
-            // // 如果试剂加热打开
-            // if (MyData.Reag1_Heat)
-            // {
-            //     // 判断水位
-            //     if(!SJ_FUZI_IN)
-            //     {
-            //         // Reg_ContrlNum = 1;
-            //         // My485_uart6.FindSetData(1, 1);
-            //         // delay_ms(100);
-            //         // if(Reag1_Temp != MyData.Reag1T)
-            //         // {
-            //         //     delay_ms(500);
-            //             My485_uart6.SetTemp(1, MyData.Reag1T * 10);
-            //         // }
-            //         // 关闭试剂进水阀
-            //         SHIJI_JINSHUI(1);
-            //     }
-            //     else    // 水位不够
-            //     {
-            //         // Reg_ContrlNum = 1;
-            //         // My485_uart6.FindSetData(1, 1);
-            //         // delay_ms(100);
-            //         // if(Reag1_Temp != 0)
-            //         // {
-            //             // delay_ms(500);
-            //             My485_uart6.SetTemp(1, 0);
-            //         // }
-            //         // 打开试剂进水阀
-            //         SHIJI_JINSHUI(0);
-            //     }
-            // }
-            // 判断水位
-            if(!SJ_FUZI_IN)
-            {
-                // 关闭试剂进水阀
-                SHIJI_JINSHUI(1);
-            }
             
             // 5S查询温度
             Count5S++;
-            if (Count5S == 5)
+            if (Count5S == 1)
             {
                 Count5S = 0;
-                // My485_uart6.FindTemp(0, 3); // 查询2路温度
+                My485_uart6.FindTemp(0, 3); // 查询2路温度
             }
             Beng1CloseDelay > 0 ? Beng1CloseDelay-- : 0;
             Beng2CloseDelay > 0 ? Beng2CloseDelay-- : 0;
@@ -899,6 +861,7 @@ extern "C"
             MyDacai.Cmd_process(); // 屏幕数据处理
             My_LED.Indic_task();
             My_BEEP.Indic_task();
+            FJPenEndDelay>0?FJPenEndDelay--:0;
         }
     }
     void EXTI9_5_IRQHandler(void)
@@ -1721,9 +1684,9 @@ void OpenShowData(void)
     // }
     // plungerPump_struct.liquidType = (Liquid_Type)LiquidType;
 
-    MyDacai.SetTextValue(33, 5, plungerPump_struct.spraySpeed);
-    MyDacai.SetTextValue(33, 13, plungerPump_struct.fillSpeed);
-    MyDacai.SetTextValue(33, 20, CleanCount);
+    MyDacai.SetTextValue(32, 5, plungerPump_struct.spraySpeed);
+    MyDacai.SetTextValue(32, 13, plungerPump_struct.fillSpeed);
+    MyDacai.SetTextValue(32, 20, CleanCount);
 
     // 小车电机
     MyData.CARRST = My_I2C.ReadOneByte(Add_CARRST); // 小车电机复位速度
@@ -2051,7 +2014,7 @@ void IN_KEY_Control(void)
     if (Water_OpenFlag) // 只有开阀的时候才判断
     {
         // 水洗有
-        if (SX_FUZI_IN) // 水太多了溢出
+        if (!SX_FUZI_IN) // 水太多了溢出
         {
             WaterError = 0; // 溢出
         }
@@ -2188,7 +2151,7 @@ void TestRanse()
 
     if (MyZhan[4].Zhan == 0 && MyZhan[4].InUse == 0) // 如果进缸空闲 则可以创建  目前不支持换缸
     {
-        if (Ranse_Count_Num < 7)
+        // if (Ranse_Count_Num < 7)
         {
             MyRanseMsg.Creat_Ranse();
         }

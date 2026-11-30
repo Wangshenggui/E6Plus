@@ -71,72 +71,19 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 135) // 喷胶按键
     {
-        //								 if(Dj_IN)                    //判断点胶针是否放上
-        //									 {
-        //										if(!MyDly.PQDLY)
-        //										{
-        //											MyDly.PQDLY=1;
-        //										}
-        //										//PENJAO(0);          //开始喷胶
-        //										My_BEEP.Blink(5,12,2);//提示一下
-        //										MyDacai.SetButtonValue(2,135,1);//按键按下
-        //									}
-    }
-    else if (control_id == 129) // 取架子
-    {
-        // if (JiaQ_IN)
-        // {
-        //     if (((!CarRanZhan) && (!CarZhan)))
-        //     {
-        //         if ((MyWork.FLG_Cha_WOK != 1) && (Fengpian_State == 3))    //叉子不在水平位置
-        //         {
-        //             //小车使能
-        //             CAR_EN_CTRL(1);
-        //             CUGANG_DENG(1);
-        //             MyDacai.AnimationPlayFrame(18, 12, 1);     //
-        //             MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
-        //             CarRanZhan = 0;
-        //             Feng_Paused = 0;          //开始
-        //             Fengpian_State = 0;         //封片状态置零，叉子到水平位置
-        //             if (Modify_flag == 0)  //没有任务
-        //             {
-        //                 My485_uart6.Light(0x03);            //蓝灯
-        //             }
-        //             else
-        //             {
-        //                 My485_uart6.Light(0x02);            //绿灯
-        //             }
-        //         }
-        //         else
-        //         {
-        //             CAR_EN_CTRL(1);
-        //             CUGANG_DENG(1);
-        //             MyDacai.AnimationPlayFrame(18, 12, 1);     //
-        //             MyDacai.SetTextValue(18, 1, (uint8_t*)"封片信息！");//显示运行信息
-        //             //CarRanZhan=0;
-        //             Feng_Paused = 0;          //开始
-        //             WarningFlag = WarningFlag & 0x01;      //将封片完成报警清空
-        //             if (Modify_flag == 0)  //没有任务
-        //             {
-        //                 My485_uart6.Light(0x03);            //蓝灯
-        //             }
-        //             else
-        //             {
-        //                 My485_uart6.Light(0x02);            //绿灯
-        //             }
-        //         }
-        //         if (JiaZiFlag)
-        //         {
-        //             MyDacai.SetScreen(2);//返回监控界面
-        //             JiaZiFlag = 0;
-        //         }
-        //     }
-        // }
-        // else  //取架检测位置有信号
-        // {
-        //     JiaZiFlag = 1;
-        //     MyDacai.SetScreen(21);//提示界面
-        // }
+        if(!CarRanZhan)          //没有被染色占用
+        {
+            if(msg->param[1] == 1)//按下喷胶
+            {
+                CtrlPenBtnFlag=1;
+                MyWork.FLG_WRK_DJZ=1;
+            }
+            else//弹起点胶针复位
+            {
+                CtrlPenBtnFlag=0;
+                MyWork.FLG_WRK_DJZ=5;
+            }
+        }
     }
     else if (control_id == 123) // 运行界面
     {
@@ -158,52 +105,52 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 131) // 染色取架   先找出出缸的位置   出缸位置 占用的自己占用的都清空
     {
-        for (uint8_t i = 0; i < 19; i++) // 循环28个缸
-        {
-            if (!strcmp((char *)MyRanseMsg.MyGang.GangData[i].Name, (char *)"出缸")) // 是出缸
-            {
-                if (MyZhan[i].Zhan || MyZhan[i].InUse)
-                {
-                    if (i == 17 || i == 18) // 是出缸
-                    {
-                        if (!JIAZI1_IN)
-                        {
-                            MyDacai.SetScreen(21); // 切换到取架提示
-                            // 出缸在内
-                            if (!CHUGANG_IN)
-                            {
-                                // 弹出出缸
-                                SetOutVat_State(IOV_STATE_START);
-                            }
-                            break;
-                        }
-                        if (!JIAZI2_IN)
-                        {
-                            MyDacai.SetScreen(21); // 切换到取架提示
-                            // 出缸在内
-                            if (!CHUGANG_IN)
-                            {
-                                // 弹出出缸
-                                SetOutVat_State(IOV_STATE_START);
-                            }
-                            break;
-                        }
-                        MyZhan[i].Zhan = 0; // 占用清空
-                        MyZhan[i].InUse = 0;
-                        MyDacai.AnimationPlayFrame(2, 1 + i, 0);          // 背景清空
-                        MyDacai.SetTextValue(2, 57 + i, (uint8_t *)"  "); // 文字清空
-                        WarningFlag = WarningFlag & 0x01;                 // 将封片完成报警清空
-                        if (Modify_flag == 0)                             // 没有任务
-                        {
-                            My485_uart6.Light(0x03); // 蓝灯
-                        }
-                        else
-                        {
-                            My485_uart6.Light(0x02); // 绿灯
-                        }
-                    }
-                }
-            }
-        }
+        // 启动出缸状态机
+		SetOutVat_State(IOV_STATE_START);
+		// 还没取走架子
+		if (!JIAZI1_IN)
+		{
+			MyDacai.SetScreen(21); // 切换到取架提示
+			// 出缸在内
+			if (!CHUGANG_IN)
+			{
+				// 弹出出缸
+				SetOutVat_State(IOV_STATE_START);
+			}
+		}
+		else
+		{
+			if (!CHUGANG_IN)
+			{
+				MyDacai.SetScreen(2); // 切换到监控界面
+			}
+			MyZhan[17].Zhan = 0; // 占用清空
+			MyZhan[17].InUse = 0;
+			MyDacai.AnimationPlayFrame(2, 1 + 17, 0);		   // 背景清空
+			MyDacai.SetTextValue(2, 57 + 17, (uint8_t *)"  "); // 文字清空
+		}
+
+		// 还没取走架子
+		if (!JIAZI2_IN)
+		{
+			MyDacai.SetScreen(21); // 切换到取架提示
+			// 出缸在内
+			if (!CHUGANG_IN)
+			{
+				// 弹出出缸
+				SetOutVat_State(IOV_STATE_START);
+			}
+		}
+		else
+		{
+			if (!CHUGANG_IN)
+			{
+				MyDacai.SetScreen(2); // 切换到监控界面
+			}
+			MyZhan[18].Zhan = 0; // 占用清空
+			MyZhan[18].InUse = 0;
+			MyDacai.AnimationPlayFrame(2, 1 + 18, 0);		   // 背景清空
+			MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
+		}
     }
 }

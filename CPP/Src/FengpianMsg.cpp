@@ -2992,16 +2992,6 @@ void FengWork::FengpianIN_Test(void)
         {
             MyDacai.AnimationPlayFrame(6, 14, 0);
         }
-        //        //取架信号
-        //        delay_ms(10);    //延时10ms判断状态
-        //        if (!Qujia_IN)                    //取架信号
-        //        {
-        //            MyDacai.AnimationPlayFrame(6, 15, 1);
-        //        }
-        //        else
-        //        {
-        //            MyDacai.AnimationPlayFrame(6, 15, 0);
-        //        }
         // 升降电机复位
         delay_ms(10); // 延时10ms判断状态
         if (!MOT[MOTOSJ].Rst_Read())
@@ -3074,15 +3064,6 @@ void FengWork::FengpianIN_Test(void)
             MyDacai.AnimationPlayFrame(6, 22, 0);
         }
         // 取架时架子检测
-        delay_ms(10); // 延时10ms判断状态
-        // if (!JiaQ_IN)                    //架子在位信号
-        // {
-        //     MyDacai.AnimationPlayFrame(6, 23, 1);
-        // }
-        // else
-        // {
-        //     MyDacai.AnimationPlayFrame(6, 23, 0);
-        // }
         delay_ms(10); // 延时10ms判断状态
         // 载玻片检测
         if (!BDP_RET)

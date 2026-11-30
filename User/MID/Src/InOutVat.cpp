@@ -10,6 +10,7 @@ extern DATA_Str MyData;        // 电机配置结构体 喷胶等
 extern RST_Str MyRst;          // 电机复位完成标志
 extern FengWork MyFengWok;     // 封片机操作
 extern uint8_t Fengpian_State; // 封片状态
+extern uint8_t FengTaskFlag; // 单独封片标志位
 
 extern void TestRanse(void);
 
@@ -170,7 +171,17 @@ void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick)
             {
                 // 清空架子标志
                 fsm->has_rack_flag = false;
-                TestRanse();
+                // 单独封片的任务
+                if (FengTaskFlag == 1)
+                {
+                    FengTaskFlag = 0;
+                    // 使用单独封片的任务
+                    MyRanseMsg.Creat_Ranse(21);
+                }
+                else
+                {
+                    TestRanse();
+                }
             }
         }
         else if (fsm == &outvat_fsm)

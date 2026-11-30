@@ -19,13 +19,30 @@ void SettingScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     {
         My_I2C.WriteOneByte(Add_MODE, 3); // 写
     }
-    else if (control_id == 42) // 喷胶模式5  E
+    else if (control_id == 43) // 喷胶模式5  E
     {
         My_I2C.WriteOneByte(Add_MODE, 4); // 写
     }
-    else if (control_id == 43) // 喷胶模式6  F
+    else if (control_id == 45) // 喷胶模式6  F
     {
         My_I2C.WriteOneByte(Add_MODE, 5); // 写
+    }
+    else if (control_id == 42)  // 水泵排水打开
+    {
+        MyData.Reag1_PumpFill = 1;
+        // 关闭试剂进水阀
+        SHIJI_JINSHUI(1);
+        // 打开抽水电机
+        CHOUSHUI_MOTO(0);
+        MyDacai.AnimationPlayFrame(4, 48, 1);
+        MyDacai.AnimationPlayFrame(4, 49, 0);
+    }
+    else if (control_id == 47)  // 水泵排水关闭
+    {
+        MyData.Reag1_PumpFill = 0;
+        CHOUSHUI_MOTO(1);
+        MyDacai.AnimationPlayFrame(4, 48, 0);
+        MyDacai.AnimationPlayFrame(4, 49, 1);
     }
     else if (control_id == 10) // 染色程序选择切换到程序界面
     {

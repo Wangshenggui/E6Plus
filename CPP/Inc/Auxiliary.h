@@ -412,7 +412,7 @@ typedef struct
 	u8 KaogangF;	 // 烤缸风速
 	u8 Kaogang_Heat; // 烤缸加热
 	u8 Reag1_Heat;	 // 试剂1加热
-	u8 Reag2_Heat;	 // 试剂2加热
+	u8 Reag1_PumpFill;	 // 试剂抽水标志
 	u8 OPEN_PRO;	 // 罩子保护
 
 	s16 JGRST; // 进缸复位速度

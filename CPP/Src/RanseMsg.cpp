@@ -7233,7 +7233,7 @@ void RanseMsg::CZTest(void)
                 CarZhan = 0;
                 // 清除小车动画帧
                 MyDacai.AnimationPlayFrame(2, 1, 0);
-                Ranse_Count_Num--; // 染色执行计数减少
+                // Ranse_Count_Num--; // 染色执行计数减少
                 CanWork = 0;       // 重置状态
                 CZtest = 0;
             }
@@ -7337,7 +7337,7 @@ void RanseMsg::HandWork(void)
                 if (MyHand.HandNext == 0) // 是小车
                 {
 
-                    Ranse_Count_Num--; // 染色执行计数
+                    // Ranse_Count_Num--; // 染色执行计数
                     CarZhan = 1;
                     MyRanseMsg.CZtest = 1;
                     MyRanseMsg.UpDown = 0xFF;
@@ -9215,7 +9215,7 @@ void RanseMsg::Creat_Ranse(void)
                     JINGANG_DENG(1);         // Start按键灯灭
                     Modify_flag = 1;         // 表示有程序创建
                     Power_Pro_Num = 1;
-                    Ranse_Count_Num++; // 染色执行计数
+                    // Ranse_Count_Num++; // 染色执行计数
                     break;
                 }
             }
@@ -9505,7 +9505,7 @@ void RanseMsg::Creat_Ranse(uint8_t Ran_num)
                     JINGANG_DENG(1);         // Start按键灯灭
                     Modify_flag = 1;         // 表示有程序创建
                     Power_Pro_Num = 1;
-                    Ranse_Count_Num++; // 染色执行计数
+                    // Ranse_Count_Num++; // 染色执行计数
                     break;
                 }
             }
