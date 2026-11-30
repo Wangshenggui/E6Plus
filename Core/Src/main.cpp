@@ -1694,18 +1694,18 @@ void OpenShowData(void)
     MyDacai.SetTextValue(11, 11, MyData.CZEND);             //
     // 进缸电机
     MyData.JGRST = My_I2C.ReadTwoByte(Add_JGRST); // 进缸电机复位速度
-    MyDacai.SetTextValue(32, 2, MyData.JGRST);    //
+    MyDacai.SetTextValue(13, 37, MyData.JGRST);    //
     MyData.JGSPD = My_I2C.ReadTwoByte(Add_JGSPD); // 进缸电机速度
-    MyDacai.SetTextValue(32, 6, MyData.JGSPD);    //
+    MyDacai.SetTextValue(13, 38, MyData.JGSPD);    //
     MyData.JGEND = My_I2C.ReadTwoByte(Add_JGEND); // 进缸-出位置
-    MyDacai.SetTextValue(32, 10, MyData.JGEND);   //
+    MyDacai.SetTextValue(13, 40, MyData.JGEND);   //
     // 出缸电机
     MyData.CGRST = My_I2C.ReadTwoByte(Add_CGRST); // 出缸电机复位速度
-    MyDacai.SetTextValue(32, 4, MyData.CGRST);    //
+    MyDacai.SetTextValue(13, 44, MyData.CGRST);    //
     MyData.CGSPD = My_I2C.ReadTwoByte(Add_CGSPD); // 出缸电机速度
-    MyDacai.SetTextValue(32, 8, MyData.CGSPD);    //
+    MyDacai.SetTextValue(13, 45, MyData.CGSPD);    //
     MyData.CGEND = My_I2C.ReadTwoByte(Add_CGEND); // 出缸-出位置
-    MyDacai.SetTextValue(32, 12, MyData.CGEND);   //
+    MyDacai.SetTextValue(13, 46, MyData.CGEND);   //
                                                   //    MyData.H_CZHA_DIS = My_I2C.ReadTwoByte(Add_H_CZHA_DIS);//叉子在小车位置稍微抬起来的位置
                                                   //    MyDacai.SetTextValue(11, 7, MyData.H_CZHA_DIS);//
                                                   //    MyData.CZEND = My_I2C.ReadTwoByte(Add_CZEND);//叉子水平位置

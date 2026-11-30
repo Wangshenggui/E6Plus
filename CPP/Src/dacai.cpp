@@ -3262,17 +3262,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     break;
                 }
-                case 32: // 进出缸电机配置
-                {
-                    if (control_id == 14) // 复位测试
-                    {
-                        MyDacai.SetScreen(0); // 切换到初始化界面
-
-                        NVIC_SystemReset();
-                    }
-                    break;
-                }
-                case 33: // 柱塞泵设置界面
+                case 32: // 柱塞泵设置界面
                 {
                     plungerPumpScreen.ButtonEvent_Handler(msg, control_id);
                 }
@@ -4115,6 +4105,50 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                             SetTextValue(screen_id, control_id, RunTemp); // 显示
                         }
                     }
+                    else if (control_id == 37) // 进缸电机复位速度
+                    {
+                        My_I2C.WriteTwoByte(Add_JGRST, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_JGRST);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.JGRST = MyDacai.RunTemp;                       //
+                    }
+                    else if (control_id == 44) // 出缸电机复位速度
+                    {
+                        My_I2C.WriteTwoByte(Add_CGRST, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_CGRST);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.CGRST = MyDacai.RunTemp;                       //
+                    }
+
+                    else if (control_id == 38) // 进缸工作速度
+                    {
+                        My_I2C.WriteTwoByte(Add_JGSPD, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_JGSPD);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.JGSPD = MyDacai.RunTemp;                       //
+                    }
+                    else if (control_id == 45) // 出缸工作速度
+                    {
+                        My_I2C.WriteTwoByte(Add_CGSPD, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_CGSPD);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.CGSPD = MyDacai.RunTemp;                       //
+                    }
+
+                    else if (control_id == 40) // 进缸-出位置
+                    {
+                        My_I2C.WriteTwoByte(Add_JGEND, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_JGEND);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.JGEND = MyDacai.RunTemp;                       //
+                    }
+                    else if (control_id == 46) // 出缸-出位置
+                    {
+                        My_I2C.WriteTwoByte(Add_CGEND, MyDacai.RunTemp);      // 写
+                        MyDacai.RunTemp = My_I2C.ReadTwoByte(Add_CGEND);      // 读
+                        MyDacai.SetTextValue(screen_id, control_id, MyDacai.RunTemp); // 显示
+                        MyData.CGEND = MyDacai.RunTemp;                       //
+                    }
                     break;
                 }
                 case 14: // 程序步骤详情
@@ -4316,55 +4350,7 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     break;
                 }
-                case 32: // 进出缸电机配置界面
-                {
-                    if (control_id == 2) // 进缸电机复位速度
-                    {
-                        My_I2C.WriteTwoByte(Add_JGRST, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_JGRST);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.JGRST = RunTemp;                       //
-                    }
-                    else if (control_id == 4) // 出缸电机复位速度
-                    {
-                        My_I2C.WriteTwoByte(Add_CGRST, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_CGRST);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.CGRST = RunTemp;                       //
-                    }
-
-                    else if (control_id == 6) // 进缸工作速度
-                    {
-                        My_I2C.WriteTwoByte(Add_JGSPD, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_JGSPD);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.JGSPD = RunTemp;                       //
-                    }
-                    else if (control_id == 8) // 出缸工作速度
-                    {
-                        My_I2C.WriteTwoByte(Add_CGSPD, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_CGSPD);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.CGSPD = RunTemp;                       //
-                    }
-
-                    else if (control_id == 10) // 进缸-出位置
-                    {
-                        My_I2C.WriteTwoByte(Add_JGEND, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_JGEND);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.JGEND = RunTemp;                       //
-                    }
-                    else if (control_id == 12) // 出缸-出位置
-                    {
-                        My_I2C.WriteTwoByte(Add_CGEND, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_CGEND);      // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.CGEND = RunTemp;                       //
-                    }
-                    break;
-                }
-                case 33: // 柱塞泵配置界面
+                case 32: // 柱塞泵配置界面
                 {
                     if (control_id == 5) // 出胶速度
                     {

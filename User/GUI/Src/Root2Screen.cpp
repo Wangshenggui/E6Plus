@@ -34,10 +34,6 @@ void Root2Screen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     {
         Roor1_Flag = 0;
     }
-    else if (control_id == 31) // 进出缸配置
-    {
-        Roor1_Flag = 0;
-    }
 }
 
 // 弹窗处理
@@ -200,17 +196,32 @@ void Root2Screen::HandleMotorPopup(uint16_t screen_id, PCTRL_MSG msg, u8 control
             BengLeftM11(1);
         }
     }
-    else if (control_id == 25) // 泵2正转补水  正转---M20(1)M21(0)
+    else if (control_id == 25) // 进缸测试
     {
-        if (msg->param[1] == 1) // 按键被按下
+        // 在里面
+        if (!MOT[MOTOJG].Rst_Read())
         {
-            BengRightM20(1);
-            BengRightM21(0);
+            // 缸-出
+            MOT[MOTOJG].Ctrl_Set(MyData.JGEND, MyData.JGSPD, 3);
         }
-        else // 刹车停止  刹车---M20(1)M21(1)
+        else // 在外面
         {
-            BengRightM20(1);
-            BengRightM21(1);
+            // 缸-入，确保进缸到位
+            MOT[MOTOJG].Ctrl_Set(-0x7FFFFFFF, MyData.JGRST, 3);
+        }
+    }
+    else if (control_id == 47) // 出缸测试
+    {
+        // 在里面
+        if (!MOT[MOTOCG].Rst_Read())
+        {
+            // 缸-出
+            MOT[MOTOCG].Ctrl_Set(MyData.CGEND, MyData.CGSPD, 3);
+        }
+        else // 在外面
+        {
+            // 缸-入，确保进缸到位
+            MOT[MOTOCG].Ctrl_Set(-0x7FFFFFFF, MyData.CGRST, 3);
         }
     }
     else if (control_id == 26) // 泵2反转排水  反转---M20(0)M21(1)
