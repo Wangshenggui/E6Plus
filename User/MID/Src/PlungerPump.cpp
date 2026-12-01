@@ -456,17 +456,29 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                     // 排空了
                     if (ppump->clean_volume <= 0)
                     {
-                        MyDacai.SetTextValue(2, 96, (uint8_t *)"清洗完成");
-                        MyDacai.SetTextValue(32, 17, (uint8_t *)"清洗完成");
-                        // 标记，清洗过后，不要自动填充
-                        ppump->lase_state = ppump->state;
-                        ppump->clean_state = 0;
-                        ppump->state = PLUNGER_PUMP_STATE_IDLE;
+                        ppump->clean_state++;
+                        // 充二甲苯浸泡
+                        PlungerPump_Fill(&plungerPump_struct, PPumpSourceXYLENE, 5000);
+                        MyDacai.SetTextValue(2, 96, (uint8_t *)"充二甲苯...");
+                        MyDacai.SetTextValue(32, 17, (uint8_t *)"充二甲苯浸泡...");
                     }
                     else
                     {
                         ppump->clean_state = 1;  // 从 case 1 开始（充二甲苯）
                     }
+                }
+            }
+            break;
+            case(4):
+            {
+                if (!MOT[MOTOZSB].Get_States())
+                {
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"清洗完成");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"清洗完成");
+                    // 标记，清洗过后，不要自动填充
+                    ppump->lase_state = ppump->state;
+                    ppump->clean_state = 0;
+                    ppump->state = PLUNGER_PUMP_STATE_IDLE;
                 }
             }
             break;
