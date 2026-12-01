@@ -120,7 +120,17 @@ void ProgramScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     {
         if (!Modify_flag) // 没有程序运行
         {
-            if (MyDacai.DeleProg < 2)
+            static uint32_t last_tick = 0;   // 上次点击时刻(ms)
+
+            uint32_t now = HAL_GetTick();
+
+            if (MyDacai.DeleProg > 0 && (now - last_tick) > 1000)
+            {
+                MyDacai.DeleProg = 0;
+            }
+            last_tick = now;                 // 记录本次点击时刻
+
+            if (MyDacai.DeleProg < 1)
             {
                 MyDacai.DeleProg++;
             }
@@ -129,13 +139,13 @@ void ProgramScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
                 if (MyRanseMsg.Prog_Index > 0)
                 {
                     MyDacai.DeleProg = 0;
-                    MyDacai.SetTextValue(1, 20 + MyRanseMsg.Prog_Index, (uint8_t *)"请设置"); // 程序名称
-                    MyDacai.SetTextValue(1, 40 + MyRanseMsg.Prog_Index, (uint8_t *)"   ");    // 步骤数目
-                    MyDacai.SetTextValue(1, 60 + MyRanseMsg.Prog_Index, (uint8_t *)"   ");    // 步骤总时间
+                    MyDacai.SetTextValue(1, 20 + MyRanseMsg.Prog_Index, (uint8_t *)"请设置");
+                    MyDacai.SetTextValue(1, 40 + MyRanseMsg.Prog_Index, (uint8_t *)"   ");
+                    MyDacai.SetTextValue(1, 60 + MyRanseMsg.Prog_Index, (uint8_t *)"   ");
                     MyDacai.SetButtonValue(1, MyRanseMsg.Prog_Index, 0);
-                    // 先读取选择当前按下的位置对于的ID,删除对应的扇区
-                    My_Flash.W25QXX_Erase_Sector(MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1); // 擦除当前程序的扇区
-                    // 刷新程序列表
+
+                    My_Flash.W25QXX_Erase_Sector(MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1);
+
                     MyRanseMsg.DacaiprogRead();
                     MyRanseMsg.Prog_Index = 0;
                 }

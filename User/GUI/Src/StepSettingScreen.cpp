@@ -67,26 +67,31 @@ void StepSettingScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 8) // 删除
     {
-        if (!Modify_flag) // 没有程序运行
+        if (!Modify_flag)
         {
-            if (MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount > StepALL)
+            uint8_t prog = MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1;
+
+            if (MyRanseMsg.MyProg[prog].ProgData.StepCount > StepALL)
+                MyRanseMsg.MyProg[prog].ProgData.StepCount = 0;
+
+            uint8_t idx = MyDacai.StepPage * 16 + MyDacai.SelectStep;  // ★ 要删的下标
+            uint8_t cnt = MyRanseMsg.MyProg[prog].ProgData.StepCount;
+
+            if (idx < cnt)   // ★ 只能删已存在的步骤
             {
-                MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount = 0;
+                for (uint8_t i = idx; i < cnt - 1; i++)
+                {
+                    MyRanseMsg.MyProg[prog].ProgData.StepList[i] =
+                        MyRanseMsg.MyProg[prog].ProgData.StepList[i + 1];
+                    MyRanseMsg.MyProg[prog].ProgData.StepList[i].StepID--;
+                }
+                MyRanseMsg.MyProg[prog].ProgData.StepCount--;
             }
-            for (MyDacai.Tempi = MyDacai.SelectStep + MyDacai.StepPage * 16; MyDacai.Tempi < (MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount - 1); MyDacai.Tempi++)
-            {
-                MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepList[MyDacai.Tempi] = MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepList[MyDacai.Tempi + 1];
-                // 自身ID--
-                MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepList[MyDacai.Tempi].StepID--;
-            }
-            if (MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount > 0)
-            {
-                MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount--;
-            }
-            MyDacai.SetScreen(14); // 程序步骤详情
-            // 刷新一下当前页面数据
-            MyRanseMsg.SHowStepList(MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1, MyDacai.StepPage, MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount);
-            My_BEEP.Blink(5, 8, 1); // 提示一下
+
+            MyDacai.SetScreen(14);
+            MyRanseMsg.SHowStepList(prog, MyDacai.StepPage,
+                                    MyRanseMsg.MyProg[prog].ProgData.StepCount);
+            My_BEEP.Blink(5, 8, 1);
         }
     }
     else if (control_id == 9) // 返回

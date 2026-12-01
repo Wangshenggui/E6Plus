@@ -69,68 +69,61 @@ void StepDetailScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
             MyDacai.SetScreen(1);                                                                                           // 显示
         }
     }
-    else if (control_id >= 26) // 选中的行号
+    else if (control_id >= 26) // 选中的行号（控件26~41，每页16行）
     {
-        MyDacai.StepPage = control_id - 26;
-        if (MyDacai.StepPage > 16)
-        {
-            MyDacai.StepPage = 0;
-        }
+        uint8_t row  = control_id - 26;      // 页内行号 0~15
+        if (row >= 16) row = 0;              // 防误点
+        MyDacai.SelectStep = row;            // ★ 关键：记录行号
+        // MyDacai.StepPage 保持不变，只在翻页时改
+
+        uint8_t prog = MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1;
+        uint8_t idx  = MyDacai.StepPage * 16 + row;   // 全局步骤下标
+
         MyDacai.SetScreen(15); // 显示步骤设置界面
-        // 先判断总步数不能超过48步
-        if (MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount < StepALL)
+
+        if (MyRanseMsg.MyProg[prog].ProgData.StepCount < StepALL)
         {
-            // 判断一下选择的步骤数和总步数做下对比
-            if ((MyDacai.StepPage + MyDacai.StepPage * 16) < MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount) // 小于总步数
+            if (idx < MyRanseMsg.MyProg[prog].ProgData.StepCount)   // 已有步骤
             {
-                MyDacai.TempStr = MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepList[MyDacai.StepPage + MyDacai.StepPage * 16]; // 填充缓存
+                MyDacai.TempStr = MyRanseMsg.MyProg[prog].ProgData.StepList[idx];
             }
-            else
+            else                                                    // 新增空步骤
             {
-                MyDacai.TempStr.StepID = MyRanseMsg.MyProg[MyRanseMsg.ProgButton[MyRanseMsg.Prog_Index - 1] - 1].ProgData.StepCount + 1;
+                MyDacai.TempStr.StepID = MyRanseMsg.MyProg[prog].ProgData.StepCount + 1;
                 strcpy((char *)MyDacai.TempStr.Name, (char *)"请设置");
-                MyDacai.TempStr.Mode = 0;
-                MyDacai.TempStr.Time = 0;
-                MyDacai.TempStr.Jiao = 0;
+                MyDacai.TempStr.Mode  = 0;
+                MyDacai.TempStr.Time  = 0;
+                MyDacai.TempStr.Jiao  = 0;
                 MyDacai.TempStr.SHuai = 0;
-                MyDacai.TempStr.LiYe = 3;
+                MyDacai.TempStr.LiYe  = 3;
             }
         }
-        else // 如果都大于总步数了
+        else // 已达48步上限
         {
             MyDacai.TempStr.StepID = 1;
             strcpy((char *)MyDacai.TempStr.Name, (char *)"请设置");
-            MyDacai.TempStr.Mode = 0;
-            MyDacai.TempStr.Time = 0;
-            MyDacai.TempStr.Jiao = 0;
+            MyDacai.TempStr.Mode  = 0;
+            MyDacai.TempStr.Time  = 0;
+            MyDacai.TempStr.Jiao  = 0;
             MyDacai.TempStr.SHuai = 0;
-            MyDacai.TempStr.LiYe = 3;
+            MyDacai.TempStr.LiYe  = 3;
         }
-        MyDacai.SetTextValue(15, 14, MyDacai.TempStr.StepID); // 程序ID
-        MyDacai.SetTextValue(15, 15, MyDacai.TempStr.Name);   // 当前步骤试剂名
-        if (MyDacai.TempStr.Mode == 0)                        // 普通的
-        {
+
+        MyDacai.SetTextValue(15, 14, MyDacai.TempStr.StepID);
+        MyDacai.SetTextValue(15, 15, MyDacai.TempStr.Name);
+        if (MyDacai.TempStr.Mode == 0)
             MyDacai.SetTextValue(15, 16, (uint8_t *)"普通");
-        }
-        else if (MyDacai.TempStr.Mode == 1) // 优先的
-        {
+        else if (MyDacai.TempStr.Mode == 1)
             MyDacai.SetTextValue(15, 16, (uint8_t *)"优先");
-        }
-        else if (MyDacai.TempStr.Mode == 2) // 精确的
-        {
+        else if (MyDacai.TempStr.Mode == 2)
             MyDacai.SetTextValue(15, 16, (uint8_t *)"精确");
-        }
-        MyDacai.SetTextValue(15, 17, MyDacai.TempStr.Time);  // 当前步骤运行时间
-        MyDacai.SetTextValue(15, 18, MyDacai.TempStr.Jiao);  // 当前步骤搅拌次数
-        MyDacai.SetTextValue(15, 19, MyDacai.TempStr.SHuai); // 当前步骤甩片次数
+        MyDacai.SetTextValue(15, 17, MyDacai.TempStr.Time);
+        MyDacai.SetTextValue(15, 18, MyDacai.TempStr.Jiao);
+        MyDacai.SetTextValue(15, 19, MyDacai.TempStr.SHuai);
         if (MyDacai.TempStr.LiYe == 0)
-        {
-            MyDacai.SetTextValue(15, 20, (uint8_t *)"不沥液"); // 当前步骤沥液速度
-        }
+            MyDacai.SetTextValue(15, 20, (uint8_t *)"不沥液");
         else
-        {
-            MyDacai.SetTextValue(15, 20, MyDacai.TempStr.LiYe); // 当前步骤沥液速度
-        }
-        My_BEEP.Blink(5, 8, 1); // 提示一下
+            MyDacai.SetTextValue(15, 20, MyDacai.TempStr.LiYe);
+        My_BEEP.Blink(5, 8, 1);
     }
 }

@@ -16,29 +16,62 @@ void RanseMsg::ProgUniRead(uint8_t Prog)
 **写程序，最多20个程序
 **此处做一下处理，重新筛选一下程序
 **************************************************/
+static void NameToBuf(const uint8_t *name, char *buf, size_t bufSize, size_t maxLen)
+{
+    size_t n = 0;
+    while (n < bufSize - 1 && n < maxLen && name[n] != '\0')
+    {
+        buf[n] = (char)name[n];
+        n++;
+    }
+    buf[n] = '\0';
+
+    while (n > 0)
+    {
+        char c = buf[n - 1];
+        if (c == ' ' || c == '\r' || c == '\n' || c == '\t')
+            buf[--n] = '\0';
+        else
+            break;
+    }
+}
+
 void RanseMsg::ProgUniWrite(uint8_t Prog)
 {
     if (Prog > 19)
-    {
-        return; // 防止溢出
-    }
+        return;
 
     uint16_t stepCnt = MyRanseMsg.MyProg[Prog].ProgData.StepCount;
-    uint16_t List_Stop_Num = stepCnt; // 默认：不截断
+    if (stepCnt == 0)
+        return;
+
+    int32_t idxTransfer = -1;
+    int32_t idxOutTank = -1;
 
     for (uint16_t i = 0; i < stepCnt; i++)
     {
-        if (!strcmp((char *)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, (char *)"转运车") || !strcmp((char *)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, (char *)"出缸"))
-        {
-            List_Stop_Num = i; // 记录“最后一个”匹配位置，不 break
-        }
+        char name[32];
+        NameToBuf((const uint8_t *)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name,
+                  name, sizeof(name), 16);
+
+        // 直接用原始名称比较，不经过 NameToBuf 处理
+        if (!strcmp((const char *)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, "转运车"))
+            idxTransfer = i;
+        if (!strcmp((const char *)MyRanseMsg.MyProg[Prog].ProgData.StepList[i].Name, "出缸"))
+            idxOutTank = i;
     }
 
-    if (List_Stop_Num < stepCnt) // 命中了才截断
+    if (idxOutTank < 0)
+        return; // 没出缸：不写，避免静默写入不合规程序
+
+    if (idxTransfer >= 0 && idxOutTank == idxTransfer + 1)
     {
-        MyRanseMsg.MyProg[Prog].ProgData.StepCount = List_Stop_Num + 1; // 保留到命中步（含）
+        MyRanseMsg.MyProg[Prog].ProgData.StepCount = idxOutTank + 1; // 转运车+出缸
     }
-    // 没命中：StepCount 保持原值，不截断
+    else
+    {
+        MyRanseMsg.MyProg[Prog].ProgData.StepCount = idxOutTank + 1; // 只有出缸
+    }
 
     MyRanseMsg.MyProg[Prog].ProgData.TimeAll = 0;
     for (uint16_t i = 0; i < MyRanseMsg.MyProg[Prog].ProgData.StepCount; i++)
@@ -86,17 +119,17 @@ void RanseMsg::Reagent_list()
     strcpy((char *)MyRanseMsg.MyGang.GangData[3].Name, Reag[36]);  // 缸4    二甲苯2
     strcpy((char *)MyRanseMsg.MyGang.GangData[4].Name, Reag[0]);   // 缸5    进缸
     strcpy((char *)MyRanseMsg.MyGang.GangData[5].Name, Reag[29]);  // 缸6    85%乙醇1
-    strcpy((char *)MyRanseMsg.MyGang.GangData[6].Name, Reag[5]);   // 缸7    水洗
-    strcpy((char *)MyRanseMsg.MyGang.GangData[7].Name, Reag[5]);   // 缸8    水洗
+    strcpy((char *)MyRanseMsg.MyGang.GangData[6].Name, Reag[26]);   // 缸7    95%乙醇2
+    strcpy((char *)MyRanseMsg.MyGang.GangData[7].Name, Reag[27]);   // 缸8    95%乙醇3
     strcpy((char *)MyRanseMsg.MyGang.GangData[8].Name, Reag[6]);   // 缸9    苏木素
     strcpy((char *)MyRanseMsg.MyGang.GangData[9].Name, Reag[25]);  // 缸10  95%乙醇1
-    strcpy((char *)MyRanseMsg.MyGang.GangData[10].Name, Reag[26]); // 缸11  95%乙醇2
-    strcpy((char *)MyRanseMsg.MyGang.GangData[11].Name, Reag[27]); // 缸12   95%乙醇3
+    strcpy((char *)MyRanseMsg.MyGang.GangData[10].Name, Reag[5]); // 缸11  水洗
+    strcpy((char *)MyRanseMsg.MyGang.GangData[11].Name, Reag[5]); // 缸12   水洗
     strcpy((char *)MyRanseMsg.MyGang.GangData[12].Name, Reag[9]);  // 缸13   伊红
     strcpy((char *)MyRanseMsg.MyGang.GangData[13].Name, Reag[35]); // 缸14   二甲苯1
     strcpy((char *)MyRanseMsg.MyGang.GangData[14].Name, Reag[11]); // 缸15  分化
     strcpy((char *)MyRanseMsg.MyGang.GangData[15].Name, Reag[19]); // 缸16   100%乙醇1
-    strcpy((char *)MyRanseMsg.MyGang.GangData[16].Name, Reag[13]); // 缸17   反蓝
+    strcpy((char *)MyRanseMsg.MyGang.GangData[16].Name, Reag[13]); // 缸17   返蓝
     strcpy((char *)MyRanseMsg.MyGang.GangData[17].Name, Reag[1]);  // 缸18   出缸
     strcpy((char *)MyRanseMsg.MyGang.GangData[18].Name, Reag[1]);  // 缸19   出缸
 }
@@ -299,8 +332,7 @@ void RanseMsg::First_boot()
     ************************************************************/
     MyRanseMsg.MyProg[0].ProgData.IDVlaue = 1;                     // 程序编号
     strcpy((char *)MyRanseMsg.MyProg[0].ProgData.Name, ProgName1); // 程序名称
-    MyRanseMsg.MyProg[0].ProgData.StepCount = 16;                  // 步骤数目
-    MyRanseMsg.MyProg[0].ProgData.TimeAll = 401;                   // 染色总时间
+    MyRanseMsg.MyProg[0].ProgData.StepCount = 17;                  // 步骤数目
 
     // 步骤配置表：试剂名称, 模式(0=普通 1=优先 2=精确), 时间, 搅拌, 甩片, 沥液速度
     struct
@@ -311,7 +343,7 @@ void RanseMsg::First_boot()
         uint8_t jiao;
         uint8_t shuai;
         uint8_t liye;
-    } stepConfig[] = {
+    } stepConfig1[] = {
         {"95%乙醇1", 1, 3, 1, 0, 3},   // 步骤1
         {"水洗", 1, 20, 1, 0, 3},      // 步骤2
         {"苏木素", 2, 60, 1, 0, 3},    // 步骤3
@@ -328,18 +360,84 @@ void RanseMsg::First_boot()
         {"二甲苯1", 1, 60, 1, 0, 3},   // 步骤14
         {"二甲苯2", 1, 60, 1, 0, 3},   // 步骤15
         {"转运车", 0, 1, 0, 0, 3},     // 步骤16
+        // 试剂名称, 模式(0=普通 1=优先 2=精确), 时间, 搅拌, 甩片, 沥液速度
+        {"出缸", 0, 0, 0, 0, 0}, // 步骤17
     };
 
+    uint32_t total1 = 0;
     // 循环设置所有步骤
-    for (uint8_t i = 0; i < 16; i++)
+    for (uint8_t i = 0; i < MyRanseMsg.MyProg[0].ProgData.StepCount; i++)
     {
+        total1 += stepConfig1[i].time;
         SetProgramStep(
-            0, i, stepConfig[i].reagent, stepConfig[i].mode, stepConfig[i].time,
-            stepConfig[i].jiao, stepConfig[i].shuai, stepConfig[i].liye);
+            0, i, stepConfig1[i].reagent, stepConfig1[i].mode, stepConfig1[i].time,
+            stepConfig1[i].jiao, stepConfig1[i].shuai, stepConfig1[i].liye);
     }
+    MyRanseMsg.MyProg[0].ProgData.TimeAll = total1; // 染色总时间
 
     // 储存程序1到flash第一扇区
     My_Flash.W25QXX_Write(MyRanseMsg.MyProg[0].U8Data, 0 * 4096, 1500);
+    //////////////////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////////////////
+    char ProgName2[20] = "HE染色";
+    /***********************************************************
+    程序HE - 使用数据驱动方式配置
+    ************************************************************/
+    MyRanseMsg.MyProg[1].ProgData.IDVlaue = 2;                     // 程序编号
+    strcpy((char *)MyRanseMsg.MyProg[1].ProgData.Name, ProgName2); // 程序名称
+    MyRanseMsg.MyProg[1].ProgData.StepCount = 23;                  // 步骤数目
+    MyRanseMsg.MyProg[1].ProgData.TimeAll = 2845;                   // 染色总时间
+
+    // 步骤配置表：试剂名称, 模式(0=普通 1=优先 2=精确), 时间, 搅拌, 甩片, 沥液速度
+    struct
+    {
+        const char *reagent;
+        uint8_t mode;
+        uint16_t time;
+        uint8_t jiao;
+        uint8_t shuai;
+        uint8_t liye;
+    } stepConfig2[] = {
+        {"烤缸",      0, 5*60, 0, 0, 3},       // 步骤1
+        {"二甲苯1",   0, 5*60, 1, 0, 3},   // 步骤2
+        {"二甲苯2",   0, 5*60, 1, 0, 3},   // 步骤3
+        {"100%乙醇1", 0, 120, 1, 0, 3}, // 步骤4
+        {"100%乙醇2", 0, 120, 1, 0, 3},  // 步骤5
+        {"95%乙醇1",  0, 60, 1, 0, 3},  // 步骤6
+        {"85%乙醇1",  0, 60, 1, 0, 3},   // 步骤7
+        {"水洗",      0, 60, 1, 0, 3},      // 步骤8
+        {"苏木素",    2, 8*60, 1, 0, 3},    // 步骤9
+        {"水洗",      0, 120, 1, 0, 3},      // 步骤10
+        {"分化液",    2, 5, 1, 0, 3},    // 步骤11
+        {"水洗",      0, 5*60, 1, 0, 3},      // 步骤12
+        {"返蓝液",    2, 20, 1, 0, 3},    // 步骤13
+        {"水洗",      0, 5*60, 1, 0, 3},      // 步骤14
+        {"95%乙醇2",  2, 20, 1, 0, 3},  // 步骤15
+        {"伊红",      2, 20, 1, 0, 3},       // 步骤16
+        // 试剂名称, 模式(0=普通 1=优先 2=精确), 时间, 搅拌, 甩片, 沥液速度
+        {"95%乙醇3",  2, 20, 1, 0, 3},  // 步骤17
+        {"100%乙醇3", 1, 60, 1, 0, 3}, // 步骤18
+        {"100%乙醇4", 0, 60, 1, 0, 3}, // 步骤19
+        {"二甲苯4",   0, 60, 1, 0, 3},   // 步骤20
+        {"二甲苯5",   0, 60, 1, 0, 3},   // 步骤21
+        {"转运车",    0, 0, 0, 0, 3},    // 步骤22
+        {"出缸",      0, 0, 0, 0, 0},      // 出缸23
+    };
+
+    uint32_t total2 = 0;
+    // 循环设置所有步骤
+    for (uint8_t i = 0; i < MyRanseMsg.MyProg[1].ProgData.StepCount; i++)
+    {
+        total2 += stepConfig2[i].time;
+        SetProgramStep(
+            1, i, stepConfig2[i].reagent, stepConfig2[i].mode, stepConfig2[i].time,
+            stepConfig2[i].jiao, stepConfig2[i].shuai, stepConfig2[i].liye);
+    }
+    MyRanseMsg.MyProg[1].ProgData.TimeAll = total2; // 染色总时间
+
+    // 储存程序1到flash第一扇区
+    My_Flash.W25QXX_Write(MyRanseMsg.MyProg[1].U8Data, 1 * 4096, 1500);
 }
 /**************************************************
 **第一次启动，将所有的数据保存一边
@@ -3401,7 +3499,7 @@ void RanseMsg::MoveGoto(void)
                 {
                     MyHand.StepXTemp = 0;
                 }
-                MyHand.StepXTemp = MyRanseMsg.SYS_GANG[MyHand.HandOld].X + MyData.X_ZHA_DIS + MyData.X_ZQ_GAIN;
+                // MyHand.StepXTemp = MyRanseMsg.SYS_GANG[MyHand.HandOld].X + MyData.X_ZHA_DIS + MyData.X_ZQ_GAIN;
                 MOT[MOTX].SetMotRPulFlag = 0;
                 MOT[MOTX].SetMotRPul(RunPUL, 0x00, MyHand.StepXTemp); // 运动PUL   607A    MyHand.StepXTemp
                 Goto++;
@@ -7234,7 +7332,7 @@ void RanseMsg::CZTest(void)
                 // 清除小车动画帧
                 MyDacai.AnimationPlayFrame(2, 1, 0);
                 // Ranse_Count_Num--; // 染色执行计数减少
-                CanWork = 0;       // 重置状态
+                CanWork = 0; // 重置状态
                 CZtest = 0;
             }
         }
@@ -8618,7 +8716,7 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                         {
                             TempSW = MyProg[MyProgRun[PTList[Tempi]].progNum - 1].ProgData.StepList[MyProgRun[PTList[Tempi]].nowStep].Gang - 1; // 当前步骤信息
                                                                                                                                                 // 判断最后一步是否是小车，如果是判断是否在水平位置
-                            
+
                             static bool flag1 = false;
                             static bool flag2 = false;
                             // 架子被占用（JIAZI1_IN为低表示有架子）
@@ -8626,9 +8724,9 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                             {
                                 MyZhan[17].Zhan = 0xFF;
                                 MyZhan[17].InUse = 0xFF;
-                                if(flag1 == false)
+                                if (flag1 == false)
                                 {
-                                    MyDacai.AnimationPlayFrame(2, 1 + 17, 1);          // 占用
+                                    MyDacai.AnimationPlayFrame(2, 1 + 17, 1); // 占用
                                     flag1 = true;
                                 }
                             }
@@ -8636,7 +8734,7 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                             {
                                 MyZhan[17].Zhan = 0;
                                 MyZhan[17].InUse = 0;
-                                if(flag1 == true)
+                                if (flag1 == true)
                                 {
                                     MyDacai.AnimationPlayFrame(2, 1 + 17, 0);
                                     flag1 = false;
@@ -8648,9 +8746,9 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                             {
                                 MyZhan[18].Zhan = 0xFF;
                                 MyZhan[18].InUse = 0xFF;
-                                if(flag2 == false)
+                                if (flag2 == false)
                                 {
-                                    MyDacai.AnimationPlayFrame(2, 1 + 18, 1);          // 占用
+                                    MyDacai.AnimationPlayFrame(2, 1 + 18, 1); // 占用
                                     flag2 = true;
                                 }
                             }
@@ -8658,13 +8756,13 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                             {
                                 MyZhan[18].Zhan = 0;
                                 MyZhan[18].InUse = 0;
-                                if(flag2 == true)
+                                if (flag2 == true)
                                 {
                                     MyDacai.AnimationPlayFrame(2, 1 + 18, 0);
                                     flag2 = false;
                                 }
-                            }                
-                                                                                                                                TempSW = FindChack(TempSW, MyProgRun[PTList[Tempi]].serial);
+                            }
+                            TempSW = FindChack(TempSW, MyProgRun[PTList[Tempi]].serial);
                             if (TempSW != 0xFF)
                             {
                                 MyZhan[TempSW].InUse = MyProgRun[PTList[Tempi]].serial; // 内部占用
@@ -8689,7 +8787,6 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                                     Water_OpenFlag = 1;
                                 }
 
-                                
                                 // 特殊处理：判断是否是出缸，需要检查硬件占用
                                 // 如果是17号出缸，检查出缸到位信号和架子占用
                                 if (TempSW == 17)
@@ -8700,7 +8797,7 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                                         break;
                                     }
                                 }
-                                
+
                                 // 如果是18号出缸，检查出缸到位信号和架子占用
                                 if (TempSW == 18)
                                 {
@@ -8710,7 +8807,6 @@ void RanseMsg::ProgWork(void) // 未被占用 或者 被自己占用
                                         break;
                                     }
                                 }
-                                
 
                                 MyHand.HandNow = MyProgRun[PTList[Tempi]].nowGang; // 从这里拿走
                                                                                    // 第一步的话 在创建程序时赋值初始缸位
@@ -9609,7 +9705,7 @@ void RanseMsg::RanseIN_Test(void)
         MyDacai.SetTextValue(12, 9, MOT[MOTZ].Code);
         delay_ms(200);
         // 试剂1水阀浮子
-        delay_ms(100);   // 延时10ms判断状态
+        delay_ms(100); // 延时10ms判断状态
         // if (!SJ_FUZI_IN) // 试剂1浮球
         // {
         //     MyDacai.AnimationPlayFrame(12, 29, 1);
