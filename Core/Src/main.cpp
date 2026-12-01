@@ -1677,7 +1677,7 @@ void OpenShowData(void)
     plungerPump_struct.spraySpeed = My_I2C.ReadOneByte(Add_SPRAYSPEED); // 柱塞泵喷胶速度
     plungerPump_struct.fillSpeed = My_I2C.ReadOneByte(Add_FILLSPEED);     // 柱塞泵吸胶速度
     LiquidType = My_I2C.ReadOneByte(ADDR_PP_LIQUID_TYPE);
-    CleanCount = My_I2C.ReadOneByte(ADDR_PP_CLEAN_COUNT);
+    CleanVolume = My_I2C.ReadOneByte(ADDR_PP_CLEAN_VOLUME);
     // if(LiquidType == 1)
     // {
     //     plungerPump_struct.liquidType
@@ -1686,7 +1686,7 @@ void OpenShowData(void)
 
     MyDacai.SetTextValue(32, 5, plungerPump_struct.spraySpeed);
     MyDacai.SetTextValue(32, 13, plungerPump_struct.fillSpeed);
-    MyDacai.SetTextValue(32, 20, CleanCount);
+    MyDacai.SetTextValue(32, 20, CleanVolume);
 
     // 小车电机
     MyData.CARRST = My_I2C.ReadOneByte(Add_CARRST); // 小车电机复位速度

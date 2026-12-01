@@ -4372,12 +4372,12 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         plungerPump_struct.fillSpeed = RunTemp;                       //
                     }
-                    else if (control_id == 20) // 清洗次数
+                    else if (control_id == 20) // 清洗容量
                     {
-                        My_I2C.WriteOneByte(ADDR_PP_CLEAN_COUNT, RunTemp);      // 写
-                        RunTemp = My_I2C.ReadOneByte(ADDR_PP_CLEAN_COUNT);      // 读
+                        My_I2C.WriteOneByte(ADDR_PP_CLEAN_VOLUME, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(ADDR_PP_CLEAN_VOLUME);      // 读
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        CleanCount = RunTemp;                       //
+                        CleanVolume = RunTemp;                       //
                     }
                     break;
                 }

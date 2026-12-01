@@ -23,7 +23,7 @@ extern "C"
 2:树胶
 */
 extern uint8_t LiquidType;
-extern uint8_t CleanCount;
+extern uint8_t CleanVolume;
 
     /* 柱塞泵状态枚举 */
     typedef enum
@@ -62,7 +62,7 @@ extern uint8_t CleanCount;
         uint8_t fill_state;      // 填充子状态机
         uint8_t recovery_state;     // 回收子状态机
         uint8_t clean_state;     // 清洗子状态机
-        uint8_t clean_count;    // 清洗次数
+        uint32_t clean_volume;    // 清洗体积
         uint8_t dispensing_state;    // 排出子状态机
     } PlungerPump_Structure;
     extern PlungerPump_Structure plungerPump_struct;
