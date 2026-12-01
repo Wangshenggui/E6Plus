@@ -1696,8 +1696,8 @@ void OpenShowData(void)
     MyData.CAREND = My_I2C.ReadTwoByte(Add_CAREND); // 小车工作位置
     MyDacai.SetTextValue(11, 20, MyData.CAREND);    //
     // ROOT2染色X Y Z 配置
-    MyData.XREST = My_I2C.ReadTwoByte(Add_XREST);             // X电机复位值
-    MyDacai.SetTextValue1(12, 10, MyData.XREST);              //
+    MyData.X_ACC = My_I2C.ReadTwoByte(Add_X_ACC);             // X电机复位值
+    MyDacai.SetTextValue1(12, 10, MyData.X_ACC);              //
     MyData.X_EMPTY_SPD = My_I2C.ReadTwoByte(Add_X_EMPTY_SPD); // X电机空架速度
     MyDacai.SetTextValue1(12, 11, MyData.X_EMPTY_SPD);        //
     MyData.X_OCC_SPD = My_I2C.ReadTwoByte(Add_X_OCC_SPD);     // 电机带架速度
@@ -1708,14 +1708,14 @@ void OpenShowData(void)
     MyDacai.SetTextValue1(12, 14, MyData.X_ZHA_DIS);          //
     MyData.X_ZQ_GAIN = My_I2C.ReadTwoByte(Add_X_ZQ_GAIN);     // X电机抓取距离补偿
     MyDacai.SetTextValue1(12, 32, MyData.X_ZQ_GAIN);          //
-    MyData.YREST = My_I2C.ReadTwoByte(Add_YREST);             // Y电机复位值
-    MyDacai.SetTextValue1(12, 15, MyData.YREST);              //
+    MyData.Y_ACC = My_I2C.ReadTwoByte(Add_Y_ACC);             // Y电机加速度
+    MyDacai.SetTextValue1(12, 15, MyData.Y_ACC);              //
     MyData.Y_EMPTY_SPD = My_I2C.ReadTwoByte(Add_Y_EMPTY_SPD); // Y电机空架速度
     MyDacai.SetTextValue1(12, 16, MyData.Y_EMPTY_SPD);        //
     MyData.Y_OCC_SPD = My_I2C.ReadTwoByte(Add_Y_OCC_SPD);     // Y电机带架速度
     MyDacai.SetTextValue1(12, 17, MyData.Y_OCC_SPD);          //
-    MyData.ZREST = My_I2C.ReadTwoByte(Add_ZREST);             // Z电机复位值
-    MyDacai.SetTextValue1(12, 18, MyData.ZREST);              //
+    MyData.Z_ACC = My_I2C.ReadTwoByte(Add_Z_ACC);             // Z电机加速度
+    MyDacai.SetTextValue1(12, 18, MyData.Z_ACC);              //
     MyData.Z_RUN_SPD = My_I2C.ReadTwoByte(Add_Z_RUN_SPD);     // Z电机空架速度
     MyDacai.SetTextValue1(12, 19, MyData.Z_RUN_SPD);          //
     MyData.Z_SLW_SPD = My_I2C.ReadTwoByte(Add_Z_SLW_SPD);     // Z电机带架速度

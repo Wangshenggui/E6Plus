@@ -514,16 +514,16 @@ void RanseMsg::First_Data_Boot() // 第一次开机将所有的数据保存一�
     My_I2C.WriteTwoByte(Add_CARSPD, 20);        // 小车电机速度
     My_I2C.WriteTwoByte(Add_CAREND, 6000);      // 小车终点位置
                                                 // ROOT2染色 X Y Z配置
-    My_I2C.WriteTwoByte(Add_XREST, 26000);      // X电机复位值
+    My_I2C.WriteTwoByte(Add_X_ACC, 26000);      // X电机加速度
     My_I2C.WriteTwoByte(Add_X_EMPTY_SPD, 6000); // X电机空架速度
     My_I2C.WriteTwoByte(Add_X_OCC_SPD, 6000);   // 电机带架速度
     My_I2C.WriteTwoByte(Add_X_ZHA_SPD, 120);    // X电机抓取速度
     My_I2C.WriteTwoByte(Add_X_ZHA_DIS, 800);    // X电机抓取距离
     My_I2C.WriteTwoByte(Add_X_ZQ_GAIN, 50);     // X电机抓取补偿
-    My_I2C.WriteTwoByte(Add_YREST, 9600);       // Y电机复位值
+    My_I2C.WriteTwoByte(Add_Y_ACC, 9600);       // Y电机加速度
     My_I2C.WriteTwoByte(Add_Y_EMPTY_SPD, 6000); // Y电机空架速度
     My_I2C.WriteTwoByte(Add_Y_OCC_SPD, 200);    // Y电机带架速度
-    My_I2C.WriteTwoByte(Add_ZREST, 6000);       // Z电机复位值
+    My_I2C.WriteTwoByte(Add_Z_ACC, 6000);       // Z电机加速度
     My_I2C.WriteTwoByte(Add_Z_RUN_SPD, 6000);   // Z电机空架速度
     My_I2C.WriteTwoByte(Add_Z_SLW_SPD, 6000);   // Z电机带架速度
     My_I2C.WriteTwoByte(Add_Z_LYWAIT, 2000);    // z电机沥液位置

@@ -1,5 +1,7 @@
 #include "features.h"
 
+
+extern DATA_Str MyData;			 // 电机配置结构体 喷胶等
 /*******************************************
 电机初始化
 **********************************************/
@@ -1326,48 +1328,72 @@ void MOTO::SetRegiste2F(u16 Reg, u8 index, u8 Data)
 // speed:速度
 void MOTO::SetMotSpeed(u16 Reg, u8 inde, u32 speed)
 {
-	switch (SetMotSpeedFlag)
-	{
-	case 0:
-	{
-		SetRegiste23(RunAcc, inde, 100000);	 // 加速度
-		SetRegiste23(RunDec, inde, 100000);	 // 减速度
-		SetRegiste23(RunQStop, inde, 50000); // 急停减速度
-		SetRegiste23(Reg, inde, speed);		 // 速度
+    u32 acc, dec, qstop;
 
-		SetMotSpeedFlag = 1;
-		SetMotSpeedSucFlag = 0;
-		Rx_SucFlag = 0;
-		break;
-	}
-	case 1:
-	{
-		if (!SetMotSpeedSucFlag)
-		{
-			Count_COM++;
-			if (Count_COM > 9000) /* 超时重发 */
-			{
-				Count_COM = 0;
-				SetMotSpeedFlag = 0;
-				Count_COM1++;
-				if (Count_COM1 > 10) /* 10 次不成功报警 */
-				{
-					Count_COM1 = 0;
-					My_BEEP.Blink(10, 28, 2);
-				}
-			}
-		}
-		else
-		{
-			SetMotSpeedFlag = 0;
-			Count_COM = 0;
-			Count_COM1 = 0;
-		}
-		break;
-	}
-	default:
-		break;
-	}
+    // 按电机地址给不同的加减速
+    switch (addr)
+    {
+    case MOTX: // X 轴
+        acc   = MyData.X_ACC;
+		dec = acc;
+		qstop = acc;
+        break;
+    case MOTY: // Y 轴
+        acc   = MyData.Y_ACC;
+		dec = acc;
+		qstop = acc;
+        break;
+    case MOTZ: // Z 轴
+        acc   = MyData.Z_ACC;
+		dec = acc;
+		qstop = acc;
+        break;
+    default:
+        break;
+    }
+
+    switch (SetMotSpeedFlag)
+    {
+    case 0:
+    {
+        SetRegiste23(RunAcc,   inde, acc);    // 加速度 6083
+        SetRegiste23(RunDec,   inde, dec);    // 减速度 6084
+        SetRegiste23(RunQStop, inde, qstop);  // 急停减速度 605A
+        SetRegiste23(Reg,      inde, speed);  // 速度 6081/6099
+
+        SetMotSpeedFlag = 1;
+        SetMotSpeedSucFlag = 0;
+        Rx_SucFlag = 0;
+        break;
+    }
+    case 1:
+    {
+        if (!SetMotSpeedSucFlag)
+        {
+            Count_COM++;
+            if (Count_COM > 9000)
+            {
+                Count_COM = 0;
+                SetMotSpeedFlag = 0;
+                Count_COM1++;
+                if (Count_COM1 > 10)
+                {
+                    Count_COM1 = 0;
+                    My_BEEP.Blink(10, 28, 2);
+                }
+            }
+        }
+        else
+        {
+            SetMotSpeedFlag = 0;
+            Count_COM = 0;
+            Count_COM1 = 0;
+        }
+        break;
+    }
+    default:
+        break;
+    }
 }
 // 设置电机运动模式 SucFlag=1才设置成功不然重新发送
 // Reg:索引     0x6060  0x6098

@@ -356,7 +356,7 @@ typedef struct
 	uint16_t powerOnGlueDelay; // 开机喷胶延时
 	u8 MTSendTim;			   // 电机计时
 
-	uint16_t XREST;		  // X电机复位值
+	uint16_t X_ACC;		  // X电机加速度值
 	uint16_t X_EMPTY_SPD; // X电机空架速度
 	uint16_t X_OCC_SPD;	  // 电机带架速度
 	uint16_t X_ZHA_SPD;	  // X电机抓取速度
@@ -364,13 +364,13 @@ typedef struct
 	uint16_t X_JZ_Locat;  // 打架子X轴定位坐标
 	uint16_t X_ZQ_GAIN;	  // X轴电机抓取补偿
 
-	uint16_t YREST;		  // Y电机复位值
+	uint16_t Y_ACC;		  // Y电机复位值
 	uint16_t Y_EMPTY_SPD; // Y电机空架速度
 	uint16_t Y_OCC_SPD;	  // Y电机带架速度
 	uint16_t Y_JZ_Locat;  // 打架子Y轴定位坐标
 	uint16_t Y_GO_DIS;	  // 到位置Y轴打架子前进距离
 
-	uint16_t ZREST;		 // Z电机复位值
+	uint16_t Z_ACC;		 // Z电机加速度
 	uint16_t Z_RUN_SPD;	 // Z电机空架速度
 	uint16_t Z_SLW_SPD;	 // Z电机带架速度
 	uint16_t Z_JB_SPD;	 // Z电机搅拌速度
@@ -577,7 +577,7 @@ typedef struct
 // 染色机参数存储IIC
 // 0x162开始
 //  2字节
-#define Add_XREST 0x162 // X电机复位值
+#define Add_X_ACC 0x162	// X电机加速度值
 // 2字节
 #define Add_X_EMPTY_SPD 0x164 // X电机空架速度
 // 2字节
@@ -588,7 +588,7 @@ typedef struct
 #define Add_X_ZHA_DIS 0x16C // X电机抓取距离
 
 // 2字节
-#define Add_YREST 0x16E // Y电机复位值
+#define Add_Y_ACC 0x16E // Y电机加速度
 // 2字节
 #define Add_Y_EMPTY_SPD 0x170 // Y电机空架速度
 // 2字节
@@ -596,7 +596,7 @@ typedef struct
 
 // 0x110开始
 //  2字节
-#define Add_ZREST 0x110 // Z电机复位值	16
+#define Add_Z_ACC 0x110 // Z电机加速度	16
 // 2字节
 #define Add_Z_RUN_SPD 0x112 // Z电机空架速度	18
 // 2字节

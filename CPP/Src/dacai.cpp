@@ -3910,12 +3910,12 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                 }
                 case 12: // Root2  染色机X Y  Z电机配置参数
                 {
-                    if (control_id == 10) // X轴电机复位值
+                    if (control_id == 10) // X轴加速度值
                     {
-                        My_I2C.WriteTwoByte(Add_XREST, (uint16_t)RunTemp);       // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_XREST);                 // 读
+                        My_I2C.WriteTwoByte(Add_X_ACC, (uint16_t)RunTemp);       // 写
+                        RunTemp = My_I2C.ReadTwoByte(Add_X_ACC);                 // 读
                         SetTextValue1(screen_id, control_id, (uint16_t)RunTemp); // 显示
-                        MyData.XREST = RunTemp;                                  //
+                        MyData.X_ACC = RunTemp;                                  //
                     }
                     else if (control_id == 11) // X轴空架电机速度
                     {
@@ -3954,10 +3954,10 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 15) // Y轴电机复位速度
                     {
-                        My_I2C.WriteTwoByte(Add_YREST, (uint16_t)RunTemp);       // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_YREST);                 // 读
+                        My_I2C.WriteTwoByte(Add_Y_ACC, (uint16_t)RunTemp);       // 写
+                        RunTemp = My_I2C.ReadTwoByte(Add_Y_ACC);                 // 读
                         SetTextValue1(screen_id, control_id, (uint16_t)RunTemp); // 显示
-                        MyData.YREST = RunTemp;                                  //
+                        MyData.Y_ACC = RunTemp;                                  //
                     }
                     else if (control_id == 16) // Y轴空架电机速度
                     {
@@ -3973,12 +3973,12 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue1(screen_id, control_id, (uint16_t)RunTemp); // 显示
                         MyData.Y_OCC_SPD = RunTemp;                              //
                     }
-                    else if (control_id == 18) // Z轴电机复位值
+                    else if (control_id == 18) // Z轴电机加速度
                     {
-                        My_I2C.WriteTwoByte(Add_ZREST, (uint16_t)RunTemp);       // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_ZREST);                 // 读
+                        My_I2C.WriteTwoByte(Add_Z_ACC, (uint16_t)RunTemp);       // 写
+                        RunTemp = My_I2C.ReadTwoByte(Add_Z_ACC);                 // 读
                         SetTextValue1(screen_id, control_id, (uint16_t)RunTemp); // 显示
-                        MyData.ZREST = RunTemp;                                  //
+                        MyData.Z_ACC = RunTemp;                                  //
                     }
                     else if (control_id == 19) // Z轴空架电机速度
                     {
