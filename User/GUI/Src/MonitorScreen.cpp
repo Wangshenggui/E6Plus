@@ -24,8 +24,13 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
     }
     else if (control_id == 132) // 装载程序
     {
-        MyRanseMsg.Step = 1;
-        MyRanseMsg.Creat_Ranse();
+        // MyRanseMsg.Step = 1;
+        // MyRanseMsg.Creat_Ranse();
+
+        // 标记为染色任务
+        FengTaskFlag = 2;
+        // 启动进缸状态机
+        SetInVat_State(IOV_STATE_START);
     }
     else if (control_id == 130) // 染色暂停按键
     {

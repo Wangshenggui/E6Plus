@@ -174,14 +174,24 @@ void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick)
                 // 单独封片的任务
                 if (FengTaskFlag == 1)
                 {
-                    FengTaskFlag = 0;
                     // 使用单独封片的任务
                     MyRanseMsg.Creat_Ranse(21);
+                }
+                else if (FengTaskFlag == 2) // 普通染色
+                {
+                    MyRanseMsg.Step = 1;
+                    MyRanseMsg.Creat_Ranse();
                 }
                 else
                 {
                     TestRanse();
                 }
+                FengTaskFlag = 0;
+            }
+            // 不管有没有架子，都清空FengTaskFlag
+            else
+            {
+                FengTaskFlag = 0;
             }
         }
         else if (fsm == &outvat_fsm)

@@ -637,7 +637,7 @@ void RanseMsg::DacaiprogRead()
     MyRanseMsg.MyProg[20].ProgData.StepList[0].StepID = 1;
     MyRanseMsg.MyProg[20].ProgData.StepList[0].Gang = 0; // 转运车是0号缸位
     strcpy((char *)MyRanseMsg.MyProg[20].ProgData.StepList[0].Name, "转运车");
-    MyRanseMsg.MyProg[20].ProgData.StepList[0].Mode = 0;  // 普通优先级
+    MyRanseMsg.MyProg[20].ProgData.StepList[0].Mode = 1;  // 优先优先级
     MyRanseMsg.MyProg[20].ProgData.StepList[0].Time = 0;  // 0秒
     MyRanseMsg.MyProg[20].ProgData.StepList[0].Jiao = 0;  // 不搅拌
     MyRanseMsg.MyProg[20].ProgData.StepList[0].SHuai = 0; // 不甩片
