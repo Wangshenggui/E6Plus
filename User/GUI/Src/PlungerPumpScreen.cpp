@@ -6,6 +6,9 @@ void PlungerPumpScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 {
     if (control_id == 1) // 排出
     {
+        // 去废胶位
+        CtrlPenBtnFlag=2;
+        MyWork.FLG_WRK_DJZ=1;
         PlungerPump_SetState(&plungerPump_struct, PLUNGER_PUMP_STATE_DISPENSING);
     }
     else if (control_id == 2) // 停止

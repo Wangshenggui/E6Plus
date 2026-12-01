@@ -179,7 +179,9 @@ void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
     ppump->state = state;
     ppump->init_state = 0;
     ppump->fill_state = 0;
-    ppump->recovery_state = 0;
+    ppump->recovery_state = 0;   
+    ppump->clean_state = 0;
+    ppump->dispensing_state = 0;
 }
 /*
  * @brief 柱塞泵状态机
@@ -193,6 +195,7 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
     // 初始化状态
     case PLUNGER_PUMP_STATE_INIT:
     {
+        static uint32_t tick = 0;
         switch (ppump->init_state)
         {
         case 0:
@@ -205,16 +208,28 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
+                ppump->init_state++;
             }
             // 二甲苯
             else if(LiquidType == 1)
             {
-                // 排出
-                PlungerPump_Dispense(&plungerPump_struct, 6000uL);
-                MyDacai.SetTextValue(2, 96, (uint8_t *)"排出二甲苯");
-                MyDacai.SetTextValue(32, 17, (uint8_t *)"排出二甲苯");
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
+                {
+                    // 排出
+                    PlungerPump_Dispense(&plungerPump_struct, 6000uL);
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"排出二甲苯");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排出二甲苯");
+                    ppump->init_state++;
+                }
+                else
+                {
+                    // 去废胶位
+                    CtrlPenBtnFlag=2;
+                    MyWork.FLG_WRK_DJZ=1;
+                    ppump->init_state = 0xFF;
+                    tick = HAL_GetTick();
+                }
             }
-            ppump->init_state++;
             break;
         }
         case 1:
@@ -222,6 +237,9 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             // 复位完成，开始填充
             if (!MOT[MOTOZSB].Get_States())
             {
+                // 浸针位置
+                CtrlPenBtnFlag=2;
+                MyWork.FLG_WRK_DJZ=5;
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"充胶中...");
                 // 充胶
@@ -243,6 +261,18 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             }
             break;
         }
+        case(0xFF):
+        {
+            if(HAL_GetTick() - tick >= 5000)
+            {
+                ppump->init_state = 0;
+            }
+            if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
+            {
+                ppump->init_state = 0;
+            }
+        }
+        break;
         default:
             break;
         }
@@ -342,17 +372,29 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
     // 排空
     case(PLUNGER_PUMP_STATE_DISPENSING):
     {
+        static uint32_t tick = 0;
         switch(ppump->dispensing_state)
         {
             case(0):
             {
-                MyDacai.SetTextValue(2, 96, (uint8_t *)"排出...");
-                MyDacai.SetTextValue(32, 17, (uint8_t *)"排出...");
-                // 排出
-                PlungerPump_Dispense(&plungerPump_struct, 6000);
-                // 不允许自动充胶
-                plungerPump_struct.autofill = 0;
-                ppump->dispensing_state++;
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
+                {
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"排出...");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排出...");
+                    // 排出
+                    PlungerPump_Dispense(&plungerPump_struct, 6000);
+                    // 不允许自动充胶
+                    plungerPump_struct.autofill = 0;
+                    ppump->dispensing_state++;
+                }
+                else
+                {
+                    // 去废胶位
+                    CtrlPenBtnFlag=2;
+                    MyWork.FLG_WRK_DJZ=1;
+                    ppump->dispensing_state = 0xFF;
+                    tick = HAL_GetTick();
+                }
             }
             break;
             case(1):
@@ -371,6 +413,18 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 }
             }
             break;
+            case(0xFF):    // 去废胶位
+            {
+                if(HAL_GetTick() - tick >= 5000)
+                {
+                    ppump->dispensing_state = 0;
+                }
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
+                {
+                    ppump->dispensing_state = 0;
+                }
+            }
+            break;
         }
     }
     break;
@@ -381,34 +435,49 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
         PlungerPump_Stop(&plungerPump_struct);
         // 回到空闲
         ppump->state = PLUNGER_PUMP_STATE_IDLE;
+        // 浸针位置
+        CtrlPenBtnFlag=2;
+        MyWork.FLG_WRK_DJZ=5;
     }
     break;
 
     // 清洗
     case(PLUNGER_PUMP_STATE_CLEAN):
     {
+        static uint32_t tick = 0;
         switch(ppump->clean_state)
         {
             case(0):
             {
-                ppump->clean_volume = CleanVolume * 1000;
-                // 树胶
-                if(LiquidType == 2)
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
                 {
-                    // 回收
-                    PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
-                    MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
-                    MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
+                    ppump->clean_volume = CleanVolume * 1000;
+                    // 树胶
+                    if(LiquidType == 2)
+                    {
+                        // 回收
+                        PlungerPump_Recovery(&plungerPump_struct, PPumpSourceRESIN, 5000uL);
+                        MyDacai.SetTextValue(2, 96, (uint8_t *)"回收...");
+                        MyDacai.SetTextValue(32, 17, (uint8_t *)"回收...");
+                    }
+                    // 二甲苯
+                    else if(LiquidType == 1)
+                    {
+                        // 排出
+                        PlungerPump_Dispense(&plungerPump_struct, 5000uL);
+                        MyDacai.SetTextValue(2, 96, (uint8_t *)"排二甲苯");
+                        MyDacai.SetTextValue(32, 17, (uint8_t *)"排二甲苯");
+                    }
+                    ppump->clean_state++;
                 }
-                // 二甲苯
-                else if(LiquidType == 1)
+                else
                 {
-                    // 排出
-                    PlungerPump_Dispense(&plungerPump_struct, 5000uL);
-                    MyDacai.SetTextValue(2, 96, (uint8_t *)"排二甲苯");
-                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排二甲苯");
+                    // 去废胶位
+                    CtrlPenBtnFlag=2;
+                    MyWork.FLG_WRK_DJZ=1;
+                    ppump->clean_state = 0xFF;
+                    tick = HAL_GetTick();
                 }
-                ppump->clean_state++;
             }
             break;
             case(1):
@@ -473,12 +542,27 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             {
                 if (!MOT[MOTOZSB].Get_States())
                 {
+                    // 浸针位置
+                    CtrlPenBtnFlag=2;
+                    MyWork.FLG_WRK_DJZ=5;
                     MyDacai.SetTextValue(2, 96, (uint8_t *)"清洗完成");
                     MyDacai.SetTextValue(32, 17, (uint8_t *)"清洗完成");
                     // 标记，清洗过后，不要自动填充
                     ppump->lase_state = ppump->state;
                     ppump->clean_state = 0;
                     ppump->state = PLUNGER_PUMP_STATE_IDLE;
+                }
+            }
+            break;
+            case(0xFF):    // 去废胶位
+            {
+                if(HAL_GetTick() - tick >= 5000)
+                {
+                    ppump->clean_state = 0;
+                }
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000))) // 就在废胶位置
+                {
+                    ppump->clean_state = 0;
                 }
             }
             break;

@@ -158,4 +158,30 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 			MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
 		}
     }
+    else if (control_id == 97)
+    {
+        static uint32_t last_click_tick = 0;
+        static uint8_t  click_count = 0;
+
+        uint32_t now = HAL_GetTick();
+
+        // 超时复位
+        if (click_count == 1 && (now - last_click_tick) > 500)
+        {
+            click_count = 0;
+        }
+
+        if (click_count == 0)
+        {
+            // 第一次点击
+            last_click_tick = now;
+            click_count = 1;
+        }
+        else
+        {
+            // 双击
+            MyDacai.SetScreen(32);  // 切换到柱塞泵界面
+            click_count = 0;
+        }
+    }
 }
