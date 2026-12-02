@@ -158,7 +158,7 @@ void MonitorScreen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 			MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
 		}
     }
-    else if (control_id == 97)
+    else if (control_id == 97)  // 柱塞泵界面
     {
         static uint32_t last_click_tick = 0;
         static uint8_t  click_count = 0;

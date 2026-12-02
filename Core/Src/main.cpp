@@ -239,7 +239,7 @@ int main(void)
     HAL_Init();                         /* 初始化HAL库 */
     sys_stm32_clock_init(160, 5, 2, 4); /* 设置时钟, 400Mhz */
     delay_init(400);                    /* 延时初始化 */
-                                         USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
+    USBTTL_uart1.Begin(1, 115200);                   //大彩屏（原电脑接口CH340），波特率改为57600
     Dacai_uart2.Begin(2, 115200);       // 串口2已改为备用，原屏幕功能移至串口1
     My485_uart3.Begin(3, 115200);       // 485 串口3通讯   网络模块
     My232_uart4.Begin(4, 9600);         // 232 串口4通讯
@@ -256,7 +256,7 @@ int main(void)
     My_Flash.Begin();            // FLASH 初始化
     My_LED.Begin(0);             // LED
     My_BEEP.Begin(10);           // BEEP
-    MyDacai.begin(&USBTTL_uart1); // 大彩屏，使用串口1（USART1）
+    MyDacai.begin(&Dacai_uart2); // 大彩屏，使用串口1（USART1）
     if (My_I2C.Check())
     {
         My_LED.Blink(20, 50);
@@ -1314,7 +1314,7 @@ void OpenShowData(void)
     MOT[MOTOCG].Speed(1, 300);  // 出缸电机7
     MOT[MOTOZSB].Speed(1, 300); // 柱塞泵电机8
     // 开机写入软件版本号  机器编码
-    MyDacai.SetTextValue(13, 30, (uint8_t *)"E6PV1.0W-20260623"); // 显示程序修改的月份也代表程序版本了
+    MyDacai.SetTextValue(13, 30, (uint8_t *)"E6PV1.0W-20261202"); // 显示程序修改的月份也代表程序版本了
     MyDacai.SetTextValue(13, 42, (uint8_t *)"E6PLUSMC-V1.0");     // 显示主板硬件版本
     MyDacai.SetTextValue(13, 31, My_I2C.ReadOneByte(Add_Produc)); // 生产地
     MyDacai.SetTextValue(13, 33, My_I2C.ReadTwoByte(Add_Data_P)); // 生产日
