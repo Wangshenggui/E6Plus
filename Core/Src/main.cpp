@@ -228,6 +228,27 @@ void InfoShowCtrl(void);                   // 页面处理函数
 extern void PageMotoCtrlFeng(uint8_t Cmd); //*封片机电机控制页面按键响应
 
 extern uint8_t abc;
+
+#define PWM_STEPS       10      // 10 步一个周期
+#define PWM_DUTY_MAX    10      // duty 0~10，对应 0%~100%
+volatile uint8_t pwm_cnt  = 0;
+volatile uint8_t pwm_duty = 1;   // 1 = 10% 占空比，先给个非零值测试
+void SoftPwm_SetDutyPercent(uint8_t percent)   // 0~100
+{
+    if (percent > 100) percent = 100;
+    pwm_duty = (uint8_t)((percent * PWM_DUTY_MAX + 50) / 100);  // 四舍五入
+}
+/* 放进 10ms 定时器中断里调用 */
+void SoftPwm_Timer10ms_Callback(void)
+{
+    pwm_cnt++;
+    if (pwm_cnt >= PWM_STEPS) pwm_cnt = 0;
+
+    if (pwm_cnt < pwm_duty)
+        FENGJI(0);
+    else
+        FENGJI(1);
+}
 /********************************************************
 **主函数
 **主入口函数
@@ -296,10 +317,8 @@ int main(void)
     //  MyRanseMsg.ReadGang_data();
     // MyRanseMsg.First_boot();
 
-    // while(1)
-    // {
-    //     Valve_CtrlPath(PPumpSourceXYLENE, PPumpDestPump);
-    // }
+    // 风扇0%占空比
+    SoftPwm_SetDutyPercent(0);
 
     //	while(1)
     //	{
@@ -813,6 +832,7 @@ extern "C"
         }
         if (htim->Instance == TIM5)
         {
+            SoftPwm_Timer10ms_Callback();
             if (Show1S < 100)
             {
                 Show1S++;
