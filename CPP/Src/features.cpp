@@ -325,11 +325,11 @@ uint8_t MOTO::End_Read(void)
 		return CAR_MOT_END ? 1 : 0;
 		break;
 	}
-	case MOTOTP: // 推片终点检测
-	{
-		return BDP_END ? 1 : 0;
-		break;
-	}
+	// case MOTOTP: // 推片终点检测
+	// {
+	// 	return BDP_END ? 1 : 0;
+	// 	break;
+	// }
 	default:
 		break;
 	}
@@ -1334,17 +1334,17 @@ void MOTO::SetMotSpeed(u16 Reg, u8 inde, u32 speed)
     switch (addr)
     {
     case MOTX: // X 轴
-        acc   = MyData.X_ACC;
+        acc   = MyData.X_ACC * 10;
 		dec = acc;
 		qstop = acc;
         break;
     case MOTY: // Y 轴
-        acc   = MyData.Y_ACC;
+        acc   = MyData.Y_ACC * 10;
 		dec = acc;
 		qstop = acc;
         break;
     case MOTZ: // Z 轴
-        acc   = MyData.Z_ACC;
+        acc   = MyData.Z_ACC * 10;
 		dec = acc;
 		qstop = acc;
         break;
@@ -1359,7 +1359,7 @@ void MOTO::SetMotSpeed(u16 Reg, u8 inde, u32 speed)
         SetRegiste23(RunAcc,   inde, acc);    // 加速度 6083
         SetRegiste23(RunDec,   inde, dec);    // 减速度 6084
         SetRegiste23(RunQStop, inde, qstop);  // 急停减速度 605A
-        SetRegiste23(Reg,      inde, speed);  // 速度 6081/6099
+        SetRegiste23(Reg,      inde, speed * 2);  // 速度 6081/6099
 
         SetMotSpeedFlag = 1;
         SetMotSpeedSucFlag = 0;

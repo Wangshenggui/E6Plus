@@ -103,12 +103,12 @@ extern "C"
   extern uint8_t g_rx8_buffer[1];
 
   // 数片子计数
-  extern volatile uint8_t PianZi_Count;
-  // 数片子标志位
-  extern volatile bool PianZi_Flag;
-
-  extern // 片子位置数组，保存每个位置是否有片子，0表示没有片子，1表示有片子
-      bool PianZi_Position[10];
+  extern volatile uint8_t PianZi_Count1;
+  extern volatile uint8_t PianZi_Count2;
+  // 片子位置数组，保存每个位置是否有片子，0表示没有片子，1表示有片子
+  extern bool PianZi_Position[10];
+  extern bool PianZi_Position1[10];
+  extern bool PianZi_Position2[10];
   /* USER CODE END Private defines */
 
 #ifdef __cplusplus

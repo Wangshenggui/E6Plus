@@ -167,14 +167,16 @@ int32_t LSCode;
 uint8_t Test_Start;
 
 // 数片子计数
-volatile uint8_t PianZi_Count = 0;
-// 数片子标志位
-volatile bool PianZi_Flag = false;
+volatile uint8_t PianZi_Count1 = 0;
+volatile uint8_t PianZi_Count2 = 0;
+uint8_t PianZi_EdgeFlag1 = 0;
+uint8_t PianZi_EdgeFlag2 = 0;
+uint32_t PianZiPosition1[15];
+uint32_t PianZiPosition2[15];
 // 片子位置数组，保存每个位置是否有片子，0表示没有片子，1表示有片子
-bool PianZi_Position[10] =
-    {
-        false, false, false, false, false, false, false, false, false, false};
-
+bool PianZi_Position[10] ={false, false, false, false, false, false, false, false, false, false};
+bool PianZi_Position1[10] ={false, false, false, false, false, false, false, false, false, false};
+bool PianZi_Position2[10] ={false, false, false, false, false, false, false, false, false, false};
 //////////////////HAL句柄和缓冲区定义/////////////////////////////
 UART_HandleTypeDef USART1_Handler;
 u8 usart1_send_flag;
@@ -277,7 +279,7 @@ int main(void)
     My_Flash.Begin();            // FLASH 初始化
     My_LED.Begin(0);             // LED
     My_BEEP.Begin(10);           // BEEP
-    MyDacai.begin(&Dacai_uart2); // 大彩屏，使用串口1（USART1）
+    MyDacai.begin(&USBTTL_uart1); // 大彩屏，使用串口1（USART1）
     if (My_I2C.Check())
     {
         My_LED.Blink(20, 50);
@@ -932,52 +934,38 @@ extern "C"
         }
         case GPIO_PIN_10:
         {
-            static uint8_t PianZi_EdgeFlag = 0;
-            // 读取当前电平判断是上升沿还是下降沿
-            // 注意：HAL库的回调在不同边沿触发时电平可能已变化，建议在回调里读IDR或用双边沿触发
+            int32_t curPos = MOT[MOTOCar].Get_Position();
+
             if (HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_10) == GPIO_PIN_RESET)
             {
-                // 下降沿
-                PianZi_EdgeFlag = 1; // 标记已捕获下降沿，等待上升沿
+                if (PianZi_EdgeFlag1 == 0)
+                {
+                    // 第一次：记录起点，作为固定参考点
+                    PianZi_EdgeFlag1 = 1;              // 用 1 表示已初始化，避免 curPos 为 0 时判断失效
+                    PianZiPosition1[0] = curPos;                 // ★ 参考点
+                    PianZi_Count1 = 1;                 // 已有 1 个数据
+                }
+                else
+                {
+                    // 相对 PianZiPosition1[0] 的偏移
+                    PianZiPosition1[PianZi_Count1] = PianZiPosition1[0] - curPos;
+                    PianZi_Count1++;
+                }
             }
             else
             {
-                // 上升沿
-                if (PianZi_EdgeFlag) // 之前确实捕获到下降沿
+                if (PianZi_EdgeFlag2 == 0)
                 {
-                    PianZi_EdgeFlag = 0;
-
-                    if (PianZi_Flag)
-                    {
-                        if (PianZi_Count == 0)
-                        {
-                            TIM14->CNT = 0;
-                            HAL_TIM_Base_Start_IT(&htim14);
-                        }
-                        else
-                        {
-                            _tick[PianZi_Count - 1] = TIM14->CNT;
-
-                            switch (PianZi_Count - 1)
-                            {
-                            case 0: // 第一个间隔
-                            {
-                                // if(_tick[PianZi_Count-1] < 750)
-                                // {
-                                //     PianZi_Position[0] = true;
-                                // }
-                                // else if(_tick[PianZi_Count-1] > 750 && )
-                                // {
-
-                                // }
-                            }
-                            break;
-                            }
-
-                            // TIM14->CNT = 0;
-                        }
-                        PianZi_Count++;
-                    }
+                    // 第一次：记录起点，作为固定参考点
+                    PianZi_EdgeFlag2 = 1;              // 用 1 表示已初始化，避免 curPos 为 0 时判断失效
+                    PianZiPosition2[0] = curPos;                 // ★ 参考点
+                    PianZi_Count2 = 1;                 // 已有 1 个数据
+                }
+                else
+                {
+                    // 相对 PianZiPosition2[0] 的偏移
+                    PianZiPosition2[PianZi_Count2] = PianZiPosition2[0] - curPos;
+                    PianZi_Count2++;
                 }
             }
             break;
@@ -1715,6 +1703,8 @@ void OpenShowData(void)
     MyDacai.SetTextValue(11, 19, MyData.CARSPD);    //
     MyData.CAREND = My_I2C.ReadTwoByte(Add_CAREND); // 小车工作位置
     MyDacai.SetTextValue(11, 20, MyData.CAREND);    //
+    MyData.CARCHECK = My_I2C.ReadTwoByte(Add_CARCHECK); // 小车玻片检测位置
+    MyDacai.SetTextValue(11, 22, MyData.CARCHECK);    //
     // ROOT2染色X Y Z 配置
     MyData.X_ACC = My_I2C.ReadTwoByte(Add_X_ACC);             // X电机复位值
     MyDacai.SetTextValue1(12, 10, MyData.X_ACC);              //

@@ -132,6 +132,10 @@ void Root1Screen::HandleMotorPopup(uint16_t screen_id, PCTRL_MSG msg, u8 control
             CAR_EN_CTRL(1);
             MyFengMsg.CTRLB = (MOTOCar) << 5 | control_id; // 最高三位电机编码低五位控件ID
         }
+        if (control_id == 21)   // 检测位置测试按钮
+        {
+            MOT[MOTOCar].Ctrl_Set(-MyData.CARCHECK, MyData.CARSPD, 3); // 小车回到玻片检测位置
+        }
     }
     }
 }

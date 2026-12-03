@@ -3906,6 +3906,13 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         CZLYTim = RunTemp;
                     }
+                    else if (control_id == 22) // 小车玻片检测位置
+                    {
+                        My_I2C.WriteTwoByte(Add_CARCHECK, RunTemp);       // 写
+                        RunTemp = My_I2C.ReadTwoByte(Add_CARCHECK);       // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        MyData.CARCHECK = RunTemp;
+                    }
                     break;
                 }
                 case 12: // Root2  染色机X Y  Z电机配置参数

@@ -2,6 +2,29 @@
 #include "features.h"
 #include "PlungerPump.h"
 #include "main.h"
+
+// 去除数组中小于n的值，其他数据向前移
+uint32_t removeLessThan(uint32_t arr[], uint32_t len, uint32_t n)
+{
+    uint32_t k = 0;  // 写指针
+    for (uint32_t i = 0; i < len; i++)
+    {
+        if (arr[i] >= n)
+        {
+            arr[k++] = arr[i];  // 后面的元素向前移
+        }
+    }
+    return k;
+}
+// 判断两个bool数组是否相等
+bool BoolArrayEqual(const bool *a, const bool *b, size_t n)
+{
+    return memcmp(a, b, n * sizeof(bool)) == 0;
+}
+extern uint32_t PianZiPosition1[15];
+extern uint32_t PianZiPosition2[15];
+extern uint8_t PianZi_EdgeFlag1;
+extern uint8_t PianZi_EdgeFlag2;
 /**************************************************
  *封片部分复位函数
  ************************************************/
@@ -539,8 +562,6 @@ void FengWork::PageMotoCtrlFeng(u8 Cmd)
 *第一个动作要确保封片已经完成 已经取架
 *第二个动作要确保染色架已经放入
 *********************************************/
-
-extern uint32_t _tick[20];
 void FengWork::MotoChackJia(uint8_t ChaJia)
 {
     if ((ChaJia == 1) && (!Fengpian_State)) // 垂直到水平，且封片标志位完成
@@ -567,93 +588,93 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
         if (MOT[MOTOCZ].Get_State() == STOP)
         {
-            // 清除片子数量
-            PianZi_Count = 0;
-            // 开始数片子
-            PianZi_Flag = true;
-            MOT[MOTOCar].Ctrl_Set(-(MyData.CAREND - 3800), MyData.CARSPD, 3); // 小车回到玻片检测位置
-            MyWork.FLG_WRK_CCD = 0xD0;
+            // 开始数片子,清除片子数量
+            PianZi_Count1 = 0;
+            PianZi_Count2 = 0;
+            PianZi_EdgeFlag1 = 0;
+            PianZi_EdgeFlag2 = 0;
+            for(int i = 0; i< 15; i++)
+            {
+                PianZiPosition1[i] = 0;
+                PianZiPosition2[i] = 0;
+            }
+            MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3); // 小车回到复位位置
+            MyWork.FLG_WRK_CCD++;
         }
         break;
     }
-    case 0xD0:
-    {
-        if (MOT[MOTOCar].Get_State() == STOP)
-        {
-            // 280
-            MOT[MOTOCar].Ctrl_Set(-3800, 280, 3); // 小车回到叉子位置
-            MyWork.FLG_WRK_CCD = 3;
-        }
-    }
-    break;
     case 3:
     {
         if (!MOT[MOTOCar].Rst_Read()) // 小车入有信号 先查询叉子状态
         {
             // 架子上没有片子，直接跳转到小车到位后的状态
-            if (PianZi_Count <= 2)
+            if (PianZi_Count1 <= 2 || PianZi_Count2 <= 2)
             {
                 MyWork.FLG_WRK_CCD = 12;   // 跳转到case 12，让小车完成到位处理
                 MyWork.FLG_WRK_DJZ = 0xA0; // 点胶针返回到浸针位置
                 return;                    // 退出本次处理
             }
 
-            // 异常情况，_tick向前移动一位，第一位丢弃
-            if (PianZi_Count > 12 || _tick[0] < 1000)
+            // 去除抖动数据
+            removeLessThan(PianZiPosition1, 15, 80);
+            removeLessThan(PianZiPosition2, 15, 80);
+
+            // 抖动引起的错误判断
+            if (PianZi_Count1 > 12)
             {
-                for (uint8_t i = 0; i < 12; i++)
-                {
-                    _tick[i] = _tick[i + 1];
-                }
-                PianZi_Count = 12;
+                PianZi_Count1 = 12;
             }
-            uint16_t tolerance = 1600;
+            if (PianZi_Count2 > 12)
+            {
+                PianZi_Count2 = 12;
+            }
+            // 清空标志位
             for (uint8_t i = 0; i < 10; i++)
             {
                 PianZi_Position[i] = false;
+                PianZi_Position1[i] = false;
+                PianZi_Position2[i] = false;
             }
-            for (uint8_t i = 0; i < PianZi_Count; i++)
+            static const uint32_t lo_1[10] = {150, 289, 427, 561, 692, 828, 963, 1094, 1224, 1347};
+            static const uint32_t hi_1[10] = {289, 427, 561, 692, 828, 963, 1094, 1224, 1347, 1500};
+            for (int i = 1; i <= 10; i++)
             {
-                if (_tick[i] > 7275 - tolerance && _tick[i] < 7275 + tolerance)
+                uint32_t v = PianZiPosition1[i];
+                for (int k = 0; k < 10; k++)
                 {
-                    PianZi_Position[0] = true;
+                    if (v > lo_1[k] && v <= hi_1[k])
+                    {
+                        PianZi_Position1[k] = true;
+                        break;
+                    }
                 }
-                else if (_tick[i] > 11530 - tolerance && _tick[i] < 11530 + tolerance)
+            }
+
+            static const uint32_t lo_2[10] = {150, 289, 427, 561, 692, 828, 963, 1094, 1224, 1347};
+            static const uint32_t hi_2[10] = {289, 427, 561, 692, 828, 963, 1094, 1224, 1347, 1500};
+            for (int i = 1; i <= 10; i++)
+            {
+                uint32_t v = PianZiPosition2[i];
+                for (int k = 0; k < 10; k++)
                 {
-                    PianZi_Position[1] = true;
+                    if (v > lo_2[k] && v <= hi_2[k])
+                    {
+                        PianZi_Position2[k] = true;
+                        break;
+                    }
                 }
-                else if (_tick[i] > 15193 - tolerance && _tick[i] < 15193 + tolerance)
-                {
-                    PianZi_Position[2] = true;
-                }
-                else if (_tick[i] > 18855 - tolerance && _tick[i] < 18855 + tolerance)
-                {
-                    PianZi_Position[3] = true;
-                }
-                else if (_tick[i] > 21465 - tolerance && _tick[i] < 21465 + tolerance)
-                {
-                    PianZi_Position[4] = true;
-                }
-                else if (_tick[i] > 26043 - tolerance && _tick[i] < 26043 + tolerance)
-                {
-                    PianZi_Position[5] = true;
-                }
-                else if (_tick[i] > 29970 - tolerance && _tick[i] < 29970 + tolerance)
-                {
-                    PianZi_Position[6] = true;
-                }
-                else if (_tick[i] > 34280 - tolerance && _tick[i] < 34280 + tolerance)
-                {
-                    PianZi_Position[7] = true;
-                }
-                else if (_tick[i] > 37400 - tolerance && _tick[i] < 37400 + tolerance)
-                {
-                    PianZi_Position[8] = true;
-                }
-                else if (_tick[i] > 40832 - tolerance && _tick[i] < 40832 + tolerance)
-                {
-                    PianZi_Position[9] = true;
-                }
+            }
+
+            if (!BoolArrayEqual(PianZi_Position1, PianZi_Position2, 10))
+            {
+                // 不相等
+                MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARSPD, 3); // 小车回放架子位置
+                MyWork.FLG_WRK_CCD = 2;
+                return;
+            }
+            for (uint8_t i = 0; i < 10; i++)
+            {
+                PianZi_Position[i] = PianZi_Position1[i];
             }
 
             // 需要等待柱塞泵初始化完成
