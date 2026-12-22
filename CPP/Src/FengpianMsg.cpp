@@ -679,16 +679,8 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
                 PianZi_Position[i] = PianZi_Position1[i];
             }
 
-            // 需要等待柱塞泵初始化完成
-            if(plungerPump_struct.state == PLUNGER_PUMP_STATE_INIT)
+            if (!PlungerPump_PrepareForCoverslip(&plungerPump_struct))
             {
-                return;
-            }
-            plungerPump_struct.volume = (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME) / PLUNGER_PUMP_MAX_STEPS);
-            // 余量不足
-            if(plungerPump_struct.volume < PLUNGER_PUMP_WARN_VALUE)
-            {
-                plungerPump_struct.autofill = 1;
                 return;
             }
 

@@ -64,6 +64,7 @@ extern uint8_t CleanVolume;
         uint8_t clean_state;     // 清洗子状态机
         uint32_t clean_volume;    // 清洗体积
         uint8_t dispensing_state;    // 排出子状态机
+        uint8_t needs_init;          // 清洗后封片前需完成初始化
     } PlungerPump_Structure;
     extern PlungerPump_Structure plungerPump_struct;
 
@@ -82,6 +83,8 @@ extern uint8_t CleanVolume;
 
     // 设置柱塞泵状态
     void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state);
+    // 封片前确保清洗后的初始化和充胶已完成
+    bool PlungerPump_PrepareForCoverslip(PlungerPump_Structure *ppump);
     // 柱塞泵状态机
     void PlungerPump_Fsm(PlungerPump_Structure *ppump);
 

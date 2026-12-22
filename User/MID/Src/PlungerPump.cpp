@@ -33,6 +33,7 @@ PlungerPump_Structure plungerPump_struct =
         .clean_volume = 0,
 
         .dispensing_state = 0,
+        .needs_init = 0,
 
 };
 
@@ -176,6 +177,10 @@ void PlungerPump_Stop(PlungerPump_Structure *ppump)
  */
 void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
 {
+    if (state == PLUNGER_PUMP_STATE_CLEAN)
+    {
+        ppump->needs_init = 1;
+    }
     ppump->state = state;
     ppump->init_state = 0;
     ppump->fill_state = 0;
@@ -183,6 +188,32 @@ void PlungerPump_SetState(PlungerPump_Structure *ppump, PlungerPump_State state)
     ppump->clean_state = 0;
     ppump->dispensing_state = 0;
 }
+
+bool PlungerPump_PrepareForCoverslip(PlungerPump_Structure *ppump)
+{
+    if (ppump->state != PLUNGER_PUMP_STATE_IDLE || MOT[MOTOZSB].Get_States())
+    {
+        return false;
+    }
+    if (ppump->needs_init || ppump->lase_state == PLUNGER_PUMP_STATE_CLEAN || LiquidType == 1)
+    {
+        // 清洗结束后的浸针动作仍可能停泵，须等它结束再启动初始化。
+        if (MyWork.FLG_WRK_DJZ != 0 && MyWork.FLG_WRK_DJZ != 0xFF)
+        {
+            return false;
+        }
+        PlungerPump_SetState(ppump, PLUNGER_PUMP_STATE_INIT);
+        return false;
+    }
+    ppump->volume = (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME) / PLUNGER_PUMP_MAX_STEPS);
+    if (ppump->volume < PLUNGER_PUMP_WARN_VALUE)
+    {
+        ppump->autofill = 1;
+        return false;
+    }
+    return true;
+}
+
 /*
  * @brief 柱塞泵状态机
  * @param ppump 柱塞泵结构体指针
@@ -237,9 +268,9 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             // 复位完成，开始填充
             if (!MOT[MOTOZSB].Get_States())
             {
-                // 浸针位置
-                CtrlPenBtnFlag=2;
-                MyWork.FLG_WRK_DJZ=5;
+                // 浸针复位不能中断正在进行的充胶。
+                CtrlPenBtnFlag=0;
+                MyWork.FLG_WRK_DJZ=21;
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"充胶中...");
                 // 充胶
@@ -250,10 +281,12 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
         }
         case 2:
         {
-            // 充胶完成
-            if (!MOT[MOTOZSB].Get_States())
+            // 充胶和浸针复位都完成后才能交还点胶针控制权。
+            if (!MOT[MOTOZSB].Get_States() && MyWork.FLG_WRK_DJZ == 0xFF)
             {
                 ppump->init_state = 0;
+                ppump->lase_state = PLUNGER_PUMP_STATE_INIT;
+                ppump->needs_init = 0;
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"就绪");
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"就绪");
                 ppump->state = PLUNGER_PUMP_STATE_IDLE;
@@ -292,7 +325,8 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
         ppump->volume = (uint32_t)((MOT[MOTOZSB].Get_Position() * PLUNGER_PUMP_VOLUME) / PLUNGER_PUMP_MAX_STEPS);
         // 余量不足，需要充胶
         if ((ppump->volume <= PLUNGER_PUMP_WARN_VALUE) 
-            && (ppump->autofill != 0) 
+            && (ppump->autofill != 0)
+            && !ppump->needs_init
             && (ppump->lase_state != PLUNGER_PUMP_STATE_CLEAN))
         {
             // 切换到充胶状态
