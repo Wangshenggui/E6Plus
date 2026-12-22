@@ -3,6 +3,8 @@
 #include "PlungerPump.h"
 #include "main.h"
 
+uint8_t FengPian_Done = 0;   // 封片完成标志位
+
 // 去除数组中小于n的值，其他数据向前移
 uint32_t removeLessThan(uint32_t arr[], uint32_t len, uint32_t n)
 {
@@ -882,15 +884,16 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
                 MyWork.FLG_Cha_WOK = 1; // 达到水平位置
                 CarZhan = 0;
 
-                // 封片完成，恢复在1号缸位暂停的染色程序
-                for (uint8_t i = 0; i < RunALL; i++)
-                {
-                    if (MyProgRun[i].progNum > 0 && MyProgRun[i].paused && MyProgRun[i].nowGang == 0)
-                    {
-                        MyProgRun[i].paused = 0; // 恢复运行
-                        break;
-                    }
-                }
+                // // 封片完成，恢复在1号缸位暂停的染色程序
+                // for (uint8_t i = 0; i < RunALL; i++)
+                // {
+                //     if (MyProgRun[i].progNum > 0 && MyProgRun[i].paused && MyProgRun[i].nowGang == 0)
+                //     {
+                //         MyProgRun[i].paused = 0; // 恢复运行
+                //         break;
+                //     }
+                // }
+                FengPian_Done = 1;
 
                 // 开启自动充胶
                 plungerPump_struct.autofill = 1;

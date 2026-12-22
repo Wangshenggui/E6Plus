@@ -21,8 +21,12 @@ extern "C"
     /*前向声明*/
     typedef struct InOutVat_Structure InOutVat_Structure;
 
+    extern uint8_t OutVat_Lock;
+
     void SetInVat_State(IOV_STATE state);
     void SetOutVat_State(IOV_STATE state);
+    bool IsOutVatReady(void);
+    void RequestOutVat(void);
 
     void SetInHas_Flag(bool flag);
     void SetOutHas_Flag(bool flag);

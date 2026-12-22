@@ -14,6 +14,8 @@ extern uint8_t FengTaskFlag; // 单独封片标志位
 
 extern void TestRanse(void);
 
+uint8_t OutVat_Lock = 0;
+
 /* 进出缸结构体 */
 struct InOutVat_Structure
 {
@@ -62,10 +64,45 @@ InOutVat_Structure outvat_fsm =
 
 void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick);
 
+static void RefreshOutVatOccupancy(void)
+{
+    const bool occupied[2] = {!JIAZI1_IN, !JIAZI2_IN};
+    for (uint8_t i = 0; i < 2; i++)
+    {
+        const uint8_t gang = 17 + i;
+        const bool wasOccupied = MyZhan[gang].Zhan != 0;
+        if (occupied[i])
+        {
+            if (!wasOccupied)
+            {
+                MyZhan[gang].Zhan = 0xFF;
+            }
+        }
+        else if (wasOccupied)
+        {
+            MyZhan[gang].Zhan = 0;
+            MyZhan[gang].InUse = 0;
+        }
+        // 空缸的 InUse 可能属于尚未到达的精确步骤，不能按传感器清除。
+        if (occupied[i] != wasOccupied)
+        {
+            MyDacai.AnimationPlayFrame(2, 1 + gang, occupied[i] ? 1 : 0);
+            if (!occupied[i])
+            {
+                MyDacai.SetTextValue(2, 57 + gang, (uint8_t *)"  ");
+            }
+        }
+    }
+}
+
 void InOutVat_Fsm(uint32_t tick)
 {
     InVat_Fsm(&invat_fsm, tick);
     InVat_Fsm(&outvat_fsm, tick);
+    if (IsOutVatReady() && !OutVat_Lock)
+    {
+        RefreshOutVatOccupancy();
+    }
 }
 
 //////////////////////
@@ -75,7 +112,36 @@ void SetInVat_State(IOV_STATE state)
 }
 void SetOutVat_State(IOV_STATE state)
 {
+    if (state == IOV_STATE_START &&
+        (OutVat_Lock || outvat_fsm.state == IOV_STATE_START || outvat_fsm.state == IOV_STATE_RUN ||
+         MOT[MOTOCG].Get_States()))
+    {
+        return;
+    }
     outvat_fsm.state = state;
+}
+
+bool IsOutVatReady(void)
+{
+    return outvat_fsm.state == IOV_STATE_IDLE &&
+           !MOT[MOTOCG].Get_States() && !CHUGANG_IN;
+}
+
+void RequestOutVat(void)
+{
+    if (OutVat_Lock)
+    {
+        return;
+    }
+    SetOutVat_State(IOV_STATE_START);
+    if (!JIAZI1_IN || !JIAZI2_IN)
+    {
+        MyDacai.SetScreen(21);
+    }
+    else if (!CHUGANG_IN)
+    {
+        MyDacai.SetScreen(2);
+    }
 }
 //////////////////////
 void SetInHas_Flag(bool flag)
@@ -196,52 +262,22 @@ void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick)
         }
         else if (fsm == &outvat_fsm)
         {
-            // 还没取走架子
-            if (!JIAZI1_IN)
+            if (!CHUGANG_IN)
             {
-                MyDacai.SetScreen(21); // 切换到取架提示
-                // 出缸在内
+                RefreshOutVatOccupancy();
+            }
+            if (!JIAZI1_IN || !JIAZI2_IN)
+            {
+                MyDacai.SetScreen(21);
                 if (!CHUGANG_IN)
                 {
-                    // 弹出出缸
                     SetOutVat_State(IOV_STATE_START);
+                    break;
                 }
-                break;
             }
-            else
+            else if (!CHUGANG_IN)
             {
-                if (!CHUGANG_IN)
-                {
-                    MyDacai.SetScreen(2); // 切换到监控界面
-                }
-                MyZhan[17].Zhan = 0; // 占用清空
-                MyZhan[17].InUse = 0;
-                MyDacai.AnimationPlayFrame(2, 1 + 17, 0);          // 背景清空
-                MyDacai.SetTextValue(2, 57 + 17, (uint8_t *)"  "); // 文字清空
-            }
-
-            // 还没取走架子
-            if (!JIAZI2_IN)
-            {
-                MyDacai.SetScreen(21); // 切换到取架提示
-                // 出缸在内
-                if (!CHUGANG_IN)
-                {
-                    // 弹出出缸
-                    SetOutVat_State(IOV_STATE_START);
-                }
-                break;
-            }
-            else
-            {
-                if (!CHUGANG_IN)
-                {
-                    MyDacai.SetScreen(2); // 切换到监控界面
-                }
-                MyZhan[18].Zhan = 0; // 占用清空
-                MyZhan[18].InUse = 0;
-                MyDacai.AnimationPlayFrame(2, 1 + 18, 0);          // 背景清空
-                MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
+                MyDacai.SetScreen(2);
             }
         }
 

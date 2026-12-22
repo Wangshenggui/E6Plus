@@ -8,6 +8,9 @@
 extern MOTO MOT[15];	// 15个电机
 extern DATA_Str MyData; // 电机配置结构体 喷胶等
 
+extern uint8_t OutVat_Lock;
+extern uint8_t FengPian_Done;   // 封片完成标志位
+
 /*定义key状态机结构体*/
 static DI_FSM_Structure *DI_KEY_JinGang_Fsm;
 static DI_FSM_Structure *DI_KEY_CuGang_Fsm;
@@ -59,6 +62,24 @@ void app_di_fsm_init()
 /*key状态机调用*/
 void app_di_fsm_run(uint32_t tick)
 {
+	// 到位
+	if(!CHUGANG_IN)
+	{
+		// 封片完成，恢复在1号缸位暂停的染色程序
+		for (uint8_t i = 0; i < RunALL; i++)
+		{
+			if (MyProgRun[i].progNum > 0 && MyProgRun[i].paused && MyProgRun[i].nowGang == 0)
+			{
+				if(FengPian_Done == 1)
+				{
+					MyProgRun[i].paused = 0; // 恢复运行
+					FengPian_Done = 0;
+					break;
+				}
+			}
+		}
+
+	}
 	DI_FSM_Run(DI_KEY_JinGang_Fsm, tick);
 	DI_FSM_Run(DI_KEY_CuGang_Fsm, tick);
 	DI_FSM_Run(DI_KEY_JGJiaZi_Fsm, tick);
@@ -80,55 +101,7 @@ void DI_Click_Callback(DI_ID id)
 	// 出缸按钮
 	case (DI_KEY_CuGang):
 	{
-		// 启动出缸状态机
-		SetOutVat_State(IOV_STATE_START);
-		// 还没取走架子
-		if (!JIAZI1_IN)
-		{
-			MyDacai.SetScreen(21); // 切换到取架提示
-			// 出缸在内
-			if (!CHUGANG_IN)
-			{
-				// 弹出出缸
-				SetOutVat_State(IOV_STATE_START);
-			}
-			break;
-		}
-		else
-		{
-			if (!CHUGANG_IN)
-			{
-				MyDacai.SetScreen(2); // 切换到监控界面
-			}
-			MyZhan[17].Zhan = 0; // 占用清空
-			MyZhan[17].InUse = 0;
-			MyDacai.AnimationPlayFrame(2, 1 + 17, 0);		   // 背景清空
-			MyDacai.SetTextValue(2, 57 + 17, (uint8_t *)"  "); // 文字清空
-		}
-
-		// 还没取走架子
-		if (!JIAZI2_IN)
-		{
-			MyDacai.SetScreen(21); // 切换到取架提示
-			// 出缸在内
-			if (!CHUGANG_IN)
-			{
-				// 弹出出缸
-				SetOutVat_State(IOV_STATE_START);
-			}
-			break;
-		}
-		else
-		{
-			if (!CHUGANG_IN)
-			{
-				MyDacai.SetScreen(2); // 切换到监控界面
-			}
-			MyZhan[18].Zhan = 0; // 占用清空
-			MyZhan[18].InUse = 0;
-			MyDacai.AnimationPlayFrame(2, 1 + 18, 0);		   // 背景清空
-			MyDacai.SetTextValue(2, 57 + 18, (uint8_t *)"  "); // 文字清空
-		}
+		RequestOutVat();
 	}
 	break;
 
