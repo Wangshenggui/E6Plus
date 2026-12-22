@@ -846,5 +846,7 @@ typedef struct
 #define ADDR_PP_RECOVERY_SPEED 0x280 // 回收速度
 // 1字节
 #define ADDR_PP_CLEAN_SPEED 0x281 // 清洗速度
+// 2字节
+#define ADDR_PP_POWER_ON_SPRAY_VOLUME 0x282 // 开机喷胶体积uL
 
 #endif

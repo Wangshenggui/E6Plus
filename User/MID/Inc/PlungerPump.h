@@ -59,6 +59,7 @@ extern uint8_t CleanVolume;
         uint8_t fillSpeed;       // 填充速度
         uint8_t recoverySpeed;   // 回收速度
         uint8_t cleanSpeed;      // 清洗速度
+        uint16_t powerOnSprayVolume; // 开机喷胶体积uL
 
         uint8_t init_state;      // 初始化子状态机
         uint8_t fill_state;      // 填充子状态机

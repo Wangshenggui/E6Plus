@@ -28,6 +28,7 @@ PlungerPump_Structure plungerPump_struct =
         .fillSpeed = 0,
         .recoverySpeed = 0,   // 回收速度
         .cleanSpeed = 0,      // 清洗速度
+        .powerOnSprayVolume = 0, // 开机喷胶体积uL
         .init_state = 0,
         .fill_state = 0,
         .recovery_state = 0,
@@ -290,14 +291,15 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
             // 复位完成，开始填充
             if (!MOT[MOTOZSB].Get_States())
             {
-                // 浸针复位不能中断正在进行的充胶。
-                CtrlPenBtnFlag=0;
-                MyWork.FLG_WRK_DJZ=21;
+                // 充胶会更新液体类型；二甲苯分支需留在废胶位继续置换残液。
+                const bool purgeAfterFill = LiquidType == 1;
+                CtrlPenBtnFlag = purgeAfterFill ? 2 : 0;
+                MyWork.FLG_WRK_DJZ = purgeAfterFill ? 1 : 21;
                 MyDacai.SetTextValue(2, 96, (uint8_t *)"充胶中...");
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"充胶中...");
                 // 充胶
                 PlungerPump_Fill(&plungerPump_struct, PPumpSourceRESIN, 5000);
-                ppump->init_state++;
+                ppump->init_state = purgeAfterFill ? 3 : 2;
             }
             break;
         }
@@ -313,6 +315,35 @@ void PlungerPump_Fsm(PlungerPump_Structure *ppump)
                 MyDacai.SetTextValue(32, 17, (uint8_t *)"就绪");
                 ppump->state = PLUNGER_PUMP_STATE_IDLE;
                 ppump->autofill = 1;    // 启动自动充胶
+            }
+            break;
+        }
+        case 3:
+        {
+            if (!MOT[MOTOZSB].Get_States() && MyWork.FLG_WRK_DJZ == 0xFF)
+            {
+                if ((MOT[MOTMTDJ].Code > (MyData.DJFJW - 1000)) && (MOT[MOTMTDJ].Code < (MyData.DJFJW + 1000)))
+                {
+                    MyDacai.SetTextValue(2, 96, (uint8_t *)"排出废胶");
+                    MyDacai.SetTextValue(32, 17, (uint8_t *)"排出废胶");
+                    PlungerPump_Dispense(ppump, ppump->powerOnSprayVolume);  // 排出一定废胶体积
+                    ppump->init_state = 4;
+                }
+                else
+                {
+                    CtrlPenBtnFlag = 2;
+                    MyWork.FLG_WRK_DJZ = 1;
+                }
+            }
+            break;
+        }
+        case 4:
+        {
+            if (!MOT[MOTOZSB].Get_States())
+            {
+                CtrlPenBtnFlag = 0;
+                MyWork.FLG_WRK_DJZ = 21;
+                ppump->init_state = 2;
             }
             break;
         }

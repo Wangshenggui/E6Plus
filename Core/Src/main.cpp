@@ -1686,6 +1686,7 @@ void OpenShowData(void)
     plungerPump_struct.fillSpeed = My_I2C.ReadOneByte(Add_FILLSPEED);     // 柱塞泵吸胶速度
     plungerPump_struct.recoverySpeed = My_I2C.ReadOneByte(ADDR_PP_RECOVERY_SPEED); // 柱塞泵回收速度
     plungerPump_struct.cleanSpeed = My_I2C.ReadOneByte(ADDR_PP_CLEAN_SPEED);      // 柱塞泵清洗速度
+    plungerPump_struct.powerOnSprayVolume = My_I2C.ReadTwoByte(ADDR_PP_POWER_ON_SPRAY_VOLUME); // 柱塞泵开机喷胶体积
     LiquidType = My_I2C.ReadOneByte(ADDR_PP_LIQUID_TYPE);
     CleanVolume = My_I2C.ReadOneByte(ADDR_PP_CLEAN_VOLUME);
     // if(LiquidType == 1)

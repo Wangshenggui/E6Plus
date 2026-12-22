@@ -4400,6 +4400,13 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         plungerPump_struct.cleanSpeed = RunTemp;
                     }
+                    else if (control_id == 28) // 开机排胶体积
+                    {
+                        My_I2C.WriteTwoByte(ADDR_PP_POWER_ON_SPRAY_VOLUME, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadTwoByte(ADDR_PP_POWER_ON_SPRAY_VOLUME);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        plungerPump_struct.powerOnSprayVolume = RunTemp; // 开机排胶体积
+                    }
                     break;
                 }
                 default:
