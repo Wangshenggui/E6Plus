@@ -23,7 +23,8 @@ extern "C"
 
     extern uint8_t OutVat_Lock;
 
-    void SetInVat_State(IOV_STATE state);
+    bool IsInVatOccupied(void);
+    bool SetInVat_State(IOV_STATE state);
     void SetOutVat_State(IOV_STATE state);
     bool IsOutVatReady(void);
     void RequestOutVat(void);

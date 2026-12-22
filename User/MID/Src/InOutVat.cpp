@@ -106,9 +106,39 @@ void InOutVat_Fsm(uint32_t tick)
 }
 
 //////////////////////
-void SetInVat_State(IOV_STATE state)
+bool IsInVatOccupied(void)
 {
+    const uint8_t gangNum = MyRanseMsg.FindGangByName("进缸");
+    if (gangNum == 0)
+    {
+        return false;
+    }
+    const uint8_t gang = gangNum - 1;
+    if (MyZhan[gang].Zhan || MyZhan[gang].InUse)
+    {
+        return true;
+    }
+    // 搬运启动时会提前清除缸位标记，任务离开进缸后才允许抽屉弹出。
+    for (uint8_t i = 0; i < RunALL; i++)
+    {
+        if (MyProgRun[i].progNum && MyProgRun[i].nowGang == gang)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool SetInVat_State(IOV_STATE state)
+{
+    if (state == IOV_STATE_START &&
+        (invat_fsm.state != IOV_STATE_IDLE || MOT[MOTOJG].Get_States() ||
+         (!MOT[MOTOJG].Rst_Read() && IsInVatOccupied())))
+    {
+        return false;
+    }
     invat_fsm.state = state;
+    return true;
 }
 void SetOutVat_State(IOV_STATE state)
 {
@@ -183,6 +213,11 @@ void InVat_Fsm(InOutVat_Structure *fsm, uint32_t tick)
         // 获取速度和位置
         if (fsm == &invat_fsm)
         {
+            if (!MOT[MOTOJG].Rst_Read() && IsInVatOccupied())
+            {
+                fsm->state = IOV_STATE_IDLE;
+                break;
+            }
             fsm->Out_End = MyData.JGEND;
             fsm->rst_speed = MyData.JGRST;
             fsm->speed = MyData.JGSPD;

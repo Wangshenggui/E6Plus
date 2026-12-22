@@ -2924,10 +2924,10 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                     }
                     else if (control_id == 69) // 单独封片
                     {
-                        // 标记为单独封片任务
-                        FengTaskFlag = 1;
-                        // 启动进缸状态机
-		                SetInVat_State(IOV_STATE_START);
+                        if (SetInVat_State(IOV_STATE_START))
+                        {
+                            FengTaskFlag = 1;
+                        }
                         // MyRanseMsg.Creat_Ranse(21);
                     }
                     break;

@@ -1,4 +1,5 @@
 #include "Root2Screen.h"
+#include "InOutVat.h"
 
 void Root2Screen::ButtonEvent_Handler(PCTRL_MSG msg, u8 control_id)
 {
@@ -201,6 +202,10 @@ void Root2Screen::HandleMotorPopup(uint16_t screen_id, PCTRL_MSG msg, u8 control
         // 在里面
         if (!MOT[MOTOJG].Rst_Read())
         {
+            if (IsInVatOccupied())
+            {
+                return;
+            }
             // 缸-出
             MOT[MOTOJG].Ctrl_Set(MyData.JGEND, MyData.JGSPD, 3);
         }
