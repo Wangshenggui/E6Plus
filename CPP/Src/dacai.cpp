@@ -4386,6 +4386,20 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         CleanVolume = RunTemp;                       //
                     }
+                    else if (control_id == 23) // 回收速度
+                    {
+                        My_I2C.WriteOneByte(ADDR_PP_RECOVERY_SPEED, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(ADDR_PP_RECOVERY_SPEED);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        plungerPump_struct.recoverySpeed = RunTemp;
+                    }
+                    else if (control_id == 25) // 清洗速度
+                    {
+                        My_I2C.WriteOneByte(ADDR_PP_CLEAN_SPEED, RunTemp);      // 写
+                        RunTemp = My_I2C.ReadOneByte(ADDR_PP_CLEAN_SPEED);      // 读
+                        SetTextValue(screen_id, control_id, RunTemp); // 显示
+                        plungerPump_struct.cleanSpeed = RunTemp;
+                    }
                     break;
                 }
                 default:

@@ -26,6 +26,8 @@ PlungerPump_Structure plungerPump_struct =
         .autofill = 0,                  // 开机初始化不启动自动充胶
         .spraySpeed = 0,
         .fillSpeed = 0,
+        .recoverySpeed = 0,   // 回收速度
+        .cleanSpeed = 0,      // 清洗速度
         .init_state = 0,
         .fill_state = 0,
         .recovery_state = 0,
@@ -81,7 +83,17 @@ void PlungerPump_Fill(PlungerPump_Structure *ppump, PPumpSource source, uint32_t
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机充胶动作
     MOT[MOTOZSB].Speed(1, 300);
-    MOT[MOTOZSB].Ctrl_Set(steps, ppump->fillSpeed, 8);
+    // 填充树胶
+    if (ppump->source == PPumpSourceRESIN)
+    {
+        // 使用充胶速度
+        MOT[MOTOZSB].Ctrl_Set(steps, ppump->fillSpeed, 8);
+    }
+    else
+    {
+        // 使用清洗速度
+        MOT[MOTOZSB].Ctrl_Set(steps, ppump->cleanSpeed, 8);
+    }
 }
 
 /*
@@ -105,7 +117,17 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     Valve_CtrlPath(ppump->source, ppump->dest);
     // 执行电机排胶动作
     MOT[MOTOZSB].Speed(1, 50);
-    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 3);
+    // 排树胶
+    if (ppump->source == PPumpSourceRESIN)
+    {
+        // 使用排胶速度
+        MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 3);
+    }
+    else
+    {
+        // 使用清洗速度
+        MOT[MOTOZSB].Ctrl_Set(-steps, ppump->cleanSpeed, 3);
+    }
 }
 
 /**
@@ -128,8 +150,8 @@ void PlungerPump_Recovery(PlungerPump_Structure *ppump, PPumpSource source, uint
     ppump->dest = PPumpDestPump;
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
-    // 执行电机充胶动作
-    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 8);
+    // 执行电机回收动作
+    MOT[MOTOZSB].Ctrl_Set(-steps, ppump->recoverySpeed, 8);
 }
 
 /**
