@@ -3257,14 +3257,34 @@ void RanseMsg::MoveUpDown(void)
     //		}
     case 22: // 判断是否到位
     {
+        // RanseMsg.h 里
+        static uint32_t zSettleTick = 0;   // Z轴到位稳定计时
         if (MOT[MOTZ].AskMotStaSucFlag)
         {
             if (((MOT[MOTZ].PZ10Suc == 1) && (MOT[MOTZ].PZ3Suc == 0)) || (MOT[MOTZ].PZ5Suc == 1)) // 6041h.bit10 = 1 && 6041h.bit12 = 0||6041.bit15 = 1 目标位置到达，定位完成
             {
-                UpDown = 0xFF;
+                /* ---- 到位后等 50ms 稳定再结束 ---- */
+                if (zSettleTick == 0)
+                {
+                    zSettleTick = HAL_GetTick();
+                }
+                if (HAL_GetTick() - zSettleTick >= 50)
+                {
+                    zSettleTick = 0;
+                    UpDown = 0xFF;
+                }
+                else
+                {
+                    /* 还在稳定等待中，继续轮询状态，不推进 */
+                    MOT[MOTZ].PZ10Suc = 2;
+                    MOT[MOTZ].PZ15Suc = 2;
+                    MOT[MOTZ].ASKMotState(MotState, 0x00, StaCod);
+                }
+                /* ---------------------------------------- */
             }
             else if ((MOT[MOTZ].PZ3Suc == 1) || ((MOT[MOTZ].Sta6041M & 0x07) == 0x00)) // 电机报警  释放
             {
+                zSettleTick = 0;   // 异常时清掉稳定计时
                 UpDown_ER = UpDown; // 记录错误位置，点击继续时从当前前一个位置工作
                 UpDown = 0XFE;      // 阻转
                 WarnMoto = MOTZ;    // 记录故障电机
