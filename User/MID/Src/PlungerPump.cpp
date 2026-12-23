@@ -116,16 +116,19 @@ void PlungerPump_Dispense(PlungerPump_Structure *ppump, uint32_t volume)
     ppump->dest = PPumpDestOutlet;
     // 选择阀
     Valve_CtrlPath(ppump->source, ppump->dest);
-    // 执行电机排胶动作
-    MOT[MOTOZSB].Speed(1, 50);
+    
     // 排树胶
     if (ppump->source == PPumpSourceRESIN)
     {
+        // 执行电机排胶动作
+        MOT[MOTOZSB].Speed(1, ppump->spraySpeed);
         // 使用排胶速度
         MOT[MOTOZSB].Ctrl_Set(-steps, ppump->spraySpeed, 3);
     }
     else
     {
+        // 执行电机排胶动作
+        MOT[MOTOZSB].Speed(1, 300);
         // 使用清洗速度
         MOT[MOTOZSB].Ctrl_Set(-steps, ppump->cleanSpeed, 3);
     }
