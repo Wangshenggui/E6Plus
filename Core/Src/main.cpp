@@ -1125,6 +1125,7 @@ void CanRProcessSlave(void) // 染色部分从板CAN信息处理
         case CodeVl: // 0x6064   电机编码器的实时值
         {
             MOT[MyRcan1.Can1Data.Add - 1397].Code = MyRcan1.Can1Data.Data[3] << 24 | MyRcan1.Can1Data.Data[2] << 16 | MyRcan1.Can1Data.Data[1] << 8 | MyRcan1.Can1Data.Data[0];
+            MOT[MyRcan1.Can1Data.Add - 1397].AskCodeSucFlag = 1;
             MOT[MyRcan1.Can1Data.Add - 1397].AskMotStaSucFlag = 1;
             MOT[MyRcan1.Can1Data.Add - 1397].Rx_SucFlag = 1; // 接收从板数据成功
             break;

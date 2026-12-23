@@ -5769,15 +5769,33 @@ void RanseMsg::MoveMove(void)
 uint8_t X_Code_CNT; // 问两遍X轴编码器
 void RanseMsg::TestXY(void)
 {
+    const uint8_t sourceGang = MyHand.ZhuaAble ? MyHand.HandOld : MyHand.HandNow;
+    const uint8_t targetGang = MyHand.ZhuaAble ? MyHand.HandNow : MyHand.HandNext;
+    const bool needsYClearance = (sourceGang == 0) && ((targetGang == 17) || (targetGang == 18));
+    constexpr int32_t yClearancePosition = 2000;
+    const auto pauseXY = [this](uint8_t motor, const char *message)
+    {
+        Xytest = 0xFE;
+        WarnMoto = motor;
+        Ran_Paused = 1;
+        SoundC = MyFlag.WARNTIME;
+        WarningFlag |= 0x01;
+        MyDacai.AnimationPlayFrame(18, motor == MOTX ? 21 : 23, 0);
+        MyDacai.SetTextValue(18, 2, (uint8_t *)message);
+        MyDacai.SetButtonValue(2, 157, 1);
+        MyDacai.SetScreen(18);
+    };
+
     switch (Xytest)
     {
-    case 1: // 设置X轴的位置模式
+    case 1:
+    case 0x60:
     {
         if (Zrst == 0xFF || Zrst == 0)
         {
             MOT[MOTX].SetMotModeFlag = 0;
             MOT[MOTX].SetMotMod(RunMode, 0x00, LocaM); // 运动模式 6060   01
-            Xytest++;
+            Xytest = 2;
         }
         break;
     }
@@ -5808,7 +5826,7 @@ void RanseMsg::TestXY(void)
             }
             else
             {
-                Xytest = 1;
+                Xytest = 0x60;
             }
         }
         else
@@ -6034,7 +6052,7 @@ void RanseMsg::TestXY(void)
             else
             {
                 MOT[MOTX].SetMotSpeedSucFlag = 1;
-                Xytest = 1;
+                Xytest = 0x60;
             }
         }
         else
@@ -6065,21 +6083,23 @@ void RanseMsg::TestXY(void)
         {
             if (MOT[MOTY].PZ2Suc == 1)
             {
-                // 判断目标缸位，决定是顺序还是并行
-                uint8_t targetGang = MyHand.ZhuaAble ? MyHand.HandNow : MyHand.HandNext;
-
-                // 18、19号缸(缸位17、18)：先Y后X，此处只能触发Y轴，X轴等Y到位后再触发
-                if ((targetGang == 17) || (targetGang == 18))
+                // Y连续驶向目标缸位，实际位置达到2000后才放行X。
+                if (needsYClearance)
                 {
+                    if (MyHand.StepYTemp < yClearancePosition)
+                    {
+                        pauseXY(MOTY, "Y轴目标小于避让位置XY13！");
+                        break;
+                    }
                     MOT[MOTY].SetMotEnFlag = 0;
-                    MOT[MOTY].SetMotEN(MotoCTL, 0x00, Moto1F); // Y轴先启动 0x6040  0x1F
-                    Xytest = 0x61;                             // 跳转到先Y后X流程
+                    MOT[MOTY].SetMotEN(MotoCTL, 0x00, Moto1F);
+                    Xytest = 0x61;
                 }
                 else
                 {
                     MOT[MOTX].SetMotEnFlag = 0;
                     MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto1F); // 电机使能0x6040  0x1F
-                    if (targetGang == 0)                       // 1号缸(转运车)：先X后Y
+                    if ((targetGang == 0) && !((sourceGang >= 1) && (sourceGang <= 8)))
                     {
                         Xytest++; // 进入case 14
                     }
@@ -6158,7 +6178,7 @@ void RanseMsg::TestXY(void)
                 if (SendCount > 200) // 超过200次报警   但不暂停
                 {
                     SendCount = 0;
-                    Xytest = 1;
+                    Xytest = 0x60;
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
                     // 监控界面2 控件104 显示错误状态
@@ -6268,7 +6288,7 @@ void RanseMsg::TestXY(void)
                 if (SendCount > 200)
                 {
                     SendCount = 0;
-                    Xytest = 1;
+                    Xytest = 0x60;
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
                     MyDacai.SetTextValue(18, 2, (uint8_t *)"发送启动超次XY19！");
@@ -6378,7 +6398,7 @@ void RanseMsg::TestXY(void)
                 if (SendCount > 200)
                 {
                     SendCount = 0;
-                    Xytest = 1;
+                    Xytest = 0x60;
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
                     MyDacai.SetTextValue(18, 2, (uint8_t *)"发送启动超次XY51！");
@@ -6444,7 +6464,7 @@ void RanseMsg::TestXY(void)
                 if (SendCount > 200)
                 {
                     SendCount = 0;
-                    Xytest = 1;
+                    Xytest = 0x60;
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
                     MyDacai.SetTextValue(18, 2, (uint8_t *)"发送启动超次XY53！");
@@ -6539,15 +6559,17 @@ void RanseMsg::TestXY(void)
         }
         break;
     }
-    //============= 先Y后X移动流程（18、19号缸）=============
-    case 0x61: // Y轴启动确认（case 13 已触发Y轴）
+    //============= Y连续运动，越过2000后放行X =============
+    case 0x61:
     {
         if (MOT[MOTY].SetMotEnSucFlag)
         {
             MOT[MOTY].AskMotStaFlag = 0;
             MOT[MOTY].PZ2Suc = 0;
-            MOT[MOTY].ASKMotState(MotState, 0x00, 0x01);
-            Xytest++;
+            MOT[MOTY].PZ3Suc = 2;
+            MOT[MOTY].PZ7Suc = 2;
+            MOT[MOTY].ASKMotState(MotState, 0x00, StaCod);
+            Xytest = 0x62;
         }
         else
         {
@@ -6555,108 +6577,78 @@ void RanseMsg::TestXY(void)
         }
         break;
     }
-    case 0x62: // 等待Y轴启动成功
+    case 0x62:
+    case 0x63:
     {
         if (MOT[MOTY].AskMotStaSucFlag)
         {
-            if (MOT[MOTY].PZ2Suc == 1) // Y轴启动成功
+            if ((MOT[MOTY].PZ3Suc == 1) || (MOT[MOTY].PZ7Suc == 1))
+            {
+                pauseXY(MOTY, "Y轴错误XY63！");
+            }
+            else if (MOT[MOTY].PZ2Suc == 1)
             {
                 SendCount = 0;
-                Xytest++; // 进入等待Y轴到位
+                MOT[MOTY].AskMotStaFlag = 0;
+                MOT[MOTY].AskCodeSucFlag = 0;
+                MOT[MOTY].ASKMotState(CodeVl, 0x00, 0x00);
+                Xytest = 0x64;
             }
-            else if (MOT[MOTY].PZ7Suc == 1)
+            else if (++SendCount > 200)
             {
-                Xytest = 0XFE;
-                WarnMoto = MOTY;
-                Ran_Paused = 1;
-                SoundC = MyFlag.WARNTIME;
-                WarningFlag = WarningFlag | 0x01;
-                MyDacai.AnimationPlayFrame(18, 23, 0);
-                MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY62！");
-                MyDacai.SetButtonValue(2, 157, 1);
-                MyDacai.SetScreen(18);
+                pauseXY(MOTY, "Y轴未运行XY63！");
             }
             else
             {
-                SendCount++;
-                if (SendCount > 200)
-                {
-                    SendCount = 0;
-                    Xytest = 1;
-                    SoundC = MyFlag.WARNTIME;
-                    WarningFlag = WarningFlag | 0x01;
-                    MyDacai.SetTextValue(18, 2, (uint8_t *)"发送启动超次XY62！");
-                    MyDacai.SetScreen(18);
-                }
-                else
-                {
-                    MOT[MOTY].SetMotEnFlag = 0;
-                    MOT[MOTY].SetMotEN(MotoCTL, 0x00, Moto0F);
-                    Xytest = 12;
-                }
-            }
-        }
-        else
-        {
-            MOT[MOTY].ASKMotState(MotState, 0x00, 0x01);
-        }
-        break;
-    }
-    case 0x63: // 等待Y轴到位
-    {
-        MOT[MOTY].AskMotStaFlag = 0;
-        MOT[MOTY].PZ10Suc = 2;
-        MOT[MOTY].PZ7Suc = 2;
-        MOT[MOTY].ASKMotState(MotState, 0x00, StaCod);
-        Xytest++;
-        break;
-    }
-    case 0x64: // 判断Y轴是否到位
-    {
-        if (MOT[MOTY].AskMotStaSucFlag)
-        {
-            if ((MOT[MOTY].PZ10Suc == 1) && (MOT[MOTY].PZ7Suc == 0)) // Y轴到位
-            {
-                // Y轴到位，现在启动X轴
-                MOT[MOTX].SetMotEnFlag = 0;
-                MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto1F); // X轴启动
-                Xytest++;
-            }
-            else if (MOT[MOTY].PZ7Suc == 1)
-            {
-                Xytest = 0XFE;
-                WarnMoto = MOTY;
-                Ran_Paused = 1;
-                SoundC = MyFlag.WARNTIME;
-                WarningFlag = WarningFlag | 0x01;
-                MyDacai.AnimationPlayFrame(18, 23, 0);
-                MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY64！");
-                MyDacai.SetButtonValue(2, 157, 1);
-                MyDacai.SetScreen(18);
-            }
-            else // Y轴还在运动，继续查询
-            {
-                MOT[MOTY].PZ10Suc = 2;
-                MOT[MOTY].PZ7Suc = 2;
+                MOT[MOTY].AskMotStaFlag = 0;
                 MOT[MOTY].ASKMotState(MotState, 0x00, StaCod);
             }
         }
         else
         {
-            MOT[MOTY].PZ10Suc = 2;
-            MOT[MOTY].PZ7Suc = 2;
             MOT[MOTY].ASKMotState(MotState, 0x00, StaCod);
         }
         break;
     }
-    case 0x65: // X轴启动后等待确认
+    case 0x64:
+    {
+        // 只有本次编码器应答才能放行X，状态字应答和缓存坐标均不能代替。
+        if (MOT[MOTY].AskCodeSucFlag)
+        {
+            MOT[MOTY].AskCodeSucFlag = 0;
+            if (MOT[MOTY].Code >= yClearancePosition)
+            {
+                MOT[MOTX].SetMotEnFlag = 0;
+                MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto1F);
+                SendCount = 0;
+                Xytest = 0x65;
+            }
+            else
+            {
+                MOT[MOTY].AskMotStaFlag = 0;
+                MOT[MOTY].PZ2Suc = 0;
+                MOT[MOTY].PZ3Suc = 2;
+                MOT[MOTY].PZ7Suc = 2;
+                MOT[MOTY].ASKMotState(MotState, 0x00, StaCod);
+                Xytest = 0x63;
+            }
+        }
+        else
+        {
+            MOT[MOTY].ASKMotState(CodeVl, 0x00, 0x00);
+        }
+        break;
+    }
+    case 0x65:
     {
         if (MOT[MOTX].SetMotEnSucFlag)
         {
             MOT[MOTX].AskMotStaFlag = 0;
             MOT[MOTX].PZ2Suc = 0;
-            MOT[MOTX].ASKMotState(MotState, 0x00, 0x01);
-            Xytest++;
+            MOT[MOTX].PZ3Suc = 2;
+            MOT[MOTX].PZ7Suc = 2;
+            MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
+            Xytest = 0x66;
         }
         else
         {
@@ -6664,93 +6656,84 @@ void RanseMsg::TestXY(void)
         }
         break;
     }
-    case 0x66: // X轴定位触发确认
+    case 0x66:
     {
         if (MOT[MOTX].AskMotStaSucFlag)
         {
-            if (MOT[MOTX].PZ2Suc == 1) // X轴启动成功
+            if ((MOT[MOTX].PZ3Suc == 1) || (MOT[MOTX].PZ7Suc == 1))
+            {
+                pauseXY(MOTX, "X轴错误XY66！");
+            }
+            else if (MOT[MOTX].PZ2Suc == 1)
             {
                 SendCount = 0;
-                Xytest++; // 进入等待X轴到位
+                MOT[MOTX].AskMotStaFlag = 0;
+                MOT[MOTX].PZ10Suc = 2;
+                MOT[MOTX].PZ7Suc = 2;
+                MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
+                Xytest = 0x54;
             }
-            else if (MOT[MOTX].PZ7Suc == 1)
+            else if (++SendCount > 200)
             {
-                Xytest = 0XFE;
-                WarnMoto = MOTX;
-                Ran_Paused = 1;
-                SoundC = MyFlag.WARNTIME;
-                WarningFlag = WarningFlag | 0x01;
-                MyDacai.AnimationPlayFrame(18, 21, 0);
-                MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY66！");
-                MyDacai.SetButtonValue(2, 157, 1);
-                MyDacai.SetScreen(18);
+                pauseXY(MOTX, "发送启动超次XY66！");
             }
             else
             {
-                SendCount++;
-                if (SendCount > 200)
-                {
-                    SendCount = 0;
-                    Xytest = 1;
-                    SoundC = MyFlag.WARNTIME;
-                    WarningFlag = WarningFlag | 0x01;
-                    MyDacai.SetTextValue(18, 2, (uint8_t *)"发送启动超次XY66！");
-                    MyDacai.SetScreen(18);
-                }
-                else
-                {
-                    MOT[MOTX].SetMotEnFlag = 0;
-                    MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto0F);
-                    Xytest = 10;
-                }
+                MOT[MOTX].SetMotEnFlag = 0;
+                MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto0F);
+                Xytest = 0x67;
             }
         }
         else
         {
-            MOT[MOTX].ASKMotState(MotState, 0x00, 0x01);
+            MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
         }
         break;
     }
-    case 0x67: // 等待X轴到位
+    case 0x67:
     {
-        MOT[MOTX].AskMotStaFlag = 0;
-        MOT[MOTX].PZ10Suc = 2;
-        MOT[MOTX].PZ7Suc = 2;
-        MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
-        Xytest++;
+        // X启动重试只操作X，不能重置仍在运动的Y。
+        if (MOT[MOTX].SetMotEnSucFlag)
+        {
+            MOT[MOTX].AskMotStaFlag = 0;
+            MOT[MOTX].PZ2Suc = 0;
+            MOT[MOTX].PZ3Suc = 2;
+            MOT[MOTX].PZ7Suc = 2;
+            MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
+            Xytest = 0x68;
+        }
+        else
+        {
+            MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto0F);
+        }
         break;
     }
-    case 0x68: // 判断X轴是否到位
+    case 0x68:
     {
         if (MOT[MOTX].AskMotStaSucFlag)
         {
-            if ((MOT[MOTX].PZ10Suc == 1) && (MOT[MOTX].PZ7Suc == 0)) // X轴到位，完成
+            if ((MOT[MOTX].PZ3Suc == 1) || (MOT[MOTX].PZ7Suc == 1))
             {
-                Xytest = 0xFF; // XY都到位，完成
+                pauseXY(MOTX, "X轴错误XY68！");
             }
-            else if (MOT[MOTX].PZ7Suc == 1)
+            else if (MOT[MOTX].PZ2Suc == 1)
             {
-                Xytest = 0XFE;
-                WarnMoto = MOTX;
-                Ran_Paused = 1;
-                SoundC = MyFlag.WARNTIME;
-                WarningFlag = WarningFlag | 0x01;
-                MyDacai.AnimationPlayFrame(18, 21, 0);
-                MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY68！");
-                MyDacai.SetButtonValue(2, 157, 1);
-                MyDacai.SetScreen(18);
+                MOT[MOTX].SetMotEnFlag = 0;
+                MOT[MOTX].SetMotEN(MotoCTL, 0x00, Moto1F);
+                Xytest = 0x65;
             }
-            else // X轴还在运动，继续查询
+            else if (++SendCount > 200)
             {
-                MOT[MOTX].PZ10Suc = 2;
-                MOT[MOTX].PZ7Suc = 2;
+                pauseXY(MOTX, "X轴未准备好XY68！");
+            }
+            else
+            {
+                MOT[MOTX].AskMotStaFlag = 0;
                 MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
             }
         }
         else
         {
-            MOT[MOTX].PZ10Suc = 2;
-            MOT[MOTX].PZ7Suc = 2;
             MOT[MOTX].ASKMotState(MotState, 0x00, StaCod);
         }
         break;
@@ -10105,7 +10088,7 @@ void RanseMsg::WarningClear(uint8_t motor) // 消除报警
         }
         else if (Xytest == 0xFE) // XY走位错误  消除错误
         {
-            Xytest = 1; // 重新走
+            Xytest = 0x60;
         }
         else if (Xytest1 == 0xFE) // XY走位错误  消除错误
         {
