@@ -5772,7 +5772,7 @@ void RanseMsg::TestXY(void)
     const uint8_t sourceGang = MyHand.ZhuaAble ? MyHand.HandOld : MyHand.HandNow;
     const uint8_t targetGang = MyHand.ZhuaAble ? MyHand.HandNow : MyHand.HandNext;
     const bool needsYClearance = (sourceGang == 0) && ((targetGang == 17) || (targetGang == 18));
-    constexpr int32_t yClearancePosition = 2000;
+    constexpr int32_t yClearancePosition = 1000;
     const auto pauseXY = [this](uint8_t motor, const char *message)
     {
         Xytest = 0xFE;

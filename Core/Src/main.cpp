@@ -279,7 +279,7 @@ int main(void)
     My_Flash.Begin();            // FLASH 初始化
     My_LED.Begin(0);             // LED
     My_BEEP.Begin(10);           // BEEP
-    MyDacai.begin(&USBTTL_uart1); // 大彩屏，使用串口1（USART1）
+    MyDacai.begin(&Dacai_uart2); // 大彩屏，使用串口1（USART1）
     if (My_I2C.Check())
     {
         My_LED.Blink(20, 50);

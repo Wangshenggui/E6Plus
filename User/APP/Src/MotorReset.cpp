@@ -63,9 +63,12 @@ void MotorRest_Init(void)
 	MyRst.FLG_RST_JG = 1;
 	MyRst.FLG_RST_FALL = 2; // 下一步
 
-	// 触发小车复位
-	SetMotorRestState(CarMot, MOTRES_STATE_RESET_START);
-	MyDacai.SetTextValue(0, 3, (uint8_t *)"小车电机复位...");
+	// // 触发小车复位
+	// SetMotorRestState(CarMot, MOTRES_STATE_RESET_START);
+	// MyDacai.SetTextValue(0, 3, (uint8_t *)"小车电机复位...");
+	// 触发推片复位
+	SetMotorRestState(TuiPianMot, MOTRES_STATE_RESET_START);
+	MyDacai.SetTextValue(0, 3, (uint8_t *)"小车推片复位...");
 }
 
 /* 运行电机复位状态机 */
@@ -130,9 +133,12 @@ void MotorRest_OnDone(uint8_t mot_index)
 	{
 		MOT[MOTOTP].Set_Position(0);
 		MyRst.FLG_RST_TPD = 0x80;
-		// 触发压片复位
-		SetMotorRestState(YaPianMot, MOTRES_STATE_RESET_START);
-		MyDacai.SetTextValue(0, 3, (uint8_t *)"压片电机复位...");
+		// // 触发压片复位
+		// SetMotorRestState(YaPianMot, MOTRES_STATE_RESET_START);
+		// MyDacai.SetTextValue(0, 3, (uint8_t *)"压片电机复位...");
+		// 触发升降电机复位
+		SetMotorRestState(ShengJiangMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t *)"升降电机复位...");
 	}
 	break;
 	case (MOTOSJ): // 升降电机复位完成
@@ -147,11 +153,14 @@ void MotorRest_OnDone(uint8_t mot_index)
 	case (MOTOCZ): // 叉子电机复位完成
 	{
 		MOT[MOTOCZ].Set_Position(0);
-		MOT[MOTOCZ].Ctrl_Set(MyData.CZEND - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3); // 到水平位置
+		// MOT[MOTOCZ].Ctrl_Set(MyData.CZEND - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3); // 到水平位置
 		MyRst.FLG_RST_CZD = 0x80;
-		// 触发推片
-		SetMotorRestState(TuiPianMot, MOTRES_STATE_RESET_START);
-		MyDacai.SetTextValue(0, 3, (uint8_t *)"推片电机复位...");
+		// // 触发推片
+		// SetMotorRestState(TuiPianMot, MOTRES_STATE_RESET_START);
+		// MyDacai.SetTextValue(0, 3, (uint8_t *)"推片电机复位...");
+		// 触发小车复位
+		SetMotorRestState(CarMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t *)"小车电机复位...");
 	}
 	break;
 	case (MOTOCar): // 小车电机复位完成
@@ -159,10 +168,14 @@ void MotorRest_OnDone(uint8_t mot_index)
 		MOT[MOTOCar].SetEndCheck(1); // 使能小车终点检测
 		// 走到终点位置
 		MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARRST, 3);
+		MOT[MOTOCZ].Ctrl_Set(MyData.CZEND - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3); // 到水平位置
 
-		// 触发升降电机复位
-		SetMotorRestState(ShengJiangMot, MOTRES_STATE_RESET_START);
-		MyDacai.SetTextValue(0, 3, (uint8_t *)"升降电机复位...");
+		// 触发压片复位
+		SetMotorRestState(YaPianMot, MOTRES_STATE_RESET_START);
+		MyDacai.SetTextValue(0, 3, (uint8_t *)"压片电机复位...");
+		// // 触发升降电机复位
+		// SetMotorRestState(ShengJiangMot, MOTRES_STATE_RESET_START);
+		// MyDacai.SetTextValue(0, 3, (uint8_t *)"升降电机复位...");
 	}
 	break;
 	case (MOTOJG): // 进电机复位完成
