@@ -3906,13 +3906,6 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                         SetTextValue(screen_id, control_id, RunTemp); // 显示
                         CZLYTim = RunTemp;
                     }
-                    else if (control_id == 22) // 小车玻片检测位置
-                    {
-                        My_I2C.WriteTwoByte(Add_CARCHECK, RunTemp);       // 写
-                        RunTemp = My_I2C.ReadTwoByte(Add_CARCHECK);       // 读
-                        SetTextValue(screen_id, control_id, RunTemp); // 显示
-                        MyData.CARCHECK = RunTemp;
-                    }
                     break;
                 }
                 case 12: // Root2  染色机X Y  Z电机配置参数
@@ -4033,8 +4026,18 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                 }
                 case 13: // Root2  缸位定位界面
                 {
+                    if (control_id >= 2 && control_id <= 4 &&
+                        (MyRanseMsg.GangNum < 1 || MyRanseMsg.GangNum > 19))
+                    {
+                        break;
+                    }
                     if (control_id == 1) // 缸位编号 读取缸位号然后读取缸位的地址
                     {
+                        if (RunTemp < 1 || RunTemp > 19)
+                        {
+                            MyRanseMsg.GangNum = 0;
+                            break;
+                        }
                         MyRanseMsg.GangNum = RunTemp; // 当前缸位
                         MyHand.HandNow = RunTemp - 1;
                         MyHand.HandNext = RunTemp - 1;
@@ -4217,6 +4220,10 @@ void DACAI::ProcessMessage(PCTRL_MSG msg, uint16_t size)
                 }
                 case 27: // 喷胶管理界面
                 {
+                    if (control_id < 1 || control_id > 10)
+                    {
+                        break;
+                    }
                     My_I2C.WriteOneByte(Add_PJBC1 + (control_id - 1), RunTemp);              // 写喷胶补偿
                     PJBC[control_id - 1] = My_I2C.ReadOneByte(Add_PJBC1 + (control_id - 1)); // 读
                     SetTextValue(screen_id, control_id, PJBC[control_id - 1]);               // 显示

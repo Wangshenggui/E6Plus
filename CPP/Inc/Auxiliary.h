@@ -709,8 +709,6 @@ typedef struct
 #define Add_CARSPD 0x15E // 小车工作速度
 // 2字节
 #define Add_CAREND 0x160 // 小车工作位置
-// 2字节
-#define Add_CARCHECK 0x281 // 小车玻片检测位置
 
 // 再从0x172 开始
 //  2字节

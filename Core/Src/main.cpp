@@ -269,7 +269,6 @@ int main(void)
     My485_uart6.Begin(6, 9600);         // 485 串口6通讯   连接温控器
     MyNet_uart7.Begin(7, 115200);       // NET转串口7通讯
     My_APP_Tim.BeginUs(5);              // 10us
-    My_APP_Tim.BeginMs(10);             // 10MS
     MX_TIM14_Init();                    // TIM14初始化
     //  HAL_TIM_Base_Start_IT(&htim14);                  //开启定时器中断
     IN_GPIO_Init();              // 输入配置
@@ -280,11 +279,35 @@ int main(void)
     My_LED.Begin(0);             // LED
     My_BEEP.Begin(10);           // BEEP
     MyDacai.begin(&Dacai_uart2); // 大彩屏，使用串口1（USART1）
-    if (My_I2C.Check())
+
+    constexpr uint8_t maxReadAttempts = 3;
+    bool firstFlagReadOk = false;
+    for (uint8_t attempt = 0; attempt < maxReadAttempts; ++attempt)
     {
-        My_LED.Blink(20, 50);
-        My_BEEP.Blink(10, 28, 3);
+        if (My_I2C.Read(&MyFlag.FIRSTFLAG, Add_FIRSTFLAG, 1))
+        {
+            firstFlagReadOk = true;
+            break;
+        }
+        if (attempt + 1 < maxReadAttempts)
+        {
+            delay_ms(10);
+        }
     }
+    if (!firstFlagReadOk)
+    {
+        for (;;)
+        {
+            MyDacai.SetScreen(0);
+            MyDacai.SetTextValue(0, 3, (uint8_t *)"EEPROM读取失败，请检查后重启");
+            delay_ms(1000);
+        }
+    }
+
+    // TIM5 中的屏幕保存也会访问 EEPROM，必须等复位标志读完再启动。
+    My_APP_Tim.BeginMs(10);
+    My_LED.Blink(20, 50);
+    My_BEEP.Blink(10, 28, 3);
     My_Adc.Begin();                                       // ADC初始化
     My_Dac.Begin();                                       // DAC初始化
     MYRTC.RTC_Get_Time(&NowTM);                           // 获取当前系统时间
@@ -1331,9 +1354,8 @@ void OpenShowData(void)
     MyDacai.SetTextValue(13, 34, Produc_N); // 当前第几台
     Produc_WLUser = My_I2C.ReadTwoByte(Add_WL_num);
     MyDacai.SetTextValue(13, 13, Produc_WLUser); // 物联网用户第几台
-    // 先判断是否恢复出厂设置是否第一次开机
-    MyFlag.FIRSTFLAG = My_I2C.ReadOneByte(Add_FIRSTFLAG); // 恢复出厂设置标志位
     MyData.OPEN_PRO = My_I2C.ReadOneByte(Add_OPEN_PRO);   // 读开启罩子是否保护
+    // FIRSTFLAG 已在启动 TIM5 前确认读成功，这里不能再用无状态接口重读。
     if (MyFlag.FIRSTFLAG == 0xFF)                         // 深度复位直接坐标啥的都改变
     {
         MyRanseMsg.Gang_first_boot();                        // 缸位初始化
@@ -1707,8 +1729,6 @@ void OpenShowData(void)
     MyDacai.SetTextValue(11, 19, MyData.CARSPD);    //
     MyData.CAREND = My_I2C.ReadTwoByte(Add_CAREND); // 小车工作位置
     MyDacai.SetTextValue(11, 20, MyData.CAREND);    //
-    MyData.CARCHECK = My_I2C.ReadTwoByte(Add_CARCHECK); // 小车玻片检测位置
-    MyDacai.SetTextValue(11, 22, MyData.CARCHECK);    //
     // ROOT2染色X Y Z 配置
     MyData.X_ACC = My_I2C.ReadTwoByte(Add_X_ACC);             // X电机复位值
     MyDacai.SetTextValue1(12, 10, MyData.X_ACC);              //
