@@ -1,5 +1,12 @@
 #include "RanseMsg.h"
 #include "InOutVat.h"
+
+static bool IsTransferRackDestinationOccupied(uint8_t gang)
+{
+    // 1 号位内部索引为 0，架子在位时 PD15 为低电平。
+    return gang == 0 && JIAZI_IN == GPIO_PIN_RESET;
+}
+
 /**************************************************
 **程序信息存放在FLASH里面 简便起见一页一套程序
 **默认0-19共20页
@@ -4272,6 +4279,10 @@ void RanseMsg::MoveMove(void)
     {
     case 1: // 查询Z轴编码器的值
     {
+        if (IsTransferRackDestinationOccupied(MyHand.HandNext))
+        {
+            break;
+        }
         MOT[MOTZ].AskMotStaFlag = 0;
         MOT[MOTZ].ASKMotState(CodeVl, 0x00, 0x00); // 查询编码器的值
         Move++;
@@ -5117,6 +5128,10 @@ void RanseMsg::MoveMove(void)
     }
     case 35: // XY运动去放
     {
+        if (IsTransferRackDestinationOccupied(MyHand.HandNext))
+        {
+            break;
+        }
         MyHand.ZhuaAble = 0; // 缸位
         if ((MyHand.HandNext == 13 || MyHand.HandNext == 7 || MyHand.HandNext == 0) && (MyHand.HandNow == 19 || MyHand.HandNow == 20 || MyHand.HandNow == 24 || MyHand.HandNow == 25 || MyHand.HandNow == 26 || MyHand.HandNow == 27))
         {
@@ -5150,6 +5165,10 @@ void RanseMsg::MoveMove(void)
     }
     case 37: // XY到位以后要静止一段时间，防止架子晃动厉害
     {
+        if (IsTransferRackDestinationOccupied(MyHand.HandNext))
+        {
+            break;
+        }
         if ((uint32_t)(HAL_GetTick() - MoveSettleTick) >= MOVE_SETTLE_MS)
         {
             MyProgRun[MyHand.RunName].nowDelay = MyProgRun[MyHand.RunName].runStep[0].Time; // 开始新步骤的倒计时
@@ -5301,6 +5320,11 @@ void RanseMsg::MoveMove(void)
     }
     case 44: // 定位命令触发
     {
+        // 在发送下降指令前再读一次，防止等待 XY 到位期间转运车被占用。
+        if (IsTransferRackDestinationOccupied(MyHand.HandNext))
+        {
+            break;
+        }
         if (MOT[MOTZ].AskMotStaSucFlag)
         {
             if (MOT[MOTZ].PZ2Suc == 1)
@@ -5345,7 +5369,7 @@ void RanseMsg::MoveMove(void)
             MOT[MOTZ].ASKMotState(MotState, 0x00, 0x01); // 查询状态字6041
             Move++;
         }
-        else
+        else if (!IsTransferRackDestinationOccupied(MyHand.HandNext))
         {
             MOT[MOTZ].SetMotEN(MotoCTL, 0x00, Moto1F); // 电机使能0x6040  0x1F
         }
@@ -7361,9 +7385,15 @@ void RanseMsg::CZTest(void)
 void RanseMsg::HandWork(void)
 {
     int32_t SurPlus_P; // 剩余的片数
+    const bool startingPickup = CanWork == 1 || CanWork == 11;
+    if ((startingPickup || CanWork == 2 || CanWork == 3 || CanWork == 12) &&
+        IsTransferRackDestinationOccupied(MyHand.HandNext))
+    {
+        return;
+    }
     const bool usesOutVat = MyHand.HandNow == 17 || MyHand.HandNow == 18 ||
                             MyHand.HandNext == 17 || MyHand.HandNext == 18;
-    if ((CanWork == 1 || CanWork == 11) && usesOutVat)
+    if (startingPickup && usesOutVat)
     {
         // 抓架前才锁住抽屉，满位等待期间必须允许取架。
         if (!IsOutVatReady() ||
@@ -7868,10 +7898,9 @@ void RanseMsg::HandWork(void)
         {
             if (MyProgRun[MyHand.RunName].nowDelay < MyFlag.PRETIME) // 倒计时结束了
             {
-                // 这里应判断一下缸位是小车吗，如果是不后退上升，应该执行小车动作
-                if (MyHand.HandNext == 0) // 是小车先判读是否推片到位
+                // 架子在位确认由 case 13 在放架结束后触发。
+                if (MyHand.HandNext == 0)
                 {
-                    MyRanseMsg.CZtest = 1;
                     MyRanseMsg.Check_Code = 0;
                     FengOnlyFlag = 0;
                     MyRanseMsg.Goto = 1;
@@ -7913,7 +7942,7 @@ void RanseMsg::HandWork(void)
     {
         if (MyRanseMsg.Move == 0xFF) // 等待完成
         {
-            if (MyHand.JingQue > 1 && !usesOutVat) // 出缸抽屉移动前必须后退升起
+            if (MyHand.JingQue > 1 && !usesOutVat && MyHand.HandNext != 0) // 抽屉及转运车必须走放架后的收尾流程
             {
                 CanWork = 15;
             }
@@ -9017,6 +9046,10 @@ uint8_t RanseMsg::FindChack(uint8_t Gang, uint8_t Zhan)
     {
         if (!strcmp((char *)MyGang.GangData[A].Name, (char *)MyGang.GangData[Gang].Name)) // 试剂名相同
         {
+            if (IsTransferRackDestinationOccupied(A))
+            {
+                continue;
+            }
             if ((A == 17 || A == 18) &&
                 (!IsOutVatReady() || (A == 17 && !JIAZI1_IN) || (A == 18 && !JIAZI2_IN)))
             {

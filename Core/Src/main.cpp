@@ -957,38 +957,39 @@ extern "C"
         }
         case GPIO_PIN_10:
         {
-            int32_t curPos = MOT[MOTOCar].Get_Position();
+            extern volatile bool PianZi_ScanActive;
+            if (!PianZi_ScanActive || !MOT[MOTOCar].Get_States())
+            {
+                break;
+            }
+            const uint32_t curPos = MOT[MOTOCar].Get_Position();
 
             if (HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_10) == GPIO_PIN_RESET)
             {
                 if (PianZi_EdgeFlag1 == 0)
                 {
-                    // 第一次：记录起点，作为固定参考点
-                    PianZi_EdgeFlag1 = 1;              // 用 1 表示已初始化，避免 curPos 为 0 时判断失效
-                    PianZiPosition1[0] = curPos;                 // ★ 参考点
-                    PianZi_Count1 = 1;                 // 已有 1 个数据
+                    PianZi_EdgeFlag1 = 1;
+                    PianZiPosition1[0] = curPos;
+                    PianZi_Count1 = 1;
                 }
-                else
+                else if (PianZi_Count1 < sizeof(PianZiPosition1) / sizeof(PianZiPosition1[0]))
                 {
-                    // 相对 PianZiPosition1[0] 的偏移
                     PianZiPosition1[PianZi_Count1] = PianZiPosition1[0] - curPos;
-                    PianZi_Count1++;
+                    ++PianZi_Count1;
                 }
             }
             else
             {
                 if (PianZi_EdgeFlag2 == 0)
                 {
-                    // 第一次：记录起点，作为固定参考点
-                    PianZi_EdgeFlag2 = 1;              // 用 1 表示已初始化，避免 curPos 为 0 时判断失效
-                    PianZiPosition2[0] = curPos;                 // ★ 参考点
-                    PianZi_Count2 = 1;                 // 已有 1 个数据
+                    PianZi_EdgeFlag2 = 1;
+                    PianZiPosition2[0] = curPos;
+                    PianZi_Count2 = 1;
                 }
-                else
+                else if (PianZi_Count2 < sizeof(PianZiPosition2) / sizeof(PianZiPosition2[0]))
                 {
-                    // 相对 PianZiPosition2[0] 的偏移
                     PianZiPosition2[PianZi_Count2] = PianZiPosition2[0] - curPos;
-                    PianZi_Count2++;
+                    ++PianZi_Count2;
                 }
             }
             break;

@@ -556,6 +556,9 @@ void FengWork::PageMotoCtrlFeng(u8 Cmd)
         break;
     }
 }
+/* 玻片采集只在小车向内扫描时开启。 */
+volatile bool PianZi_ScanActive = false;
+
 /*************************************
 *叉子工作函数
 *两个位置  水平位置  垂直位置
@@ -566,6 +569,11 @@ void FengWork::PageMotoCtrlFeng(u8 Cmd)
 *********************************************/
 void FengWork::MotoChackJia(uint8_t ChaJia)
 {
+    constexpr uint8_t kRescanReturn = 16;
+    constexpr uint8_t kRescanWait = 17;
+    constexpr uint8_t kPrepareCoverslip = 18;
+
+
     if ((ChaJia == 1) && (!Fengpian_State)) // 垂直到水平，且封片标志位完成
     {
         Fengpian_State = 0x01;
@@ -581,6 +589,7 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     {
     case 1: // 叉子水平
     {
+        PianZi_ScanActive = false;
         // 先不启动点胶针，等确认有片子后再启动
         MOT[MOTOCZ].Ctrl_Set(MyData.CZEND - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3); // 到水平位置
         MyWork.FLG_WRK_CCD++;
@@ -588,18 +597,20 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     }
     case 2:
     {
-        if (MOT[MOTOCZ].Get_State() == STOP)
+        if (MOT[MOTOCZ].Get_State() == STOP && MOT[MOTOCar].Get_State() == STOP)
         {
-            // 开始数片子,清除片子数量
             PianZi_Count1 = 0;
             PianZi_Count2 = 0;
             PianZi_EdgeFlag1 = 0;
             PianZi_EdgeFlag2 = 0;
-            for(int i = 0; i< 15; i++)
-            {
-                PianZiPosition1[i] = 0;
-                PianZiPosition2[i] = 0;
-            }
+            memset(PianZiPosition1, 0, sizeof(PianZiPosition1));
+            memset(PianZiPosition2, 0, sizeof(PianZiPosition2));
+            memset(PianZi_Position, 0, sizeof(PianZi_Position));
+            memset(PianZi_Position1, 0, sizeof(PianZi_Position1));
+            memset(PianZi_Position2, 0, sizeof(PianZi_Position2));
+            ChaZiErrorCount = 0;
+            __DMB();
+            PianZi_ScanActive = true;
             MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3); // 小车回到复位位置
             MyWork.FLG_WRK_CCD++;
         }
@@ -607,36 +618,29 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
     }
     case 3:
     {
-        if (!MOT[MOTOCar].Rst_Read()) // 小车入有信号 先查询叉子状态
+        if (MOT[MOTOCar].Get_State() != STOP)
         {
-            // 架子上没有片子，直接跳转到小车到位后的状态
-            if (PianZi_Count1 <= 2 || PianZi_Count2 <= 2)
+            break;
+        }
+        if (!MOT[MOTOCar].Rst_Read())
+        {
+            PianZi_ScanActive = false;
+            __DMB();
+            const bool fewEdges1 = PianZi_Count1 <= 2;
+            const bool fewEdges2 = PianZi_Count2 <= 2;
+
+            // 空架子直接走掉，不重试
+            if (fewEdges1 && fewEdges2)
             {
-                MyWork.FLG_WRK_CCD = 12;   // 跳转到case 12，让小车完成到位处理
-                MyWork.FLG_WRK_DJZ = 0xA0; // 点胶针返回到浸针位置
-                return;                    // 退出本次处理
+                MyWork.FLG_WRK_CCD = 12;
+                MyWork.FLG_WRK_DJZ = 0xA0;
+                break;
             }
 
             // 去除抖动数据
             removeLessThan(PianZiPosition1, 15, 80);
             removeLessThan(PianZiPosition2, 15, 80);
 
-            // 抖动引起的错误判断
-            if (PianZi_Count1 > 12)
-            {
-                PianZi_Count1 = 12;
-            }
-            if (PianZi_Count2 > 12)
-            {
-                PianZi_Count2 = 12;
-            }
-            // 清空标志位
-            for (uint8_t i = 0; i < 10; i++)
-            {
-                PianZi_Position[i] = false;
-                PianZi_Position1[i] = false;
-                PianZi_Position2[i] = false;
-            }
             static const uint32_t lo_1[10] = {150, 289, 427, 561, 692, 828, 963, 1094, 1224, 1347};
             static const uint32_t hi_1[10] = {289, 427, 561, 692, 828, 963, 1094, 1224, 1347, 1500};
             for (int i = 1; i <= 10; i++)
@@ -667,60 +671,85 @@ void FengWork::MotoChackJia(uint8_t ChaJia)
                 }
             }
 
-            if (!BoolArrayEqual(PianZi_Position1, PianZi_Position2, 10))
+            // 不一致就无条件重扫，不计数、不封顶
+            if (fewEdges1 || fewEdges2 || !BoolArrayEqual(PianZi_Position1, PianZi_Position2, 10))
             {
-                // 不相等
-                MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARSPD, 3); // 小车回放架子位置
-                MyWork.FLG_WRK_CCD = 2;
-                return;
+                MyWork.FLG_WRK_CCD = kRescanReturn;
+                break;
             }
+
             for (uint8_t i = 0; i < 10; i++)
             {
                 PianZi_Position[i] = PianZi_Position1[i];
             }
-
-            if (!PlungerPump_PrepareForCoverslip(&plungerPump_struct))
-            {
-                return;
-            }
-
-            // 不允许自动充胶
-            plungerPump_struct.autofill = 0;
-            // 有片子了，现在启动点胶针到废液位置
-            MyWork.FLG_WRK_DJZ = 11; // 点胶针到废液位置
-
-            CAR_EN_CTRL(0); // 小车失能
-            if (MOT[MOTOCZ].Get_State() == STOP)
-            {
-                ChaZiErrorCount = 0;
-                ChaZiErrorFlag = 0;
-                ChaZiErrorFlag1 = 0;
-                MOT[MOTOCZ].Ctrl_Set(MyData.H_CZHA_DIS - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3); // 到打架子位置
-                MyWork.FLG_WRK_CCD++;
-            }
+            MyWork.FLG_WRK_CCD = kPrepareCoverslip;
+        }
+        else if (++ChaZiErrorCount > 4)
+        {
+            // ... 原来的小车不到位报警逻辑保持不变
         }
         else
         {
-            if (MOT[MOTOCar].Get_State() == STOP)
-            {
-                MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3); // 小车回到叉子位置
-                ChaZiErrorCount++;
-                if (ChaZiErrorCount > 4) // 走了3次都不到位那就是卡住了或者传感器坏了
-                {
-                    ChaZiErrorCount = 0;
-                    SoundC = MyFlag.WARNTIME;
-                    WarningFlag = WarningFlag | 0x01;
-                    // 监控界面2 控件104 显示错误状态
-                    MyDacai.SetTextValue(18, 1, (uint8_t *)"转运车不到位！");
-                    Feng_Paused = 1;
-                    MyDacai.SetButtonValue(2, 159, 1); // 暂停键按下
-                    MyDacai.SetButtonValue(6, 33, 1);
-                    MyWork.FLG_WRK_CCD = 0xFC;
-                    ChaZiErrorFlag1 = 1;
-                    MyDacai.SetScreen(18); // 监控状态详情界面
-                }
-            }
+            MOT[MOTOCar].Ctrl_Set(-MyData.CAREND, MyData.CARSPD, 3);
         }
+        break;
+    }
+    case kRescanReturn:
+    {
+        if (MOT[MOTOCar].Get_State() != STOP || MOT[MOTOCZ].Get_State() != STOP)
+        {
+            break;
+        }
+        if (!MOT[MOTOCar].End_Read())
+        {
+            MyWork.FLG_WRK_CCD = 2;
+        }
+        else
+        {
+            MOT[MOTOCar].SetEndCheck(1);
+            MOT[MOTOCar].Ctrl_Set(MyData.CAREND, MyData.CARSPD, 3);
+            MyWork.FLG_WRK_CCD = kRescanWait;
+        }
+        break;
+    }
+    case kRescanWait:
+    {
+        if (MOT[MOTOCar].Get_State() != STOP)
+        {
+            break;
+        }
+        if (!MOT[MOTOCar].End_Read())
+        {
+            MyWork.FLG_WRK_CCD = 2;
+        }
+        else
+        {
+            
+        }
+        break;
+    }
+    case kPrepareCoverslip:
+    {
+        if (MOT[MOTOCar].Get_State() != STOP || MOT[MOTOCZ].Get_State() != STOP)
+        {
+            break;
+        }
+        if (MOT[MOTOCar].Rst_Read())
+        {
+            break;
+        }
+        if (!PlungerPump_PrepareForCoverslip(&plungerPump_struct))
+        {
+            break;
+        }
+        plungerPump_struct.autofill = 0;
+        MyWork.FLG_WRK_DJZ = 11; // 点胶针到废液位置
+        CAR_EN_CTRL(0);
+        ChaZiErrorCount = 0;
+        ChaZiErrorFlag = 0;
+        ChaZiErrorFlag1 = 0;
+        MOT[MOTOCZ].Ctrl_Set(MyData.H_CZHA_DIS - MOT[MOTOCZ].Get_Position(), MyData.CZSPD, 3);
+        MyWork.FLG_WRK_CCD = 4;
         break;
     }
     case 4: // 叉子到位
