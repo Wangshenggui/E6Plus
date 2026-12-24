@@ -1166,7 +1166,7 @@ void CanRProcessSlave(void) // 染色部分从板CAN信息处理
             MOT[MyRcan1.Can1Data.Add - 1397].Rx_SucFlag = 1; // 接收从板数据成功
             break;
         }
-        case MotoCTL: // 0x6040   电机状态控制寄存器    数据位06回原点模式    2F
+        case MotoCTL: // 0x6040   电机状态控制寄存器，含使能和故障复位应答
         {
             MOT[MyRcan1.Can1Data.Add - 1397].SetMotEnSucFlag = 1;
             MOT[MyRcan1.Can1Data.Add - 1397].Rx_SucFlag = 1; // 接收从板数据成功
@@ -1182,12 +1182,6 @@ void CanRProcessSlave(void) // 染色部分从板CAN信息处理
         {
             MOT[MyRcan1.Can1Data.Add - 1397].Rst = (MyRcan1.Can1Data.Data[0] >> 2) & 0x01; // Bit2：负限位信号
             MOT[MyRcan1.Can1Data.Add - 1397].AskMotStaSucFlag = 1;
-            MOT[MyRcan1.Can1Data.Add - 1397].Rx_SucFlag = 1;
-            break;
-        }
-        case DZMSat: // 0X2030    电机端子控制端
-        {
-            MOT[MyRcan1.Can1Data.Add - 1397].SetMotDzSucFlag = 1;
             MOT[MyRcan1.Can1Data.Add - 1397].Rx_SucFlag = 1;
             break;
         }

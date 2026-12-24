@@ -3270,12 +3270,12 @@ void RanseMsg::MoveUpDown(void)
         {
             if (((MOT[MOTZ].PZ10Suc == 1) && (MOT[MOTZ].PZ3Suc == 0)) || (MOT[MOTZ].PZ5Suc == 1)) // 6041h.bit10 = 1 && 6041h.bit12 = 0||6041.bit15 = 1 目标位置到达，定位完成
             {
-                /* ---- 到位后等 50ms 稳定再结束 ---- */
+                /* ---- 到位后等 200ms 稳定再结束 ---- */
                 if (zSettleTick == 0)
                 {
                     zSettleTick = HAL_GetTick();
                 }
-                if (HAL_GetTick() - zSettleTick >= 50)
+                if (HAL_GetTick() - zSettleTick >= 200)
                 {
                     zSettleTick = 0;
                     UpDown = 0xFF;
@@ -4363,7 +4363,10 @@ void RanseMsg::MoveMove(void)
             if (MyHand.LiYe) // 沥液4个档位,采用带架子速度   速度慢翻倍  此处先提到沥液位置
             {
                 MOT[MOTZ].SetMotSpeedFlag = 0;
-                MOT[MOTZ].SetMotSpeed(RunMaxS, 0x00, MyData.Z_SLW_SPD / MyHand.LiYe); // 电机运动速度 6081
+                uint16_t z_acc_temp = MyData.Z_ACC;
+                MyData.Z_ACC = MyData.Z_ACC >> (MyHand.LiYe * 2);
+                MOT[MOTZ].SetMotSpeed(RunMaxS, 0x00, MyData.Z_SLW_SPD / (2 * MyHand.LiYe)); // 电机运动速度 6081
+                MyData.Z_ACC = z_acc_temp;
             }
             else // 不沥液就正常空架速度即可
             {
@@ -4661,7 +4664,10 @@ void RanseMsg::MoveMove(void)
         if (MOT[MOTZ].SetMotRPulSucFlag) // 位置配置成功
         {
             MOT[MOTZ].SetMotSpeedFlag = 0;
+            uint16_t z_acc_temp = MyData.Z_ACC;
+            MyData.Z_ACC = MyData.Z_ACC >> 2;
             MOT[MOTZ].SetMotSpeed(RunMaxS, 0x00, MyData.Z_RUN_SPD); // 电机运动速度 6081
+            MyData.Z_ACC = z_acc_temp;
             Move++;
         }
         else
@@ -4899,7 +4905,10 @@ void RanseMsg::MoveMove(void)
         if (MOT[MOTZ].SetMotRPulSucFlag) // 位置配置成功
         {
             MOT[MOTZ].SetMotSpeedFlag = 0;
+            uint16_t z_acc_temp = MyData.Z_ACC;
+            MyData.Z_ACC = 3 * MyData.Z_ACC;
             MOT[MOTZ].SetMotSpeed(RunMaxS, 0x00, MyData.Z_RUN_SPD); // 电机运动速度 6081
+            MyData.Z_ACC = z_acc_temp;
             Move++;
         }
         else
@@ -10048,43 +10057,58 @@ void RanseMsg::WarningClear(uint8_t motor) // 消除报警
 {
     switch (WarnClearStep)
     {
-    case 1: // 解除故障
+    case 1: // 发送故障复位命令 0x80 到控制字
     {
-        MOT[motor].SetMotDzFlag = 0;
-        MOT[motor].SetMotDZ(DZMSat, 0x01, 0x08); // 2030
+        MOT[motor].SetMotEnFlag = 0;
+        MOT[motor].SetMotEN(MotoCTL, 0x00, 0x0080); // 写 0x80 到 0x6040 控制字
         WarnClearStep++;
         break;
     }
-    case 2: // 解除故障
+    case 2: // 等待驱动器应答写入成功
     {
-        if (MOT[motor].SetMotDzSucFlag == 1)
+        if (MOT[motor].SetMotEnSucFlag == 1)
         {
-            MOT[motor].SetMotDzFlag = 0;
-            MOT[motor].SetMotDZ(DZMSat, 0x01, 0x01); // 2030
+            MOT[motor].SetMotEnFlag = 0;
+            MOT[motor].AskMotStaFlag = 0;
+            MOT[motor].ASKMotState(MotState, 0x00, 0x01); // 读状态字 0x6041
             WarnClearStep++;
-        }
-        else
-        {
-            MOT[motor].SetMotDZ(DZMSat, 0x01, 0x08);
         }
         break;
     }
-    case 3:
+    case 3: // 确认 bit3（故障位）已清除再重新使能电机
     {
-        if (MOT[motor].SetMotDzSucFlag == 1) // 消除后
+        if (MOT[motor].AskMotStaSucFlag)
         {
-            WarnClearStep = 0xFF;
+            if (MOT[motor].PZ3Suc == 0) // bit3 清除，故障消除
+            {
+                // 重新使能电机：先发 0x07（锁机使能）
+                MOT[motor].SetMotEnFlag = 0;
+                MOT[motor].SetMotEN(MotoCTL, 0x00, 0x0007); // 0x07
+                WarnClearStep++;
+            }
+            else
+            {
+                // 故障位仍置位，重新查询状态
+                MOT[motor].AskMotStaFlag = 0;
+                MOT[motor].ASKMotState(MotState, 0x00, 0x01);
+            }
         }
-        else
+        break;
+    }
+    case 4: // 等待 0x07 应答，再发 0x0F
+    {
+        if (MOT[motor].SetMotEnSucFlag)
         {
-            MOT[motor].SetMotDZ(DZMSat, 0x01, 0x01);
+            MOT[motor].SetMotEnFlag = 0;
+            MOT[motor].SetMotEN(MotoCTL, 0x00, 0x000F); // 0x0F 准备好
+            WarnClearStep = 0xFF;
         }
         break;
     }
     default:
         break;
     }
-    if (WarnClearStep == 0xFF) // 解除报警成功
+    if (WarnClearStep == 0xFF) // 故障已清除，恢复走位
     {
         delay_ms(1000);
         if (UpDown == 0xFE) // 后退上升有错误  消除错误
