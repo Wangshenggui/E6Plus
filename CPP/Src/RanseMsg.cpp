@@ -1946,7 +1946,7 @@ void RanseMsg::RestZ(void) // Z轴复位
                     Zrst = 0xFE;
                     Ran_Paused = 1;                    // 暂停标志
                     WarnMoto = MOTZ;                   // 报警电机为Z轴
-                    MyDacai.SetButtonValue(2, 157, 1); // 染色开始暂停键按下
+                    MyDacai.SetButtonValue(2, 130, 1); // 染色开始暂停键按下
                                                        // 报警声
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
@@ -2112,7 +2112,7 @@ void RanseMsg::DownZ(void)
                 Ran_Paused = 1;                    // 暂停标志
                 WarnMoto = MOTZ;                   // 报警电机为Z轴
                                                    // 封片开始键按下显示暂停
-                MyDacai.SetButtonValue(2, 157, 1); // 染色开始暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 染色开始暂停键按下
                                                    // 报警声
                 SoundC = MyFlag.WARNTIME;
                 WarningFlag = WarningFlag | 0x01;
@@ -2166,7 +2166,7 @@ void RanseMsg::DownZ(void)
                 Ran_Paused = 1;                    // 暂停标志
                 WarnMoto = MOTZ;                   // 报警电机为Z轴
                                                    // 封片开始键按下显示暂停
-                MyDacai.SetButtonValue(2, 157, 1); // 染色开始暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 染色开始暂停键按下
                                                    // 报警声
                 SoundC = MyFlag.WARNTIME;
                 WarningFlag = WarningFlag | 0x01;
@@ -2436,7 +2436,7 @@ void RanseMsg::RestY(void)
                     Yrst = 0xFE;
                     Ran_Paused = 1;                    // 暂停标志
                     WarnMoto = MOTY;                   // 报警电机为Y轴
-                    MyDacai.SetButtonValue(2, 157, 1); // 染色开始暂停键按下
+                    MyDacai.SetButtonValue(2, 130, 1); // 染色开始暂停键按下
                                                        // 报警声
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
@@ -2694,7 +2694,7 @@ void RanseMsg::RestX(void)
                     Xrst = 0xFE;
                     Ran_Paused = 1;                    // 暂停标志
                     WarnMoto = MOTX;                   // 报警电机为X轴
-                    MyDacai.SetButtonValue(2, 157, 1); // 染色开始暂停键按下
+                    MyDacai.SetButtonValue(2, 130, 1); // 染色开始暂停键按下
                                                        // 报警声
                     SoundC = MyFlag.WARNTIME;
                     WarningFlag = WarningFlag | 0x01;
@@ -2924,7 +2924,7 @@ void RanseMsg::MoveUpDown(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误UD8！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -2982,7 +2982,7 @@ void RanseMsg::MoveUpDown(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误UD10！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3045,7 +3045,7 @@ void RanseMsg::MoveUpDown(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误UD12！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3167,7 +3167,7 @@ void RanseMsg::MoveUpDown(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误UD18！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3301,7 +3301,7 @@ void RanseMsg::MoveUpDown(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误UD22！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3609,7 +3609,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT9！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3662,7 +3662,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT11！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3725,7 +3725,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT13！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3847,7 +3847,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误GT19！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -3961,7 +3961,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误GT23！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4129,7 +4129,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT33！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4187,7 +4187,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT35！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4245,7 +4245,7 @@ void RanseMsg::MoveGoto(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误GT37！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4446,7 +4446,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV8！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4504,7 +4504,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV10！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4564,7 +4564,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV12！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4727,7 +4727,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV19！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4785,7 +4785,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV21！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4844,7 +4844,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV23！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -4967,7 +4967,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV29！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5026,7 +5026,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV31！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5086,7 +5086,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV33！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5353,7 +5353,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV44！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5406,7 +5406,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV46！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5470,7 +5470,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV48！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5622,7 +5622,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV55！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5675,7 +5675,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV57！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5740,7 +5740,7 @@ void RanseMsg::MoveMove(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 19, 0); // Z轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Z轴错误MV59！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -5815,7 +5815,7 @@ void RanseMsg::TestXY(void)
         WarningFlag |= 0x01;
         MyDacai.AnimationPlayFrame(18, motor == MOTX ? 21 : 23, 0);
         MyDacai.SetTextValue(18, 2, (uint8_t *)message);
-        MyDacai.SetButtonValue(2, 157, 1);
+        MyDacai.SetButtonValue(2, 130, 1);
         MyDacai.SetScreen(18);
     };
 
@@ -6079,7 +6079,7 @@ void RanseMsg::TestXY(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY11！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -6152,7 +6152,7 @@ void RanseMsg::TestXY(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 23, 0); // Y轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY13！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -6202,7 +6202,7 @@ void RanseMsg::TestXY(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY15！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -6261,7 +6261,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 21, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY17！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else // X轴还在运动，继续查询
@@ -6312,7 +6312,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 23, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY19！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else
@@ -6368,7 +6368,7 @@ void RanseMsg::TestXY(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 23, 0); // Y轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY21！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else // Y轴还在运动，继续查询
@@ -6422,7 +6422,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 21, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY51！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else
@@ -6488,7 +6488,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 23, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY53！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else
@@ -6539,7 +6539,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 21, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误XY54！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else
@@ -6574,7 +6574,7 @@ void RanseMsg::TestXY(void)
                 WarningFlag = WarningFlag | 0x01;
                 MyDacai.AnimationPlayFrame(18, 23, 0);
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误XY55！");
-                MyDacai.SetButtonValue(2, 157, 1);
+                MyDacai.SetButtonValue(2, 130, 1);
                 MyDacai.SetScreen(18);
             }
             else
@@ -6932,7 +6932,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误1XY7！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -6982,7 +6982,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误1XY9！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -7036,7 +7036,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 21, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"X轴错误1XY11！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -7195,7 +7195,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 23, 0); // Y轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误1XY17！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -7245,7 +7245,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 23, 0); // Y轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误1XY19！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -7297,7 +7297,7 @@ void RanseMsg::TestXY1(void)
                 // 监控界面2 控件104 显示错误状态
                 MyDacai.AnimationPlayFrame(18, 23, 0); // X轴错误
                 MyDacai.SetTextValue(18, 2, (uint8_t *)"Y轴错误1XY21！");
-                MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                 MyDacai.SetScreen(18);             // 监控状态详情界面
             }
             else
@@ -7953,7 +7953,15 @@ void RanseMsg::HandWork(void)
         {
             if (MyHand.JingQue > 1 && !usesOutVat && MyHand.HandNext != 0) // 抽屉及转运车必须走放架后的收尾流程
             {
-                CanWork = 15;
+                if (MOT[MOTZ].Code > MyData.Z_SPPO)   // Z 还在下面，不能直接完成
+                {
+                    MyRanseMsg.UpDown = 1;
+                    CanWork++;                         // 走 case 14 后退升起
+                }
+                else
+                {
+                    CanWork = 15;                      // Z 已在上方，直接完成
+                }
             }
             else // 遇到了普通步骤
             {

@@ -2096,7 +2096,7 @@ void IN_KEY_Control(void)
                     WarningFlag |= 0x01;
                     MyDacai.AnimationPlayFrame(18, 18, 0); // 进水异常动画
                     MyDacai.SetTextValue(18, 2, (uint8_t *)"进水异常！");
-                    MyDacai.SetButtonValue(2, 157, 1); // 暂停键按下
+                    MyDacai.SetButtonValue(2, 130, 1); // 暂停键按下
                     MyDacai.SetScreen(18);             // 切换到监控状态详情界面
                 }
             }
@@ -2127,7 +2127,7 @@ void IN_KEY_Control(void)
     //          if (MyData.OPEN_PRO)   //运行开始
     //          {
     //              Ran_Paused = 1;
-    //              MyDacai.SetButtonValue(2, 157, 1);//按下
+    //              MyDacai.SetButtonValue(2, 130, 1);//按下
     //              MyDacai.SetTextValue(18, 2, (uint8_t*)"暂停运行");//soundC=MyFlag.WARNTIME;
     //              WarningFlag = WarningFlag & 0x01;
     //          }
